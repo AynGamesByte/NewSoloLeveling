@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace SoloLeveling.Combat
 {
@@ -14,7 +15,7 @@ namespace SoloLeveling.Combat
         public WeaponData weapon;
         public HitDetection hitDetection;
         [Header("Attack speed = BaseAttackSpeed × Strength factor × AttackSpeedMultiplier")]
-        [Min(0)] public float strength = 10;
+        [FormerlySerializedAs("strength"), SerializeField, Min(0)] float baseStrength = 10;
         [Min(.05f)] public float attackSpeedMultiplier = 1;
         [Header("Deflect")]
         [Range(.05f, .4f)] public float deflectWindow = .18f;
@@ -25,13 +26,21 @@ namespace SoloLeveling.Combat
         [Header("Respawn")]
         public bool autoRespawn = true;
         [Min(1)] public float respawnDelay = 4;
+        [Tooltip("XP granted to the lethal attacker's progression. Zero for training targets.")]
+        [Min(0)] public int experienceReward;
         public Health Health { get; private set; }
         public Posture Posture { get; private set; }
         public CombatAnimationController Animation { get; private set; }
+        public CharacterStats Stats { get; private set; }
+        public CharacterProgression Progression { get; private set; }
+        public float Strength => Stats ? Stats.Strength : baseStrength;
+        public float Dexterity => Stats ? Stats.Dexterity : 10;
+        public float WeaponDamageMultiplier => weapon ? weapon.DamageMultiplier(Strength, Dexterity,
+            Stats && Stats.Config ? Stats.Config.startingAttribute : 10) : 1;
         public AttackDefinition CurrentAttack { get; private set; }
         public AttackPhase Phase { get; private set; }
         public float AttackNormalizedTime { get; private set; }
-        public float EffectiveAttackSpeed => weapon ? weapon.baseAttackSpeed * weapon.StrengthSpeed(strength) * Mathf.Max(.05f, attackSpeedMultiplier) : 1;
+        public float EffectiveAttackSpeed => weapon ? weapon.baseAttackSpeed * weapon.StrengthSpeed(Strength) * Mathf.Max(.05f, attackSpeedMultiplier) : 1;
         public bool IsAttacking => CurrentAttack != null;
         public int ComboIndex { get; private set; } = -1;
         public bool IsAirAttack { get; private set; }
@@ -61,12 +70,14 @@ namespace SoloLeveling.Combat
         float dodgeStarted, dodgeDuration, dodgeDistance, dodgePreviousTravel, nextDodge;
         float dodgeInvulnerableStart, dodgeInvulnerableEnd;
         CharacterCombat deathblowTarget;
+        CharacterCombat damageSource;
         Vector3 spawnPosition;
         Quaternion spawnRotation;
 
         void Awake()
         {
             Health = GetComponent<Health>(); Posture = GetComponent<Posture>(); Animation = GetComponent<CombatAnimationController>();
+            Stats = GetComponent<CharacterStats>(); Progression = GetComponent<CharacterProgression>();
             controller = GetComponent<CharacterController>();
             spawnPosition = transform.position; spawnRotation = transform.rotation;
             Health.Died += OnDeath; Posture.Broken += OnBroken; Posture.Recovered += OnRecovered;
@@ -117,7 +128,7 @@ namespace SoloLeveling.Combat
                 {
                     if (deathblowTarget.Posture.IsBroken && !deathblowTarget.Health.IsDead && Vector3.Distance(transform.position, deathblowTarget.transform.position) <= deathblowRange + .3f)
                     {
-                        deathblowTarget.Health.Damage(deathblowTarget.Health.maximum);
+                        deathblowTarget.ApplyHealthDamage(deathblowTarget.Health.maximum, this);
                         CombatFeedback.Emit(HitResult.Deathblow, deathblowTarget.AimPoint);
                         LastResult = "DEATHBLOW";
                     }
@@ -252,7 +263,8 @@ namespace SoloLeveling.Combat
                 if (DeflectReady)
                 {
                     deflectUntil = -100; LastDeflectTime = Time.time; LastResult = "DEFLECT!";
-                    attacker.Posture.Add(weapon.deflectPostureDamage + attack.postureDamage * .25f);
+                    float deflectDamage = weapon.deflectPostureDamage + attack.postureDamage * .25f;
+                    attacker.Posture.Add(deflectDamage * (Stats ? Stats.DeflectPostureMultiplier : 1));
                     attacker.Interrupt(.3f, true);
                     Animation.Reaction(true); reactionUntil = Time.time + .22f;
                     Posture.Pressure();
@@ -260,17 +272,24 @@ namespace SoloLeveling.Combat
                     return HitResult.Deflected;
                 }
                 LastResult = "Blocked";
-                Health.Damage(attack.healthDamage * weapon.blockChipFraction);
+                ApplyHealthDamage(attack.healthDamage * attacker.WeaponDamageMultiplier * weapon.blockChipFraction, attacker);
                 Posture.Add(attack.postureDamage);
                 CombatFeedback.Emit(HitResult.Blocked, point);
                 return HitResult.Blocked;
             }
             LastResult = "Hit";
-            Health.Damage(attack.healthDamage);
+            ApplyHealthDamage(attack.healthDamage * attacker.WeaponDamageMultiplier, attacker);
             Posture.Add(attack.postureDamage * .7f);
             if (!Health.IsDead && !Posture.IsBroken) Interrupt(.26f, false);
             CombatFeedback.Emit(HitResult.Hit, point);
             return HitResult.Hit;
+        }
+        void ApplyHealthDamage(float amount, CharacterCombat source)
+        {
+            // Died is synchronous. Keep attribution only for this damage call, including deathblows.
+            damageSource = source;
+            try { Health.Damage(amount); }
+            finally { damageSource = null; }
         }
         public void Interrupt(float duration, bool guardReaction)
         {
@@ -291,6 +310,8 @@ namespace SoloLeveling.Combat
         {
             CancelAttack(); IsDodging = false; bufferPending = false; guardHeld = false; deflectUntil = -100;
             respawnAt = Time.time + respawnDelay; Animation.Die();
+            if (damageSource && damageSource.team != team && experienceReward > 0)
+                damageSource.Progression?.AddExperience(experienceReward);
         }
         public void Respawn()
         {

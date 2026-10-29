@@ -30,12 +30,12 @@ namespace SoloLeveling.Combat
             enemyNumbers.text = $"{enemy.Health.Current:0} HP   /   {enemy.Posture.Current:0} POSTURE";
             enemyStatus.text = enemy.Health.IsDead ? "DEFEATED · RESPAWNING" : enemy.Posture.IsBroken ? "POSTURE BROKEN · DEATHBLOW AVAILABLE" : "R15 · TRAINING SENTINEL";
             enemyStatus.color = enemy.Posture.IsBroken ? new Color(1, .36f, .18f) : Color.white;
-            debug.text = $"ATTACK SPEED  ×{player.EffectiveAttackSpeed:0.00}\nSTR {player.strength:0} / REQ {player.weapon.requiredStrength:0}   BASE {player.weapon.baseAttackSpeed:0.00}\n{player.State}   ·   {player.Phase}\nANIMATION {Mathf.Clamp01(player.AttackNormalizedTime) * 100:0}%   ·   {player.LastResult}";
+            debug.text = $"ATTACK SPEED  ×{player.EffectiveAttackSpeed:0.00}\nSTR {player.Strength:0} / REQ {player.weapon.requiredStrength:0}   DEX {player.Dexterity:0} / {player.weapon.requiredDexterity:0}\n{player.State}   ·   {player.Phase}\nANIMATION {Mathf.Clamp01(player.AttackNormalizedTime) * 100:0}%   ·   {player.LastResult}";
             float deflectAge = Time.time - player.LastDeflectTime;
             notice.text = player.Health.IsDead ? "YOU FELL · RETURNING TO TRAINING" : player.Posture.IsBroken ? "GUARD BROKEN" : deflectAge < .7f ? "DEFLECT" : "";
             notice.color = player.Posture.IsBroken || player.Health.IsDead ? new Color(1, .35f, .22f) : new Color(1, .83f, .28f);
             flash.color = new Color(1, .78f, .24f, deflectAge < .2f ? Mathf.Lerp(.13f, 0, deflectAge / .2f) : 0);
-            prompt.text = Cursor.lockState != CursorLockMode.Locked ? "CLICK TO CAPTURE MOUSE" : player.FindDeathblowTarget() ? "[ LMB ]  DEATHBLOW" : "";
+            prompt.text = controller.UIInputBlocked ? "" : Cursor.lockState != CursorLockMode.Locked ? "CLICK TO CAPTURE MOUSE" : player.FindDeathblowTarget() ? "[ LMB ]  DEATHBLOW" : "";
             lockMarker.text = controller.LockTarget ? "[ + ]" : "";
             if (controller.LockTarget) WorldLabel(lockMarker, controller.LockTarget.AimPoint + Vector3.up * .35f);
             bool windup = enemy.IsAttacking && enemy.Phase == AttackPhase.Windup;

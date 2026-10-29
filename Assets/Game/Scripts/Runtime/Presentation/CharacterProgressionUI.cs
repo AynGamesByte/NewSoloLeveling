@@ -1,0 +1,114 @@
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+
+namespace SoloLeveling.Combat
+{
+    // The editable hierarchy is authored by CharacterProgressionSetup, never built at runtime.
+    public sealed class CharacterProgressionUI : MonoBehaviour
+    {
+        public CharacterCombat player;
+        public GameObject panel;
+        public UnityEngine.UI.Text summary, strengthValue, dexterityValue, postureValue, vitalityValue, equipment;
+        public UnityEngine.UI.Button strengthButton, dexterityButton, postureButton, vitalityButton, closeButton;
+        public bool IsOpen => panel && panel.activeSelf;
+        CharacterStats stats;
+        CharacterProgression progression;
+        PlayerController input;
+        bool started, bound;
+        CursorLockMode previousCursor;
+        bool previousCursorVisible;
+
+        void Start()
+        {
+            started = true;
+            Bind();
+            if (panel) panel.SetActive(false);
+        }
+        void OnEnable() { if (started) Bind(); }
+        void OnDisable()
+        {
+            SetOpen(false);
+            if (!bound) return;
+            stats.Changed -= Refresh;
+            progression.Changed -= Refresh;
+            strengthButton.onClick.RemoveListener(SpendStrength);
+            dexterityButton.onClick.RemoveListener(SpendDexterity);
+            postureButton.onClick.RemoveListener(SpendPosture);
+            vitalityButton.onClick.RemoveListener(SpendVitality);
+            closeButton.onClick.RemoveListener(Close);
+            bound = false;
+        }
+        void Bind()
+        {
+            if (bound || !player || !panel || !summary || !strengthValue || !dexterityValue || !postureValue
+                || !vitalityValue || !equipment || !strengthButton
+                || !dexterityButton || !postureButton || !vitalityButton || !closeButton) return;
+            stats = player.GetComponent<CharacterStats>();
+            progression = player.GetComponent<CharacterProgression>();
+            input = player.GetComponent<PlayerController>();
+            if (!stats || !progression) return;
+            stats.Changed += Refresh;
+            progression.Changed += Refresh;
+            strengthButton.onClick.AddListener(SpendStrength);
+            dexterityButton.onClick.AddListener(SpendDexterity);
+            postureButton.onClick.AddListener(SpendPosture);
+            vitalityButton.onClick.AddListener(SpendVitality);
+            closeButton.onClick.AddListener(Close);
+            bound = true;
+            Refresh();
+        }
+        void Update()
+        {
+            if (!bound || Keyboard.current == null) return;
+            if (Keyboard.current.cKey.wasPressedThisFrame) SetOpen(!IsOpen);
+            else if (IsOpen && Keyboard.current.escapeKey.wasPressedThisFrame) Close();
+        }
+        public void SetOpen(bool open)
+        {
+            if (!panel || open == IsOpen || (open && !bound)) return;
+            if (open)
+            {
+                previousCursor = Cursor.lockState;
+                previousCursorVisible = Cursor.visible;
+                panel.SetActive(true);
+                if (input) input.SetUIInputBlocked(true);
+                Cursor.lockState = CursorLockMode.None; Cursor.visible = true;
+                Refresh();
+                if (EventSystem.current) EventSystem.current.SetSelectedGameObject(
+                    strengthButton.interactable ? strengthButton.gameObject : closeButton.gameObject);
+            }
+            else
+            {
+                panel.SetActive(false);
+                if (input) input.SetUIInputBlocked(false);
+                Cursor.lockState = previousCursor; Cursor.visible = previousCursorVisible;
+                if (EventSystem.current) EventSystem.current.SetSelectedGameObject(null);
+            }
+        }
+        void Close() => SetOpen(false);
+        void SpendStrength() => progression.TrySpendPoint(CharacterAttribute.Strength);
+        void SpendDexterity() => progression.TrySpendPoint(CharacterAttribute.Dexterity);
+        void SpendPosture() => progression.TrySpendPoint(CharacterAttribute.Posture);
+        void SpendVitality() => progression.TrySpendPoint(CharacterAttribute.Vitality);
+        void Refresh()
+        {
+            if (!bound) return;
+            summary.text = $"LEVEL {progression.Level}    XP {progression.Experience}/{progression.ExperienceToNextLevel}\nPOINTS AVAILABLE  {progression.UnspentPoints}";
+            strengthValue.text = $"STRENGTH     {stats.Strength}";
+            dexterityValue.text = $"DEXTERITY    {stats.Dexterity}";
+            postureValue.text = $"POSTURE      {stats.Posture}";
+            vitalityValue.text = $"VITALITY     {stats.Vitality}";
+            var weapon = player.weapon;
+            equipment.text = $"MAX HP {stats.MaximumHealth:0}    MAX POSTURE {stats.MaximumPosture:0}\n"
+                + (weapon ? $"WEAPON REQUIRES STR {weapon.requiredStrength:0} / DEX {weapon.requiredDexterity:0}\n"
+                    + $"DAMAGE x{player.WeaponDamageMultiplier:0.00}    ATTACK SPEED x{player.EffectiveAttackSpeed:0.00}"
+                    + (weapon.MeetsRequirements(player.Strength, player.Dexterity) ? "" : "\nREQUIREMENTS NOT MET — PENALTIES ACTIVE") : "");
+            bool available = progression.UnspentPoints > 0;
+            strengthButton.interactable = available && stats.Strength < int.MaxValue;
+            dexterityButton.interactable = available && stats.Dexterity < int.MaxValue;
+            postureButton.interactable = available && stats.Posture < int.MaxValue;
+            vitalityButton.interactable = available && stats.Vitality < int.MaxValue;
+        }
+    }
+}

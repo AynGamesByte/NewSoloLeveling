@@ -26,6 +26,7 @@ Runtime и Editor пока используют predefined assemblies; не ра
 | Бой | CharacterCombat: фазы, combo buffer, guard/deflect, dodge, air attack, deathblow, respawn |
 | Контакт | HitDetection: sweep капсулы вдоль Blade Base/Tip, две руки, исключение повторного урона за взмах, environment linecast |
 | Ресурсы | Health: урон/смерть; Posture: накопление, слом, восстановление с зависимостью от HP |
+| Характеристики и прогрессия | CharacterStats / CharacterProgression / CharacterProgressionData; четыре характеристики, XP, уровни, свободное распределение очков, CharacterProgressionUI |
 | Конфигурация | WeaponData / AttackDefinition / DodgeDefinition; WeaponLoadoutData; WeaponVisualData; CombatRigData |
 | Экипировка | WeaponSwitcher: 8 наборов, очередь смены, Animator override, модели рук |
 | Представление | CombatAnimationController, CombatFeedback, CombatUI, WeaponGripHandle |
@@ -53,8 +54,10 @@ namespace `SoloLeveling.Combat`. Баланс находится в `Assets/Game
 - `Combat HUD` — авторская сценовая иерархия Canvas ScreenSpaceOverlay,
   CanvasScaler, Image и **legacy UnityEngine.UI.Text**, ссылки в CombatUI.
   Сейчас HUD обновляется в Update. Не выполнять миграцию TMP или event-driven
-  рефакторинг без отдельной задачи. Инвентарь, главное меню и RPG-прогрессия
-  в исследованном runtime не обнаружены; их устройство требует обсуждения.
+  рефакторинг без отдельной задачи. Базовая прогрессия подключена к Player и обеим
+  игровым сценам; `C` открывает editable uGUI-панель характеристик. Формулы временные:
+  [CharacterProgression.md](Assets/Game/Documentation/CharacterProgression.md).
+  Инвентарь, главное меню и сохранения между запусками пока не реализованы.
 
 ## Editor и внешние источники
 

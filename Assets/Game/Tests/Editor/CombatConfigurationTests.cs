@@ -28,7 +28,12 @@ namespace NewSoloLeveling.Tests.Editor
             using (var data = new SerializedObject(asset))
             {
                 Assert.That(Value(data, "baseAttackSpeed"), Is.GreaterThan(0));
-                Assert.That(Value(data, "requiredStrength"), Is.GreaterThanOrEqualTo(1));
+                Assert.That(Value(data, "requiredStrength"), Is.GreaterThanOrEqualTo(0));
+                Assert.That(Value(data, "requiredDexterity"), Is.GreaterThanOrEqualTo(0));
+                Assert.That(Value(data, "strengthDamageScaling"), Is.GreaterThanOrEqualTo(0));
+                Assert.That(Value(data, "dexterityDamageScaling"), Is.GreaterThanOrEqualTo(0));
+                Assert.That(Value(data, "minimumStrengthSpeed"), Is.InRange(.1f, 1f));
+                Assert.That(Value(data, "minimumRequirementDamage"), Is.InRange(.1f, 1f));
                 Assert.That(Value(data, "blockChipFraction"), Is.InRange(0f, 1f));
                 Assert.That(Value(data, "guardHalfAngle"), Is.InRange(0f, 180f));
                 Assert.That(Value(data, "deflectPostureDamage"), Is.GreaterThanOrEqualTo(0));
@@ -77,6 +82,29 @@ namespace NewSoloLeveling.Tests.Editor
                 Assert.That(Value(posture, "recoveryDelay"), Is.GreaterThanOrEqualTo(0));
                 Assert.That(Value(posture, "brokenDuration"), Is.GreaterThan(0));
                 Assert.That(Value(posture, "lowHealthRecoveryFactor"), Is.InRange(0f, 1f));
+            }
+        }
+
+        [Test]
+        public void PlayerPrefab_HasConfiguredProgressionAndFourAttributes()
+        {
+            var player = AssetDatabase.LoadAssetAtPath<GameObject>(Characters + "Player.prefab");
+            using (var stats = ComponentData(player, "CharacterStats"))
+            using (var progression = ComponentData(player, "CharacterProgression"))
+            {
+                foreach (string attribute in new[] { "strength", "dexterity", "posture", "vitality" })
+                    Assert.That(Property(stats, attribute).intValue, Is.GreaterThanOrEqualTo(0));
+                var config = Property(stats, "progressionData").objectReferenceValue;
+                Assert.That(config, Is.Not.Null);
+                using (var balance = new SerializedObject(config))
+                {
+                    Assert.That(Property(balance, "firstLevelExperience").intValue, Is.GreaterThan(0));
+                    Assert.That(Property(balance, "experienceIncreasePerLevel").intValue, Is.GreaterThanOrEqualTo(0));
+                    Assert.That(Property(balance, "pointsPerLevel").intValue, Is.GreaterThan(0));
+                }
+                Assert.That(Property(progression, "level").intValue, Is.EqualTo(1));
+                Assert.That(Property(progression, "experience").longValue, Is.Zero);
+                Assert.That(Property(progression, "unspentPoints").longValue, Is.Zero);
             }
         }
 

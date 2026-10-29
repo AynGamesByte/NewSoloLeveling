@@ -1,0 +1,37 @@
+CombatTest: actual Play Mode checks
+PASS: Player has the authored stats and progression components
+PASS: Editable character panel is authored and initially closed
+PASS: Initial reference attributes preserve authored HP and posture
+PASS: XP below threshold does not award a level or points
+PASS: One reward can cross multiple levels and retain exact XP remainder
+PASS: Increasing XP requirements and unspent points accumulate correctly
+PASS: Invalid XP and attribute requests cannot change progression
+PASS: Vitality increases maximum HP without healing current HP
+PASS: Posture allocation preserves accumulated pressure and an existing break
+PASS: Points can be assigned independently to all four attributes
+PASS: An exhausted point budget rejects further allocations
+PASS: Repeated initialization and reenable neither refill resources nor reset progression
+PASS: Vitality allocation cannot resurrect a dead character
+PASS: Large constant-cost XP rewards finish with no integer overflow or per-level loop
+PASS: Strength removes the weapon speed penalty at its requirement and never exceeds normal speed
+PASS: Weapon damage supports independent Strength and Dexterity scaling
+PASS: Zero scaling coefficient excludes an attribute from weapon damage
+PASS: Insufficient Dexterity penalizes damage while leaving attack speed unchanged
+PASS: Weapon equip remains available even when attributes do not meet its requirements
+PASS: A Strength requirement is an efficiency penalty rather than an equip restriction
+PASS: Direct combat HP damage uses the attacker's calculated weapon damage
+PASS: Chip damage uses the same calculated attack damage before the defender's block fraction
+PASS: Ordinary fixed-window parry remains the sole successful parry result
+PASS: Earned level point can increase player Dexterity
+PASS: Dexterity increases parry posture damage without changing attack, movement, dodge or parry-window speed
+PASS: A lethal hit grants XP once; further hits on a corpse grant none
+PASS: An unrelated death cannot reuse an earlier nonlethal attack's attribution
+PASS: Actual animation can start a deathblow against the broken enemy
+PASS: An animation-timed deathblow grants the same single death reward
+PASS: Zero-reward training targets do not award XP
+PASS: Respawn preserves level, XP and allocated attributes
+PASS: C opens the authored panel, releases the pointer and blocks gameplay input
+PASS: A real mouse click on the uGUI allocation button spends one point and refreshes its value
+PASS: Escape closes the character panel and restores gameplay input
+RESULT: PASS
+All checks passed.

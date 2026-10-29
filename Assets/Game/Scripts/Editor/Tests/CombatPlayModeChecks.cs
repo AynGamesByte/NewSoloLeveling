@@ -62,7 +62,8 @@ namespace SoloLeveling.Combat.Editor
                 bool movesets = SessionState.GetBool("CombatPrototype.Movesets", false);
                 bool contacts = SessionState.GetBool("CombatPrototype.Contacts", false);
                 bool forgiveness = SessionState.GetBool("CombatPrototype.Forgiveness", false);
-                activeReportPath = forgiveness ? "Library/CombatForgiveness.tests.txt" : contacts ? "Library/CombatContacts.tests.txt" : movesets ? "Library/CombatMovesets.tests.txt" : SessionState.GetBool("CombatPrototype.ForestWeapons", false) ? "Library/CombatWeapons.forest-tests.txt" : ReportPath;
+                bool progression = SessionState.GetBool("CombatPrototype.Progression", false);
+                activeReportPath = progression ? "Library/CombatProgression.tests.txt" : forgiveness ? "Library/CombatForgiveness.tests.txt" : contacts ? "Library/CombatContacts.tests.txt" : movesets ? "Library/CombatMovesets.tests.txt" : SessionState.GetBool("CombatPrototype.ForestWeapons", false) ? "Library/CombatWeapons.forest-tests.txt" : ReportPath;
                 report = new StringBuilder("CombatTest: actual Play Mode checks\n");
                 runtimeError = null; deadline = EditorApplication.timeSinceStartup + 240; waitUntil = 0; lastFrame = -1;
                 savedBackground = Application.runInBackground; Application.runInBackground = true;
@@ -72,7 +73,8 @@ namespace SoloLeveling.Combat.Editor
                 InputSystem.settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
                 InputSystem.settings.editorInputBehaviorInPlayMode = InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
                 Application.logMessageReceived += Log;
-                routine = forgiveness ? Forgiveness() : contacts ? Contacts() : movesets ? Movesets() : SessionState.GetBool("CombatPrototype.ForestWeapons", false) ? ForestWeapons() : Checks();
+                routine = progression ? ProgressionOnly() : forgiveness ? Forgiveness() : contacts ? Contacts() : movesets ? Movesets() : SessionState.GetBool("CombatPrototype.ForestWeapons", false) ? ForestWeapons() : Checks();
+                SessionState.SetBool("CombatPrototype.Progression", false);
                 SessionState.SetBool("CombatPrototype.Forgiveness", false);
                 SessionState.SetBool("CombatPrototype.Contacts", false);
                 SessionState.SetBool("CombatPrototype.Movesets", false);
@@ -110,7 +112,8 @@ namespace SoloLeveling.Combat.Editor
         }
         static void Cleanup()
         {
-            EditorApplication.update -= Tick; Application.logMessageReceived -= Log; routine = null;
+            EditorApplication.update -= Tick; Application.logMessageReceived -= Log;
+            (routine as IDisposable)?.Dispose(); routine = null;
             if (capturedInputSettings)
             {
                 Application.runInBackground = savedBackground;
@@ -311,9 +314,23 @@ namespace SoloLeveling.Combat.Editor
             p.attackSpeedMultiplier = 2; n0 = p.AttackNormalizedTime; yield return .12f; float fastDelta = p.AttackNormalizedTime - n0;
             Check(fastDelta > slowDelta * 2.3f, "Changing speed during a swing immediately retimes its animation and combat clock");
             while (p.IsAttacking) yield return null;
-            p.attackSpeedMultiplier = 1; p.strength = 0; float weak = p.EffectiveAttackSpeed;
-            p.strength = 30; float mastered = p.EffectiveAttackSpeed; p.strength = 10;
-            Check(weak < .6f && mastered > 1, "Strength requirement slows weak attacks and mastery increases speed");
+            p.attackSpeedMultiplier = 1;
+            var speedWeapon = Object.Instantiate(p.weapon);
+            var originalWeapon = p.weapon;
+            try
+            {
+                p.weapon = speedWeapon;
+                speedWeapon.requiredStrength = Mathf.Max(1, p.Strength) * 3;
+                float weak = p.EffectiveAttackSpeed;
+                speedWeapon.requiredStrength = p.Strength;
+                float adequate = p.EffectiveAttackSpeed;
+                speedWeapon.requiredStrength = Mathf.Max(0, p.Strength - 5);
+                float surplus = p.EffectiveAttackSpeed;
+                Check(weak < adequate && Mathf.Approximately(adequate, surplus)
+                    && Mathf.Approximately(adequate, speedWeapon.baseAttackSpeed),
+                    "Strength below requirement slows attacks; meeting and exceeding it gives normal speed");
+            }
+            finally { p.weapon = originalWeapon; Object.Destroy(speedWeapon); }
 
             Reset(p, e); yield return .1f;
             p.SetGuard(true);
@@ -456,6 +473,9 @@ namespace SoloLeveling.Combat.Editor
             InputSystem.QueueStateEvent(keyboard, new KeyboardState()); yield return .08f;
             Check(weapons.CurrentIndex == 7, "Numpad 8 also selects Requiem");
             weapons.Select(0); input.enabled = false; drivingInput = false;
+            var progressionChecks = ProgressionChecks(p, e);
+            try { while (progressionChecks.MoveNext()) yield return progressionChecks.Current; }
+            finally { (progressionChecks as IDisposable)?.Dispose(); }
             ScreenCapture.CaptureScreenshot("Library/CombatPrototype.play.png"); yield return .4f;
             Check(File.Exists("Library/CombatPrototype.play.png"), "Play Mode screenshot captured");
         }

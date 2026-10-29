@@ -11,6 +11,8 @@ COMBAT.md не создаётся. Источник правил — `CharacterC
   пересечением active-окна с пройденным интервалом кадра, включая пропущенное
   медленным кадром окно. Скорость = baseAttackSpeed × StrengthSpeed(strength)
   × attackSpeedMultiplier × playbackSpeed конкретной атаки.
+  После подключения CharacterStats StrengthSpeed ограничен1: недостаток силы
+  замедляет оружие, достижение/превышение требования даёт обычную скорость.
 - **Deflect:** отдельные часы Time.time. При новом SetGuard(true) окно
   открывается только если персонаж может действовать, не атакует/не уклоняется,
   истёк cooldown и выдержана пауза после отпускания. DeflectReady использует
@@ -19,7 +21,8 @@ COMBAT.md не создаётся. Источник правил — `CharacterC
   Это проверенные текущие значения prefab, не новый баланс для всех персонажей.
 - **Фронтальный блок:** направление проверяется по guardHalfAngle оружия.
   Deflect сохраняет HP защитника, добавляет атакующему
-  `deflectPostureDamage + attack.postureDamage × 0.25` и прерывает атаку.
+  `(deflectPostureDamage + attack.postureDamage × 0.25) × Dexterity-множитель защитника`
+  и прерывает атаку. Характеристики не меняют фиксированное окно Deflect.
   Обычный блок снимает `healthDamage × blockChipFraction` и добавляет полную
   postureDamage защитнику. Удар за пределами guard-конуса обходит блок.
 - **Обычное попадание:** полная healthDamage и postureDamage × 0.7;

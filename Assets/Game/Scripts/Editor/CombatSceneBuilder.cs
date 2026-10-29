@@ -313,6 +313,12 @@ namespace SoloLeveling.Combat.Editor
             flash.rectTransform.anchorMin = Vector2.zero; flash.rectTransform.anchorMax = Vector2.one; flash.rectTransform.offsetMin = flash.rectTransform.offsetMax = Vector2.zero;
             flash.color = Color.clear; flash.raycastTarget = false; ui.flash = flash;
             CombatWeaponCatalogBuilder.AddWeaponLabel(ui);
+            var progression = AssetDatabase.LoadAssetAtPath<CharacterProgressionData>(CharacterProgressionSetup.ConfigPath);
+            if (progression)
+            {
+                CharacterProgressionSetup.ConfigurePlayer(player, progression);
+                CharacterProgressionSetup.ConfigureUI(ui, player);
+            }
         }
         static Sprite WhiteSprite()
         {

@@ -12,6 +12,13 @@ namespace SoloLeveling.Combat
         public event Action Died;
         void Awake() => Restore();
         public void Restore() => Current = maximum;
+        // Stat changes preserve current HP. Initial character setup may fill a living actor.
+        public void SetMaximum(float value, bool fill = false)
+        {
+            if (float.IsNaN(value) || float.IsInfinity(value)) return;
+            maximum = Mathf.Max(1, value);
+            Current = fill && !IsDead ? maximum : Mathf.Min(Current, maximum);
+        }
         public void Damage(float amount)
         {
             if (IsDead) return;

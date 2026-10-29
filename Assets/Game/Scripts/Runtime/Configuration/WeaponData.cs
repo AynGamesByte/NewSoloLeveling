@@ -41,11 +41,17 @@ namespace SoloLeveling.Combat
     [CreateAssetMenu(menuName = "Combat/Weapon", fileName = "Weapon")]
     public sealed class WeaponData : ScriptableObject
     {
-        [Min(1)] public float requiredStrength = 10;
+        [Header("Requirements and damage scaling (temporary balance)")]
+        [Min(0)] public float requiredStrength = 10;
+        [Min(0)] public float requiredDexterity;
+        [Tooltip("Fraction of base attack damage per Strength above the character's starting attribute.")]
+        [Min(0)] public float strengthDamageScaling = .01f;
+        [Tooltip("Fraction of base attack damage per Dexterity above the character's starting attribute.")]
+        [Min(0)] public float dexterityDamageScaling = .01f;
+        [Range(.1f, 1)] public float minimumRequirementDamage = .5f;
+        [Header("Attack playback")]
         [Min(.1f)] public float baseAttackSpeed = 1;
         [Range(.1f, 1)] public float minimumStrengthSpeed = .42f;
-        [Range(0, .1f)] public float masterySpeedPerStrength = .012f;
-        [Range(1, 2)] public float maximumMasterySpeed = 1.35f;
         public AttackDefinition light = new AttackDefinition();
         [Tooltip("Following light attacks, starting with M1 2. The light field above is M1 1.")]
         public AttackDefinition[] lightCombo = Array.Empty<AttackDefinition>();
@@ -64,10 +70,22 @@ namespace SoloLeveling.Combat
 
         public float StrengthSpeed(float strength)
         {
-            float required = Mathf.Max(1, requiredStrength);
-            return strength < required
-                ? Mathf.Lerp(minimumStrengthSpeed, 1, Mathf.Clamp01(strength / required))
-                : Mathf.Min(maximumMasterySpeed, 1 + (strength - required) * masterySpeedPerStrength);
+            if (requiredStrength <= 0 || strength >= requiredStrength) return 1;
+            return Mathf.Lerp(Mathf.Clamp(minimumStrengthSpeed, .1f, 1), 1,
+                Mathf.Clamp01(strength / requiredStrength));
+        }
+        public bool MeetsRequirements(float strength, float dexterity) =>
+            strength >= requiredStrength && dexterity >= requiredDexterity;
+
+        public float DamageMultiplier(float strength, float dexterity, int startingAttribute = 10)
+        {
+            float strengthRatio = requiredStrength > 0 ? Mathf.Clamp01(strength / requiredStrength) : 1;
+            float dexterityRatio = requiredDexterity > 0 ? Mathf.Clamp01(dexterity / requiredDexterity) : 1;
+            float efficiency = Mathf.Lerp(Mathf.Clamp(minimumRequirementDamage, .1f, 1), 1,
+                Mathf.Min(strengthRatio, dexterityRatio));
+            float scaling = 1 + Mathf.Max(0, strength - startingAttribute) * Mathf.Max(0, strengthDamageScaling)
+                + Mathf.Max(0, dexterity - startingAttribute) * Mathf.Max(0, dexterityDamageScaling);
+            return scaling * efficiency;
         }
         void OnValidate()
         {

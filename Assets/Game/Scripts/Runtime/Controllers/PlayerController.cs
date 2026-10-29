@@ -17,6 +17,9 @@ namespace SoloLeveling.Combat
         public float coyoteTime = .1f;
         public float jumpBuffer = .12f;
         public CharacterCombat LockTarget { get; private set; }
+        public bool UIInputBlocked => uiInputBlocked || Time.frameCount <= uiInputResumeFrame;
+        bool uiInputBlocked;
+        int uiInputResumeFrame = -1;
         public bool Grounded => controller && controller.isGrounded;
         public bool Airborne => !Grounded && (verticalVelocity > 0 || Time.time - lastGrounded > coyoteTime);
         CharacterController controller;
@@ -30,6 +33,7 @@ namespace SoloLeveling.Combat
         void OnApplicationFocus(bool focused) { if (!focused && combat && isActiveAndEnabled) { combat.SetGuard(false); combat.ClearAttackBuffer(); } }
         void Update()
         {
+            if (UIInputBlocked) { combat.SetGuard(false); Move(Vector3.zero, false); return; }
             var keyboard = Keyboard.current; var mouse = Mouse.current;
             if (keyboard == null || mouse == null) return;
             if (keyboard.escapeKey.wasPressedThisFrame)
@@ -58,6 +62,12 @@ namespace SoloLeveling.Combat
             if (mouse.leftButton.wasPressedThisFrame) combat.TryAttack(shift, Airborne);
         }
         public void RequestJump() { if (combat.CanAct && !combat.IsAttacking && !combat.IsDodging) jumpRequested = Time.time; }
+        public void SetUIInputBlocked(bool blocked)
+        {
+            uiInputBlocked = blocked;
+            if (!blocked) uiInputResumeFrame = Time.frameCount;
+            if (blocked) { combat.SetGuard(false); combat.ClearAttackBuffer(); jumpRequested = -100; }
+        }
         void Move(Vector3 direction, bool sprint)
         {
             if (controller.isGrounded)

@@ -1,31 +1,38 @@
 ﻿# Goal
-Завершён локальный визуальный проход ForestTest и проверена работа новой роли Level Designer.
+Реализована базовая система четырёх характеристик, XP/уровней и распределения очков с существующим боем и editable uGUI. Работа завершена локально.
 
-# Established Facts
-- Live MCP: NewSoloLeveling@2ea2681444326941, Unity 6000.3.6f1, C:/Users/user/NewSoloLeveling, WebGL.
-- Все 6 custom roles доступны; level_designer реально запущен через agent_type и выполнил задачу.
-- Рабочее дерево изначально содержит пользовательские изменения; Git mutations не выполнялись.
-- Бекап: Assets/Game/Scenes/Backups/ForestTest_BeforeTeamVisualPass_20261029.unity.
-- SHA256 исходника/бекапа: 2B949327FEB542598B82079E108DB576E704C547788196D30E71EB228BB8056C.
+# Ownership
+- Главный интегрировал код, Editor, UI, тесты. stats_progression завершил3 core-файла.
+- Активных специалистов/работ в Editor нет.
 
-# Ownership and Decisions
-- Level Designer завершил работу и освободил Editor. Главный снова владеет Editor.
-- Правки только декора ForestTest: shared prefab/material/mesh, runtime, gameplay, holders, HUD, камера, свет/fog сохранены.
+# Relevant Files
+- Runtime/Combat: CharacterStats.cs, CharacterProgression.cs, CharacterCombat.cs, Health.cs, Posture.cs.
+- Runtime/Configuration: CharacterProgressionData.cs, WeaponData.cs.
+- Runtime/Presentation: CharacterProgressionUI.cs, CombatUI.cs; Controllers/PlayerController.cs.
+- Editor/CharacterProgressionSetup.cs; Editor/Tests/CombatProgressionChecks.cs и существующий runner.
+- Assets/Game/Configs/CharacterProgression.asset; Player.prefab; CombatTest/ForestTest.
+- Assets/Game/Documentation/CharacterProgression.md; Captures/CharacterProgression/Verification.md.
 
-# Completed
-- Добавлен Forest_Level/VisualPass_20261029: 3 группы, 24 связанных prefab, 64 Renderer, 0 Collider/MonoBehaviour.
-- Осмотрены пары Game View 1392x783: Main, Passage, Conifer и PassageDetail_Final.
-- Все 3552 исходных компонента совпали; 315 Collider и 41 MonoBehaviour сохранены.
-- 432 статические PhysX-пробы пола/капсулы по выбранному пути до (-11,218): 0 ошибок. Play Mode не запускался.
-- Root: SHA256 всех 1652 исходных файлов: изменилась только ForestTest.unity, отсутствующих 0; бекап исходный.
-- Root: сравнение YAML только чтением: 56 новых блоков, удалений 0; единственное изменение старого блока — новый child Forest_Level.
-- Финальный live state: ForestTest clean/Edit Mode, ready, no compilation. Console: 0 errors, 1 служебный MCP WebSocket warning; последующие calls успешны.
-- Отчёт Tools/ForestLevel/TeamVisualPass_20261029.md; кадры/проверки Captures/ForestTeamPass_20261029/.
+# Decisions
+- Временный баланс в Inspector; базовые10 сохраняют authored HP/стойкость/урон.
+- Strength замедляет только ниже требования. Dexterity не меняет скорость/движение/дэш/окно парирования.
+- Рост HP сохраняет абсолютный Current без лечения; рост стойкости сохраняет давление и broken-state.
+- XP за смертельный удар/добивание однократно; training sentinel0. Menu Tools/RPG/Grant One Level (Play Mode) для проверки.
+- Прогресс переживает Respawn того же экземпляра, без переноса между сценами и долговременного сохранения.
+- C открывает панель, C/Esc закрывают; мир продолжает работать. Static uGUI создана Editor tooling.
 
-# Limitations
-- Play Mode, боевые suites, WebGL build/browser profiling не запускались.
-- В некоторых Edit Mode кадрах HUD text рисуется частично; сериализованные UI-компоненты неизменны.
-- Проверен выбранный путь, не вся площадь уровня; RouteProbe.json — первоначальный диагностический отрезок, финал в Validation.json.
+# Verified
+- UTF EditMode12/12 PASS; core Play Mode161PASS (127 прежних и34 новых); адресная прогрессия повторно34PASS.
+- Реальные C/Esc и mouse click по+; actual-Animator deathblow XP.
+- Осмотр GameView CombatTest/ForestTest958x539 и512x512.
+- Сцены: исходные объекты/Transform/Renderer/Collider и holders сохранены, добавлены только UI/EventSystem.
+- Итоговый Editor: ForestTest clean/Edit Mode, GameView size/maximized восстановлены; Console0 ошибок/предупреждений.
+- Временный bootstrap удалён; использован cached MCP10.3.0 без установки зависимостей.
+- Исходное чужое изменение Tools/RBXMonkeyBulk не затрагивалось. Git mutations не выполнялись.
+
+# Limits
+- Баланс временный; WebGL build/browser и profiling не запускались.
+- Полный отчёт и артефакты: Captures/CharacterProgression/.
 
 # Next
-- Передать пользователю результат, backup, кадры и границы проверки.
+- Передать пользователю краткий результат, управление, временный баланс и границы сохранения.

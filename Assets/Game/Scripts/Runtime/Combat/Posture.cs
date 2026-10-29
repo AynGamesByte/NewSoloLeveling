@@ -21,6 +21,13 @@ namespace SoloLeveling.Combat
         float brokenUntil;
         void Awake() { health = GetComponent<Health>(); ResetPosture(); }
         public void Pressure() => lastPressure = Time.time;
+        public void SetMaximum(float value)
+        {
+            if (float.IsNaN(value) || float.IsInfinity(value)) return;
+            maximum = Mathf.Max(1, value);
+            Current = Mathf.Min(Current, maximum);
+            // Increasing capacity must not recover an existing posture break or reset pressure.
+        }
         public void Add(float amount)
         {
             if (health.IsDead || IsBroken) return;
