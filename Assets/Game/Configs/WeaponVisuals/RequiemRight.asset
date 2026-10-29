@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d22aeed3d5dbffe4b8689fe59ddab8a5, type: 3}
+  m_Name: RequiemRight
+  m_EditorClassIdentifier: Assembly-CSharp::SoloLeveling.Combat.WeaponVisualData
+  model: {fileID: 919132149155446097, guid: f18440b9b68dd8648ae6aa43cd42720c, type: 3}
+  materialOverride: {fileID: 2100000, guid: 6df63f06139cad340848767c4a772470, type: 2}
+  gripPoint: {x: 0, y: -1.85, z: 0}
+  damageBasePoint: {x: 0, y: -2.9, z: 0}
+  tipPoint: {x: 0, y: 2.97, z: 0}
+  scaleMultiplier: 1
+  hitRadius: 0.5
+  gripOffset: {x: -0.00000012425619, y: 0.061748933, z: -0.13231918}
+  gripEulerAngles: {x: 270, y: 0.000003938552, z: 0}

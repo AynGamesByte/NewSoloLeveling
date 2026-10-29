@@ -1,0 +1,85 @@
+# NewSoloLeveling: карта текущего проекта
+
+Аудит 29.10.2026. Источники: код и ассеты `Assets/Game`, manifest/lock,
+live UnityMCP. Это карта существующего прототипа, не план новых систем.
+
+## Техническая основа
+
+Unity 6000.3.6f1; активная платформа WebGL; URP 17.3.0; uGUI 2.0.0;
+Input System 1.18.0; Test Framework 1.6.0; AI Navigation 2.0.9 установлен,
+но существующий `EnemyAI` перемещается CharacterController, не NavMeshAgent.
+UnityMCP подключён пакетом `com.coplaydev.unity-mcp` с git main; точную
+установленную ревизию проверять по packages-lock, не обновлять автоматически.
+Runtime и Editor пока используют predefined assemblies; не разделять их
+новыми asmdef только ради тестов.
+
+## Поток игровых данных
+
+`PlayerController` / `EnemyAI` → `CharacterCombat` → Animator через
+`CombatAnimationController` → normalizedTime в `CharacterCombat.LateUpdate`
+→ `HitDetection` → `CharacterCombat.ReceiveHit` → `Health` / `Posture`.
+`CombatFeedback` и `CombatUI` показывают результат. `CameraController`
+обрабатывает обзор от третьего лица, захват цели и коллизию камеры.
+
+| Область | Существующие компоненты и данные |
+|---|---|
+| Бой | CharacterCombat: фазы, combo buffer, guard/deflect, dodge, air attack, deathblow, respawn |
+| Контакт | HitDetection: sweep капсулы вдоль Blade Base/Tip, две руки, исключение повторного урона за взмах, environment linecast |
+| Ресурсы | Health: урон/смерть; Posture: накопление, слом, восстановление с зависимостью от HP |
+| Конфигурация | WeaponData / AttackDefinition / DodgeDefinition; WeaponLoadoutData; WeaponVisualData; CombatRigData |
+| Экипировка | WeaponSwitcher: 8 наборов, очередь смены, Animator override, модели рук |
+| Представление | CombatAnimationController, CombatFeedback, CombatUI, WeaponGripHandle |
+
+Исходники — `Assets/Game/Scripts/Runtime/{Combat,Controllers,Configuration,Presentation}`,
+namespace `SoloLeveling.Combat`. Баланс находится в `Assets/Game/Configs`,
+а не только в значениях по умолчанию C#.
+
+## Сцены, префабы, UI
+
+- `Assets/Game/Scenes/CombatTest.unity` — арена, Player и TrainingSentinel;
+  единственная включённая сцена в EditorBuildSettings на дату аудита.
+- `Assets/Game/Scenes/ForestTest.unity` — рабочая сцена с тем же боем, хабом,
+  Forest_Level и лесным продолжением. Live-проверка: активна, сохранена,
+  не в Play Mode; найдены Player, TrainingSentinel, Third Person Camera,
+  Combat Feedback и Combat HUD.
+- `Prefabs/Characters/{Player,TrainingSentinel}.prefab` — общие боевые компоненты.
+  В ForestTest оружие — ручные holders под RightHand/LeftHand;
+  в CombatTest применяется профильная схема. Отличия сохранять.
+- `Prefabs/NatureForest*` — существующее окружение; `Prefabs/Monsters` и
+  `Samples/GiantMonstersPackV1` — наборы монстров и preview. Наличие prefab
+  не означает подключённого боевого противника или encounter-системы.
+- `Development/WeaponFitting/{WeaponFitting,AllWeaponFitting}.unity` — Editor-подгонка.
+  `Scenes/Backups` — резервные копии; не включать в сборку.
+- `Combat HUD` — авторская сценовая иерархия Canvas ScreenSpaceOverlay,
+  CanvasScaler, Image и **legacy UnityEngine.UI.Text**, ссылки в CombatUI.
+  Сейчас HUD обновляется в Update. Не выполнять миграцию TMP или event-driven
+  рефакторинг без отдельной задачи. Инвентарь, главное меню и RPG-прогрессия
+  в исследованном runtime не обнаружены; их устройство требует обсуждения.
+
+## Editor и внешние источники
+
+`Scripts/Editor`: CombatSceneBuilder, CombatWeaponCatalogBuilder,
+CombatMovesetBuilder, CombatAnimationImport, ForestLevelBuilder (partial),
+ForestWeaponHoldersBuilder, WeaponGripFittingWindow, импортеры монстров,
+CombatWebGLBuild и существующие проверки `Editor/Tests`.
+Builders изменяют ассеты/сцены; команда «rebuild» не является read-only проверкой.
+
+`Art` — FBX и OBJ; `Animations/Clips` — подготовленные .anim;
+`Animations/Controllers` — базовый Combat.controller и overrides.
+Roblox/Blender-инструменты лежат вне Assets в `Tools/RBXMonkeyBulk`.
+Пайплайн: [BlenderPipeline.md](Assets/Game/Documentation/BlenderPipeline.md).
+
+## Документы без дублирования
+
+- Бой и текущее поведение: [Tools/CombatUpgrade/README_RU.md](Tools/CombatUpgrade/README_RU.md)
+  и связанный [ContactForgiveness_RU.md](Tools/CombatUpgrade/ContactForgiveness_RU.md).
+  Отдельный COMBAT.md не создаётся.
+- Анимации: существующий [BlenderPipeline.md](Assets/Game/Documentation/BlenderPipeline.md).
+  Отдельный ANIMATION_PIPELINE.md не создаётся.
+- [ART_STYLE.md](ART_STYLE.md) — визуальные ограничения и нерешённые вопросы.
+- [DEVELOPMENT_WORKFLOW.md](DEVELOPMENT_WORKFLOW.md) — команда, Skills, MCP,
+  тесты, Visual QA и результаты текущей проверки.
+
+Старые отчёты в Verification.md описывают конкретные прошлые прогоны.
+Полная WebGL-сборка, реальные браузерные бюджеты, прогрессия и финальный
+дизайн RPG-интерфейса этим аудитом не установлены.

@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4342a790aba626f4fa881e281b4c2b6c, type: 3}
+  m_Name: Lance
+  m_EditorClassIdentifier: Assembly-CSharp::SoloLeveling.Combat.WeaponLoadoutData
+  displayName: Lance
+  weapon: {fileID: 11400000, guid: 04e6f33f31bf34944ba62459567991a5, type: 2}
+  controller: {fileID: 22100000, guid: aad95203d904bb346a40a1dac2e87076, type: 2}
+  guardReaction: {fileID: 7400000, guid: 412431be5d821ef4390893ca74ff28e0, type: 2}
+  hitReaction: {fileID: 7400000, guid: 67e73e2d6e89d7749a101bc0db0c9b07, type: 2}
+  rightHandVisual: {fileID: 11400000, guid: d5fe33f63b5812b449a199d5531938b8, type: 2}
+  leftHandVisual: {fileID: 0}
+  rightMeshName: 
+  leftMeshName: 

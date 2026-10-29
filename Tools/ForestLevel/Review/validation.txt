@@ -1,0 +1,25 @@
+ForestTest editor validation
+Scene: Assets/Game/Scenes/ForestTest.unity
+Forest extent: 220 m x 476 m; mostly level ground; one 6 m lookout.
+Mesh instances: 6567; colliders: 1335
+Nature meshes used: 92
+Tree instances: 985
+Triangles before static batching: 539304
+Main route: 564,0 m; issues=0
+Eastern fork: 150,3 m; issues=0
+Side route 1: 55,3 m; issues=0
+Side route 2: 92,0 m; issues=0
+Side route 3: 190,6 m; issues=0
+Side route 4: 185,5 m; issues=0
+Side route 5: 94,6 m; issues=0
+Total route network length (excluding returns): 1332,3 m
+Walk speed retained: 3,2 m/s. Main, alternate fork, loops and return trips target 10-15 min exploration; not a timed playthrough.
+Ground/capsule samples: 1726. Issues: 0
+Player controller: Player; camera: Third Person Camera; camera obstacle mask: 1024
+Player enabled=True; CharacterController enabled=True; CameraController enabled=True
+Existing character, weapon, animation, AI and camera references: valid.
+Saved scene dirty=False; playing=False
+URP: PC_RPAsset (UnityEngine.Rendering.Universal.UniversalRenderPipelineAsset); no additional render packages.
+Grass/flowers colliders: 0
+Source Nature FBX is referenced directly; no model importer changes.
+Source CombatTest remains unchanged on disk. North railing split only in ForestTest.

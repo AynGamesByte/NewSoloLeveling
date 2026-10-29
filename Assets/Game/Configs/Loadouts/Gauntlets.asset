@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4342a790aba626f4fa881e281b4c2b6c, type: 3}
+  m_Name: Gauntlets
+  m_EditorClassIdentifier: Assembly-CSharp::SoloLeveling.Combat.WeaponLoadoutData
+  displayName: Gauntlets
+  weapon: {fileID: 11400000, guid: 0a26994f1c348a448b4c11d46486b183, type: 2}
+  controller: {fileID: 22100000, guid: 373452fb1abe54e41a15a61a8b38e2a6, type: 2}
+  guardReaction: {fileID: 7400000, guid: dba3af7d45066854d8e0378e00e71873, type: 2}
+  hitReaction: {fileID: 7400000, guid: add14dc42984c524aa76dfac33de81bb, type: 2}
+  rightHandVisual: {fileID: 11400000, guid: d0893dbfa088b5444896d48f237ef5d5, type: 2}
+  leftHandVisual: {fileID: 11400000, guid: af6c726fb6aa8e14b900d0b14751e827, type: 2}
+  rightMeshName: Rightfist
+  leftMeshName: Leftfist

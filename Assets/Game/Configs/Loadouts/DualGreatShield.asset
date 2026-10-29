@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4342a790aba626f4fa881e281b4c2b6c, type: 3}
+  m_Name: DualGreatShield
+  m_EditorClassIdentifier: Assembly-CSharp::SoloLeveling.Combat.WeaponLoadoutData
+  displayName: Dual Great Shield
+  weapon: {fileID: 11400000, guid: bdc16359d46cc614085b58b7325c990d, type: 2}
+  controller: {fileID: 22100000, guid: b799516f56fa5364e803df50ecfb1296, type: 2}
+  guardReaction: {fileID: 7400000, guid: d832094459cb13a4daf587825a98af34, type: 2}
+  hitReaction: {fileID: 7400000, guid: ade918052cc426846b15117d7b396e9c, type: 2}
+  rightHandVisual: {fileID: 11400000, guid: 11f7c0500e0d040459f3ac58bfe4e5da, type: 2}
+  leftHandVisual: {fileID: 11400000, guid: 944bb07c14073114fb4836914c2b6728, type: 2}
+  rightMeshName: 
+  leftMeshName: 

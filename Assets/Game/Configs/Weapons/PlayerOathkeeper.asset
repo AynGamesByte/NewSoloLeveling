@@ -1,0 +1,125 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d4d3395823652ac459d9b81542439efa, type: 3}
+  m_Name: PlayerOathkeeper
+  m_EditorClassIdentifier: Assembly-CSharp::SoloLeveling.Combat.WeaponData
+  requiredStrength: 10
+  baseAttackSpeed: 1
+  minimumStrengthSpeed: 0.42
+  masterySpeedPerStrength: 0.012
+  maximumMasterySpeed: 1.35
+  light:
+    clip: {fileID: 7400000, guid: bffc07b5c0090a540b87ef9c031e166d, type: 2}
+    animatorState: LightAttack
+    playbackSpeed: 1.05
+    activeStart: 0.21
+    activeEnd: 0.4
+    comboInputFrom: 0
+    comboAcceptFrom: 0.78
+    healthDamage: 18
+    postureDamage: 24
+    forwardTravel: 0.35
+    telegraphColor: {r: 1, g: 0.72, b: 0.22, a: 1}
+  lightCombo:
+  - clip: {fileID: 7400000, guid: 8632139b76769c24f8d7ed4310d83384, type: 2}
+    animatorState: LightAttack2
+    playbackSpeed: 1.05
+    activeStart: 0.22
+    activeEnd: 0.41
+    comboInputFrom: 0
+    comboAcceptFrom: 0.78
+    healthDamage: 18
+    postureDamage: 24
+    forwardTravel: 0.35
+    telegraphColor: {r: 1, g: 0.72, b: 0.22, a: 1}
+  - clip: {fileID: 7400000, guid: bbe67259658ef8f40979a6489621439a, type: 2}
+    animatorState: LightAttack3
+    playbackSpeed: 1.05
+    activeStart: 0.09
+    activeEnd: 0.27
+    comboInputFrom: 0
+    comboAcceptFrom: 0.78
+    healthDamage: 18
+    postureDamage: 24
+    forwardTravel: 0.35
+    telegraphColor: {r: 1, g: 0.72, b: 0.22, a: 1}
+  - clip: {fileID: 7400000, guid: 49235d0851084a742880c0d85801d271, type: 2}
+    animatorState: LightAttack4
+    playbackSpeed: 1.05
+    activeStart: 0.07
+    activeEnd: 0.26
+    comboInputFrom: 0
+    comboAcceptFrom: 0.78
+    healthDamage: 18
+    postureDamage: 24
+    forwardTravel: 0.35
+    telegraphColor: {r: 1, g: 0.72, b: 0.22, a: 1}
+  - clip: {fileID: 7400000, guid: 88a54ac72ef79e3448c8d89356081a1c, type: 2}
+    animatorState: LightAttack5
+    playbackSpeed: 1.05
+    activeStart: 0.3
+    activeEnd: 0.49
+    comboInputFrom: 0
+    comboAcceptFrom: 0.78
+    healthDamage: 18
+    postureDamage: 24
+    forwardTravel: 0.35
+    telegraphColor: {r: 1, g: 0.72, b: 0.22, a: 1}
+  heavy:
+    clip: {fileID: 7400000, guid: 00144225b43b35f48b2a65d1d82dcca9, type: 2}
+    animatorState: HeavyAttack
+    playbackSpeed: 0.83333343
+    activeStart: 0.3
+    activeEnd: 0.49
+    comboInputFrom: 0
+    comboAcceptFrom: 0.78
+    healthDamage: 30
+    postureDamage: 38
+    forwardTravel: 0.9
+    telegraphColor: {r: 1, g: 0.72, b: 0.22, a: 1}
+  airLight:
+    clip: {fileID: 7400000, guid: d2944ee37bda3104f9fd69d2d1fafee9, type: 2}
+    animatorState: AirLightAttack
+    playbackSpeed: 1.05
+    activeStart: 0.36
+    activeEnd: 0.6
+    comboInputFrom: 0
+    comboAcceptFrom: 0.78
+    healthDamage: 18
+    postureDamage: 24
+    forwardTravel: 0.15
+    telegraphColor: {r: 1, g: 0.72, b: 0.22, a: 1}
+  airHeavy:
+    clip: {fileID: 7400000, guid: 180a85fdb70a6a54fa939411f8564f2c, type: 2}
+    animatorState: AirHeavyAttack
+    playbackSpeed: 0.83333343
+    activeStart: 0.25
+    activeEnd: 0.57
+    comboInputFrom: 0
+    comboAcceptFrom: 0.78
+    healthDamage: 30
+    postureDamage: 38
+    forwardTravel: 0.15
+    telegraphColor: {r: 1, g: 0.72, b: 0.22, a: 1}
+  dodge:
+    forward: {fileID: 7400000, guid: eb0f134310f0d3740a19f5ff80c02090, type: 2}
+    backward: {fileID: 7400000, guid: 1215cb7ba30aed742936af7cc6ea206d, type: 2}
+    left: {fileID: 7400000, guid: f938a1fce2924594bbac8f51e68d2d56, type: 2}
+    right: {fileID: 7400000, guid: ca421eb9eda94ce468d9493fc66f6686, type: 2}
+    duration: 0.42
+    distance: 3.4
+    cooldown: 0.62
+    invulnerableStart: 0.08
+    invulnerableEnd: 0.64
+  blockChipFraction: 0
+  deflectPostureDamage: 38
+  guardHalfAngle: 65

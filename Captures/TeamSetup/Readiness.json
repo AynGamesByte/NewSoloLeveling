@@ -1,0 +1,80 @@
+{
+  "dateLocal": "2026-10-29",
+  "unity": {
+    "project": "C:/Users/user/NewSoloLeveling/Assets",
+    "version": "6000.3.6f1",
+    "scene": "Assets/Game/Scenes/ForestTest.unity",
+    "dirty": false,
+    "playing": false,
+    "compiling": false,
+    "loadedSceneCount": 1,
+    "testAssemblyLoaded": true
+  },
+  "mcp": {
+    "instance": "NewSoloLeveling@2ea2681444326941",
+    "verifiedCalls": [
+      "instances",
+      "editor/state",
+      "custom-tools",
+      "manage_scene.get_hierarchy",
+      "execute_code",
+      "unity_reflect.get_member",
+      "manage_camera.screenshot",
+      "run_tests.EditMode",
+      "get_test_job",
+      "manage_scene.load",
+      "read_console"
+    ],
+    "finalConsoleErrorsAndWarnings": 0
+  },
+  "agents": {
+    "format": ".codex/agents/*.toml",
+    "names": [
+      "combat_designer",
+      "level_designer",
+      "ui_ux_designer",
+      "gameplay_programmer",
+      "qa_engineer",
+      "performance_engineer"
+    ],
+    "tomlParsed": true,
+    "freshCliDiscoveryInToolSchema": true,
+    "cliVersion": "0.165.0",
+    "manualQaProfileSmoke": true,
+    "currentAppHotReloadVerified": false,
+    "newAppSessionRecommended": true
+  },
+  "skills": {
+    "officialUnity": 32,
+    "projectGameDev": 6,
+    "additional": "unity-mcp-orchestrator",
+    "thirdPartyPackagesInstalled": false
+  },
+  "tests": {
+    "editMode": {
+      "total": 11,
+      "passed": 11,
+      "failed": 0,
+      "skipped": 0,
+      "jobId": "9a61c529ab164773a06b64ed248f900a",
+      "result": "Passed",
+      "evidence": "UtfEditMode.json"
+    },
+    "existingCorePlayMode": {
+      "passedAssertions": 127,
+      "result": "PASS",
+      "evidence": "CombatCore_PlayMode.txt"
+    },
+    "otherSuitesExecuted": false,
+    "fullBuildExecuted": false,
+    "browserValidationExecuted": false
+  },
+  "visualQA": {
+    "mcpGameViewWithOverlayVerified": true,
+    "baselineEditModeInspected": "GameView_Baseline_EditMode.png",
+    "actualPlayModeInspected": "CombatCore_PlayMode.png",
+    "visualEditsPerformed": false,
+    "newCaptureToolAdded": false
+  },
+  "preservationEvidence": "Preservation.json"
+}

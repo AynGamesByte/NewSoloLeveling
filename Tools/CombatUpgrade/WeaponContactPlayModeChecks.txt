@@ -1,0 +1,107 @@
+CombatTest: actual Play Mode checks
+PASS: Actor bodies have no physical collision with each other
+PASS: Actor bodies still collide with the environment
+PASS: The body-centred assist box has been removed
+PASS: Trident light: contacts follow the weapon in the right hand
+PASS: Trident light: attack starts
+Trident light damage=18
+PASS: Trident light: windup deals no damage
+PASS: Trident light: real animated weapon contact hits exactly once
+PASS: Trident heavy: contacts follow the weapon in the right hand
+PASS: Trident heavy: attack starts
+Trident heavy damage=30
+PASS: Trident heavy: windup deals no damage
+PASS: Trident heavy: real animated weapon contact hits exactly once
+PASS: Dual Axes light: contacts follow the weapon in the right hand
+PASS: Dual Axes light: attack starts
+Dual Axes light damage=18
+PASS: Dual Axes light: windup deals no damage
+PASS: Dual Axes light: real animated weapon contact hits exactly once
+PASS: Dual Axes heavy: contacts follow the weapon in the right hand
+PASS: Dual Axes heavy: attack starts
+Dual Axes heavy damage=30
+PASS: Dual Axes heavy: windup deals no damage
+PASS: Dual Axes heavy: real animated weapon contact hits exactly once
+PASS: Dual Great Shield light: contacts follow the weapon in the right hand
+PASS: Dual Great Shield light: attack starts
+Dual Great Shield light damage=18
+PASS: Dual Great Shield light: windup deals no damage
+PASS: Dual Great Shield light: real animated weapon contact hits exactly once
+PASS: Dual Great Shield heavy: contacts follow the weapon in the right hand
+PASS: Dual Great Shield heavy: attack starts
+Dual Great Shield heavy damage=30
+PASS: Dual Great Shield heavy: windup deals no damage
+PASS: Dual Great Shield heavy: real animated weapon contact hits exactly once
+PASS: Gauntlets light: contacts follow the weapon in the right hand
+PASS: Gauntlets light: attack starts
+Gauntlets light damage=18
+PASS: Gauntlets light: windup deals no damage
+PASS: Gauntlets light: real animated weapon contact hits exactly once
+PASS: Gauntlets heavy: contacts follow the weapon in the right hand
+PASS: Gauntlets heavy: attack starts
+Gauntlets heavy damage=30
+PASS: Gauntlets heavy: windup deals no damage
+PASS: Gauntlets heavy: real animated weapon contact hits exactly once
+PASS: Great Sword light: contacts follow the weapon in the right hand
+PASS: Great Sword light: attack starts
+Great Sword light damage=18
+PASS: Great Sword light: windup deals no damage
+PASS: Great Sword light: real animated weapon contact hits exactly once
+PASS: Great Sword heavy: contacts follow the weapon in the right hand
+PASS: Great Sword heavy: attack starts
+Great Sword heavy damage=30
+PASS: Great Sword heavy: windup deals no damage
+PASS: Great Sword heavy: real animated weapon contact hits exactly once
+PASS: Lance light: contacts follow the weapon in the right hand
+PASS: Lance light: attack starts
+Lance light damage=18
+PASS: Lance light: windup deals no damage
+PASS: Lance light: real animated weapon contact hits exactly once
+PASS: Lance heavy: contacts follow the weapon in the right hand
+PASS: Lance heavy: attack starts
+Lance heavy damage=30
+PASS: Lance heavy: windup deals no damage
+PASS: Lance heavy: real animated weapon contact hits exactly once
+PASS: Oathkeeper light: contacts follow the weapon in the right hand
+PASS: Oathkeeper light: attack starts
+Oathkeeper light damage=18
+PASS: Oathkeeper light: windup deals no damage
+PASS: Oathkeeper light: real animated weapon contact hits exactly once
+PASS: Oathkeeper heavy: contacts follow the weapon in the right hand
+PASS: Oathkeeper heavy: attack starts
+Oathkeeper heavy damage=30
+PASS: Oathkeeper heavy: windup deals no damage
+PASS: Oathkeeper heavy: real animated weapon contact hits exactly once
+PASS: Requiem light: contacts follow the weapon in the right hand
+PASS: Requiem light: attack starts
+Requiem light damage=18
+PASS: Requiem light: windup deals no damage
+PASS: Requiem light: real animated weapon contact hits exactly once
+PASS: Requiem heavy: contacts follow the weapon in the right hand
+PASS: Requiem heavy: attack starts
+Requiem heavy damage=30
+PASS: Requiem heavy: windup deals no damage
+PASS: Requiem heavy: real animated weapon contact hits exactly once
+PASS: A target inside the former assist box takes no damage without weapon contact
+PASS: A partial active frame excludes the swept windup path
+PASS: Dual Axes: left weapon hits once across repeated contact samples
+PASS: Dual Great Shield: left weapon hits once across repeated contact samples
+PASS: Gauntlets: left weapon hits once across repeated contact samples
+PASS: Player's forward strike misses a target behind the player
+PASS: Enemy's forward strike misses a player who moved behind it during windup
+PASS: Enemy light attack connects once through its real weapon
+PASS: Enemy heavy attack connects once through its real weapon
+PASS: A forward dodge can pass through the enemy during its heavy windup
+PASS: A real dodge to the enemy's back escapes the committed heavy strike
+PASS: Moving through an enemy does not block movement or step onto its capsule
+PASS: Falling above an enemy lands on the level floor, not its head
+PASS: Tab acquires the nearby living target
+PASS: Walking backward with a target keeps combat facing
+PASS: Sprinting away faces the run direction while the target remains nearby
+PASS: Running beyond the lock range releases the target
+PASS: Space still performs the physical jump
+PASS: Airborne locomotion uses the original standard idle fallback
+PASS: Both Gauntlets keep their grip point on their own palm throughout an attack
+PASS: All weapon light/heavy contacts connect at their tested reach (misses=0)
+RESULT: PASS
+All checks passed.

@@ -1,0 +1,39 @@
+{
+  "scene": "Assets/Game/Scenes/ForestTest.unity",
+  "backup": "Assets/Game/Scenes/Backups/ForestTest_BeforeExploration_20261028_181946.unity",
+  "saved": true,
+  "playing": false,
+  "objects": 1578,
+  "renderers": 802,
+  "colliders": 315,
+  "behaviours": 41,
+  "missingComponents": 0,
+  "explorationObjects": 393,
+  "explorationRenderers": 206,
+  "explorationColliders": 56,
+  "explorationBehaviours": 0,
+  "playerPosition": "(0.000, 0.080, -3.000)",
+  "cameraPosition": "(0.000, 3.300, -8.200)",
+  "playerEnabled": true,
+  "cameraControllerEnabled": true,
+  "jumpHeight": 1.25,
+  "runSpeed": 5.8,
+  "jumpResults": "out 0->1: PASS at (-30.00, 0.88, 52.92)\nout 1->2: PASS at (-32.25, 1.74, 57.45)\nout 2->3: PASS at (-33.00, 2.59, 62.51)\nout 3->4: PASS at (-31.76, 3.44, 67.23)\nout 4->5: PASS at (-31.00, 3.44, 75.69)\nout 5->6: PASS at (-30.20, 2.59, 83.17)\nout 6->7: PASS at (-29.06, 1.74, 87.31)\nout 7->8: PASS at (-27.24, 0.88, 91.83)\nout 8->9: PASS at (-24.26, 0.03, 97.53)\nback 9->8: PASS at (-25.81, 0.88, 94.74)\nback 8->7: PASS at (-28.01, 1.74, 90.02)\nback 7->6: PASS at (-29.62, 2.59, 85.53)\nback 6->5: PASS at (-30.64, 3.44, 80.32)\nback 5->4: PASS at (-31.00, 3.44, 71.81)\nback 4->3: PASS at (-32.46, 2.59, 65.13)\nback 3->2: PASS at (-33.00, 1.74, 60.01)\nback 2->1: PASS at (-31.09, 0.88, 55.63)\nback 1->0: PASS at (-30.00, 0.03, 50.10)",
+  "walkResults": "Main route and pine arch outbound: PASS steps=4722 at=(-21.00, 0.04, 260.80) next=13\nMain route and pine arch return: PASS steps=4697 at=(3.93, 0.04, 8.18) next=-1\nBalcony approach outbound: PASS steps=476 at=(-29.86, 0.03, 49.97) next=4\nBalcony approach return: PASS steps=476 at=(-0.13, 0.04, 43.03) next=-1\nSpring loop outbound: PASS steps=1035 at=(0.14, 0.03, 89.95) next=9\nSpring loop return: PASS steps=1067 at=(0.16, 0.04, 58.05) next=-1",
+  "removedExistingDocuments": 0,
+  "changedExistingMonoBehaviourDocuments": 0,
+  "jumpTransitionsPassed": 18,
+  "walkTraversalsPassed": 6,
+  "finalGameCameraCaptures": [
+    "Captures/ForestExploration/01_GameCamera_Forest-1.png",
+    "Captures/ForestExploration/02_GameCamera_BalconyApproach-1.png",
+    "Captures/ForestExploration/03_GameCamera_Overlook-1.png",
+    "Captures/ForestExploration/04_GameCamera_Spring-1.png",
+    "Captures/ForestExploration/05_GameCamera_PineArch-1.png",
+    "Captures/ForestExploration/06_GameCamera_BalconyGap.png"
+  ],
+  "finalConsoleErrors": 0,
+  "finalConsoleWarnings": [
+    "UnityMCP WebSocket is not initialised"
+  ]
+}

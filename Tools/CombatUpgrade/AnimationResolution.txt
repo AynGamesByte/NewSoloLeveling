@@ -1,0 +1,116 @@
+Weapon animation resolution
+Native clips are preferred; fallbacks are listed explicitly.
+
+Trident
+  LightAttack2 = Trident / M1 2
+  LightAttack3 = Trident / M1 3
+  LightAttack4 = Trident / M1 4
+  LightAttack5 = Trident / M1 5
+  LightAttack = existing Assets/Game/Animations/Clips/Trident/LightAttack.anim
+  AirLightAttack = Trident / aerial
+  AirHeavyAttack = Trident / SentinelAirSlam
+  DodgeForward = Trident / front dash
+  DodgeBackward = DualAxes / back dah
+  DodgeLeft = Trident / left dash
+  DodgeRight = Trident / right dash
+  Jump = own idle upper body + compatible leg pose from DualGreatShield / Landing Animation
+
+DualAxes
+  LightAttack2 = DualAxes / M1 - 2
+  LightAttack3 = DualAxes / M1 - 3
+  LightAttack4 = DualAxes / M1 - 4
+  LightAttack5 = DualAxes / M1 - 5
+  LightAttack = existing Assets/Game/Animations/Clips/DualAxes/LightAttack.anim
+  AirLightAttack = DualAxes / Jump Attack
+  AirHeavyAttack = DualAxes / DaggersAirSlam
+  DodgeForward = DualAxes / front dash
+  DodgeBackward = DualAxes / back dah
+  DodgeLeft = DualAxes / dash left
+  DodgeRight = DualAxes / dash right
+  Jump = own idle upper body + compatible leg pose from DualGreatShield / Landing Animation
+
+DualGreatShield
+  LightAttack2 = DualGreatShield / GreatShield M1 - 2
+  LightAttack3 = DualGreatShield / GreatShield M1 - 3
+  LightAttack4 = DualGreatShield / GreatShield M1 - 4
+  LightAttack5 = DualGreatShield / GreatShield M1 - 5
+  LightAttack = existing Assets/Game/Animations/Clips/DualGreatShield/LightAttack.anim
+  AirLightAttack = DualGreatShield / GreatShield Air Attack
+  AirHeavyAttack = DualGreatShield / AegisAirSlam
+  DodgeForward = DualGreatShield / FrontDash
+  DodgeBackward = DualGreatShield / BackDash
+  DodgeLeft = DualGreatShield / SideDash_Left
+  DodgeRight = DualGreatShield / SideDash_Right
+  Jump = own idle upper body + compatible leg pose from DualGreatShield / Landing Animation
+
+Gauntlets
+  LightAttack2 = Gauntlets / M1 - 2
+  LightAttack3 = Gauntlets / M1 - 3
+  LightAttack4 = Gauntlets / M1 - 4
+  LightAttack5 = Gauntlets / M1 - 5
+  LightAttack = existing Assets/Game/Animations/Clips/Gauntlets/LightAttack.anim
+  AirLightAttack = Gauntlets / Jump Attack
+  AirHeavyAttack = Gauntlets / FistsAirSlam
+  DodgeForward = DualGreatShield / FrontDash
+  DodgeBackward = DualGreatShield / BackDash
+  DodgeLeft = DualGreatShield / SideDash_Left
+  DodgeRight = DualGreatShield / SideDash_Right
+  Run = DualAxes / run
+  Jump = own idle upper body + compatible leg pose from DualGreatShield / Landing Animation
+
+GreatSword
+  LightAttack2 = GreatSword / M2
+  LightAttack3 = GreatSword / M3
+  LightAttack4 = GreatSword / M4
+  LightAttack5 = GreatSword / M5
+  LightAttack = existing Assets/Game/Animations/Clips/GreatSword/LightAttack.anim
+  AirLightAttack = GreatSword / AirAttack
+  AirHeavyAttack = GreatSword / TitanBladeAirSlam
+  DodgeForward = Trident / front dash
+  DodgeBackward = DualAxes / back dah
+  DodgeLeft = Trident / left dash
+  DodgeRight = Trident / right dash
+  Jump = own idle upper body + compatible leg pose from DualGreatShield / Landing Animation
+
+Lance
+  LightAttack2 = Lance / M1 - 2
+  LightAttack3 = Lance / M1 - 3
+  LightAttack4 = Lance / M1 - 4
+  LightAttack5 = Lance / M1 - 5
+  LightAttack = existing Assets/Game/Animations/Clips/Lance/LightAttack.anim
+  AirLightAttack = Lance / Air Attack
+  AirHeavyAttack = Lance / DuelistsAirSlam
+  DodgeForward = Trident / front dash
+  DodgeBackward = DualAxes / back dah
+  DodgeLeft = Trident / left dash
+  DodgeRight = Trident / right dash
+  Jump = own idle upper body + compatible leg pose from DualGreatShield / Landing Animation
+
+Oathkeeper
+  LightAttack2 = Oathkeeper / Sword 2
+  LightAttack3 = Oathkeeper / Sword 3
+  LightAttack4 = Oathkeeper / Sword 4
+  LightAttack5 = Oathkeeper / Sword 5
+  LightAttack = existing Assets/Game/Animations/Clips/Oathkeeper/LightAttack.anim
+  AirLightAttack = Trident / aerial
+  AirHeavyAttack = Trident / aerial
+  DodgeForward = Oathkeeper / Dash
+  DodgeBackward = DualAxes / back dah
+  DodgeLeft = Trident / left dash
+  DodgeRight = Trident / right dash
+  Jump = own idle upper body + compatible leg pose from Oathkeeper / Landing Animation
+
+Requiem
+  LightAttack2 = Requiem / M1_2
+  LightAttack3 = Requiem / M1_3
+  LightAttack4 = Requiem / M1_4
+  LightAttack5 = Requiem / M1_5
+  LightAttack = existing Assets/Game/Animations/Clips/Requiem/LightAttack.anim
+  AirLightAttack = Requiem / AirAttack
+  AirHeavyAttack = Requiem / AirAttack
+  DodgeForward = Requiem / Dash
+  DodgeBackward = DualAxes / back dah
+  DodgeLeft = Trident / left dash
+  DodgeRight = Trident / right dash
+  Jump = own idle upper body + compatible leg pose from DualGreatShield / Landing Animation
+

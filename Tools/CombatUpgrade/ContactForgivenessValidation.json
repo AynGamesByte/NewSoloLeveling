@@ -1,0 +1,31 @@
+{
+  "scene": "Assets/Game/Scenes/ForestTest.unity",
+  "actor_collision": true,
+  "contact_padding_metres": 0.04,
+  "air_attack_hits": 12,
+  "air_attack_trials": 12,
+  "checks": {
+    "FullWeaponAirContactChecks.txt": {
+      "passed": 63,
+      "success": true
+    },
+    "FullWeaponContactRegression.txt": {
+      "passed": 87,
+      "success": true
+    },
+    "FullWeaponCoreRegression.txt": {
+      "passed": 127,
+      "success": true
+    }
+  },
+  "total_passed": 277,
+  "backup_scene": "Assets/Game/Scenes/Backups/ForestTest_BeforeContactForgiveness_20261028_234038.unity",
+  "backup_archive": "Tools/CombatUpgrade/BeforeContactForgiveness_20261028_234037.zip",
+  "console_errors": 0,
+  "console_warnings": 0,
+  "screenshot": "Captures/CombatContacts/AirAttack_FullWeapon.png",
+  "final_air_contact": {
+    "normalized_time": 0.48664555,
+    "damage": 18
+  }
+}

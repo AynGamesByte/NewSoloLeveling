@@ -1,0 +1,80 @@
+CombatTest: actual Play Mode checks
+PASS: Actor collision is restored in Play Mode
+PASS: Contact tolerance adds exactly four centimetres
+PASS: Trident damage segment includes its entire shaft and head
+PASS: Actor bodies block a direct move through an enemy
+PASS: No contact damage when the active gate is closed
+TOLERANCE outside=0 gap=0,26058 radius=0,2805796 bounds=Center: (0.57, 1.09, 1.50), Extents: (0.39, 1.05, 0.39) overlaps=2 obstructed=False
+PASS: The small tolerance catches a near miss beside the weapon
+PASS: No contact damage when the active gate is closed
+TOLERANCE outside=1 gap=0,3405797 radius=0,2805796 bounds=Center: (0.65, 1.09, 1.50), Extents: (0.39, 1.05, 0.39) overlaps=1 obstructed=False
+PASS: Targets beyond the small tolerance still miss
+PASS: Trident ground strike connects once at distance 0,95
+PASS: Trident ground strike connects once at distance 1,2
+PASS: Trident ground strike connects once at distance 1,7
+PASS: A real jump starts AirAttack at delay 0,05, distance 1
+AIR distance=1 delay=0,05 damage=18 minGap=0,06351773 at=0,3925754 contact=0,347322..0,4794968 active=True shaft=True
+PASS: AirAttack windup does not damage the target
+PASS: AirAttack never damages a target twice
+PASS: A visible weapon contact inside the active window deals damage
+PASS: A real jump starts AirAttack at delay 0,16, distance 1
+AIR distance=1 delay=0,16 damage=18 minGap=0,1836892 at=0,398358 contact=0,3733796..0,4198927 active=True shaft=True
+PASS: AirAttack windup does not damage the target
+PASS: AirAttack never damages a target twice
+PASS: A visible weapon contact inside the active window deals damage
+PASS: A real jump starts AirAttack at delay 0,28, distance 1
+AIR distance=1 delay=0,28 damage=18 minGap=0,02550334 at=0,3940386 contact=0,3543916..0,5151233 active=True shaft=True
+PASS: AirAttack windup does not damage the target
+PASS: AirAttack never damages a target twice
+PASS: A visible weapon contact inside the active window deals damage
+PASS: A real jump starts AirAttack at delay 0,4, distance 1
+AIR distance=1 delay=0,4 damage=18 minGap=0 at=0,3514606 contact=0,3169159..0,5246994 active=True shaft=True
+PASS: AirAttack windup does not damage the target
+PASS: AirAttack never damages a target twice
+PASS: A visible weapon contact inside the active window deals damage
+PASS: A real jump starts AirAttack at delay 0,05, distance 1,7
+AIR distance=1,7 delay=0,05 damage=18 minGap=0,1778171 at=0,4975274 contact=0,4828968..0,5122614 active=True shaft=True
+PASS: AirAttack windup does not damage the target
+PASS: AirAttack never damages a target twice
+PASS: A visible weapon contact inside the active window deals damage
+PASS: A real jump starts AirAttack at delay 0,16, distance 1,7
+AIR distance=1,7 delay=0,16 damage=18 minGap=0,20206 at=0,4988936 contact=0,4869118..0,5129966 active=True shaft=True
+PASS: AirAttack windup does not damage the target
+PASS: AirAttack never damages a target twice
+PASS: A visible weapon contact inside the active window deals damage
+PASS: A real jump starts AirAttack at delay 0,28, distance 1,7
+AIR distance=1,7 delay=0,28 damage=18 minGap=0 at=0,4897351 contact=0,467575..0,5276003 active=True shaft=True
+PASS: AirAttack windup does not damage the target
+PASS: AirAttack never damages a target twice
+PASS: A visible weapon contact inside the active window deals damage
+PASS: A real jump starts AirAttack at delay 0,4, distance 1,7
+AIR distance=1,7 delay=0,4 damage=18 minGap=0 at=0,4716495 contact=0,4513214..0,5274592 active=True shaft=True
+PASS: AirAttack windup does not damage the target
+PASS: AirAttack never damages a target twice
+PASS: A visible weapon contact inside the active window deals damage
+PASS: A real jump starts AirAttack at delay 0,05, distance 2,2
+AIR distance=2,2 delay=0,05 damage=18 minGap=0,1039703 at=0,5058938 contact=0,4899563..0,520751 active=True shaft=True
+PASS: AirAttack windup does not damage the target
+PASS: AirAttack never damages a target twice
+PASS: A visible weapon contact inside the active window deals damage
+PASS: A real jump starts AirAttack at delay 0,16, distance 2,2
+AIR distance=2,2 delay=0,16 damage=18 minGap=0,1194879 at=0,5054681 contact=0,4948393..0,519751 active=True shaft=True
+PASS: AirAttack windup does not damage the target
+PASS: AirAttack never damages a target twice
+PASS: A visible weapon contact inside the active window deals damage
+PASS: A real jump starts AirAttack at delay 0,28, distance 2,2
+AIR distance=2,2 delay=0,28 damage=18 minGap=0 at=0,4941967 contact=0,4824908..0,523963 active=True shaft=True
+PASS: AirAttack windup does not damage the target
+PASS: AirAttack never damages a target twice
+PASS: A visible weapon contact inside the active window deals damage
+PASS: A real jump starts AirAttack at delay 0,4, distance 2,2
+AIR distance=2,2 delay=0,4 damage=18 minGap=0 at=0,4892047 contact=0,4743756..0,5260663 active=True shaft=True
+PASS: AirAttack windup does not damage the target
+PASS: AirAttack never damages a target twice
+PASS: A visible weapon contact inside the active window deals damage
+PASS: Trident AirAttack connects at multiple real jump heights and distances (12/12)
+PASS: The shaft damages targets even when the weapon tip passes beyond them
+PASS: No visible strike contact is lost outside the configured air window (0 missed)
+PASS: Contact tolerance probes pass (0 missed)
+RESULT: PASS
+All checks passed.

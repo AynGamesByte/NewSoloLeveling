@@ -1,0 +1,1040 @@
+{
+  "model_count": 12,
+  "action_count": 108,
+  "total_triangles": 9480,
+  "issues": [],
+  "models": [
+    {
+      "id": "00_Giant_Spider",
+      "family": "spider",
+      "vertices": 576,
+      "triangles": 864,
+      "bones": 30,
+      "size": [
+        5.8375,
+        4.1699,
+        2.7149
+      ],
+      "clips": [
+        {
+          "name": "Idle",
+          "duration": 2.4,
+          "loop": true,
+          "loop_error": 4.408728321890747e-18,
+          "min_z": 0.015,
+          "signature": "3b0018c0bfbb98b5673d58c9e9bd1a6a1cad7521fcaaa3353de9ad6b922d8ecc"
+        },
+        {
+          "name": "Walk",
+          "duration": 1.4,
+          "loop": true,
+          "loop_error": 5.176998992374126e-18,
+          "min_z": 0.04579,
+          "signature": "f5245d3201f01c46162dcbcd9dbaf6473c6c6d65cb6144e7cbf5d6147e37e47a"
+        },
+        {
+          "name": "Run",
+          "duration": 0.8,
+          "loop": true,
+          "loop_error": 6.988948670724343e-18,
+          "min_z": 0.015,
+          "signature": "e131cac5ad73c8fb388b074bd9beddb971713a7e2d98116b0487aa0f4f97bc72"
+        },
+        {
+          "name": "Attack",
+          "duration": 1.2,
+          "loop": false,
+          "loop_error": 0.0,
+          "min_z": 0.015,
+          "signature": "6fce1fe7b8d0041ddf13673419a553c3ba1eb36baef96b6edb32c2d463a251e9"
+        },
+        {
+          "name": "Skill",
+          "duration": 2.2,
+          "loop": false,
+          "loop_error": 0.0,
+          "min_z": 0.015,
+          "signature": "337d5ed17ba4156b03d25c9ff23e3ca9fa163089e3225f5a227bc28d483c1e53"
+        },
+        {
+          "name": "Roar",
+          "duration": 2.0,
+          "loop": false,
+          "loop_error": 0.0,
+          "min_z": 0.015,
+          "signature": "ebe598bda4df11fb9fd5aae90e18b6485fc425f1f1be5ff41a754c73837d0687"
+        },
+        {
+          "name": "Hit",
+          "duration": 0.8,
+          "loop": false,
+          "loop_error": 0.0,
+          "min_z": 0.015,
+          "signature": "d8b31da906c0afbaafb2fa0dfabb3bc25bbe1ae51fe06de07721e9328a64789b"
+        },
+        {
+          "name": "Death",
+          "duration": 2.4,
+          "loop": false,
+          "loop_error": 0.35579484701156616,
+          "min_z": 0.015,
+          "signature": "220d96167042419c852f75cfb30f74ede7c374e9fd3c3a911d44038b8f02660b"
+        },
+        {
+          "name": "Spawn",
+          "duration": 2.2,
+          "loop": false,
+          "loop_error": 2.299999952316284,
+          "min_z": -0.02885,
+          "signature": "a45fef2500ae53257568b38e402899994ed19626b03dbd717ca0bc279ddcb237"
+        }
+      ]
+    },
+    {
+      "id": "01_Broodmother",
+      "family": "brood",
+      "vertices": 664,
+      "triangles": 996,
+      "bones": 30,
+      "size": [
+        5.8375,
+        4.1699,
+        3.1124
+      ],
+      "clips": [
+        {
+          "name": "Idle",
+          "duration": 2.6,
+          "loop": true,
+          "loop_error": 4.408728321890747e-18,
+          "min_z": 0.01487,
+          "signature": "2bdbe4deddb2968c7ff8d61638257633573610741b16c63cb8b994e63c255cc4"
+        },
+        {
+          "name": "Walk",
+          "duration": 1.86667,
+          "loop": true,
+          "loop_error": 5.176998992374126e-18,
+          "min_z": 0.015,
+          "signature": "d252717b9521013d7bab075f4e1211870e07ee7bee80daced7514a5d4789ddab"
+        },
+        {
+          "name": "Run",
+          "duration": 1.2,
+          "loop": true,
+          "loop_error": 6.988948670724343e-18,
+          "min_z": 0.02071,
+          "signature": "11c1460b8a15b5f74abe9cd64ce1420b0ca5d36bacdf856f2403e53ee468c61c"
+        },
+        {
+          "name": "Attack",
+          "duration": 1.6,
+          "loop": false,
+          "loop_error": 0.0,
+          "min_z": 0.015,
+          "signature": "1b2ab218b570e1fd4eeeb25c21c0734dfd00cd65301399da9314df4cce0c1e82"
+        },
+        {
+          "name": "Skill",
+          "duration": 2.6,
+          "loop": false,
+          "loop_error": 0.0,
+          "min_z": 0.015,
+          "signature": "ab6ce0c707338b5461a7edffcf34a91cd9bdc0cdfc20d0964be1606dcdcf48d9"
+        },
+        {
+          "name": "Roar",
+          "duration": 2.0,
+          "loop": false,
+          "loop_error": 0.0,
+          "min_z": 0.015,
+          "signature": "535f62cf86caea4d2b9ade1e4c42bac50ead211a648f1cbf50e5ac1eb295d447"
+        },
+        {
+          "name": "Hit",
+          "duration": 0.8,
+          "loop": false,
+          "loop_error": 0.0,
+          "min_z": 0.015,
+          "signature": "6c24fc669235b8df28979616b4d95000ec481e68c5887f68c2c4aa9f08993eeb"
+        },
+        {
+          "name": "Death",
+          "duration": 2.4,
+          "loop": false,
+          "loop_error": 0.43364381790161133,
+          "min_z": 0.015,
+          "signature": "d7c522654a26e791cacb206a97aeee1b3ed8ba1fbe40387d79752096d24f7494"
+        },
+        {
+          "name": "Spawn",
+          "duration": 2.2,
+          "loop": false,
+          "loop_error": 1.100000023841858,
+          "min_z": 0.06257,
+          "signature": "d0d7c6208007eb0bc13a7fe2d573da1696d3d1542837f8d22cab67ff1b7d2967"
+        }
+      ]
+    },
+    {
+      "id": "02_Giant_Scorpion",
+      "family": "scorpion",
+      "vertices": 496,
+      "triangles": 744,
+      "bones": 30,
+      "size": [
+        4.4609,
+        5.9816,
+        4.03
+      ],
+      "clips": [
+        {
+          "name": "Idle",
+          "duration": 2.8,
+          "loop": true,
+          "loop_error": 4.408728321890747e-18,
+          "min_z": 0.05972,
+          "signature": "379e63e97a8cb941cea9d37e88d13c9c8a7f6fa33cccbe25c452f1a9dc76c6ee"
+        },
+        {
+          "name": "Walk",
+          "duration": 1.66667,
+          "loop": true,
+          "loop_error": 1.479867268092841e-18,
+          "min_z": 0.08786,
+          "signature": "bcdae4455a35af4ceb868ee7c6e4875d5b4e70d69bd1d4007e32298c2e2a6ce1"
+        },
+        {
+          "name": "Run",
+          "duration": 1.0,
+          "loop": true,
+          "loop_error": 1.9978207809060624e-18,
+          "min_z": 0.06198,
+          "signature": "ee6cf53ce75fe3d87d33b4d95ec2b10366bb497a5395d23f4f9b38d963dd3f76"
+        },
+        {
+          "name": "Attack",
+          "duration": 1.46667,
+          "loop": false,
+          "loop_error": 0.0,
+          "min_z": 0.015,
+          "signature": "5272d438d1b54c96ac7df885e5e18dc727aeabf42c77ec1dc603b055a84b9234"
+        },
+        {
+          "name": "Skill",
+          "duration": 2.2,
+          "loop": false,
+          "loop_error": 0.0,
+          "min_z": 0.03935,
+          "signature": "956e178660dd37750330f092ca14be4a5f371dc975c0d3f5366793b17d847e6c"
+        },
+        {
+          "name": "Roar",
+          "duration": 2.0,
+          "loop": false,
+          "loop_error": 0.0,
+          "min_z": 0.1058,
+          "signature": "0280244161cb5eafcc5847c17fc0ecd800566cb8fcebabdf6dc2d55252497793"
+        },
+        {
+          "name": "Hit",
+          "duration": 0.8,
+          "loop": false,
+          "loop_error": 0.0,
+          "min_z": 0.015,
+          "signature": "f05aad63c79207ebe67088ca302b3586297cd7ec7f1f997c70c6cc8a73f809b8"
+        },
+        {
+          "name": "Death",
+          "duration": 2.4,
+          "loop": false,
+          "loop_error": 0.3723127841949463,
+          "min_z": 0.015,
+          "signature": "7228ecbacbb3d0a12f52d6607bd179bd8929962a9dc9dc957505b5f0e226fcbf"
+        },
+        {
+          "name": "Spawn",
+          "duration": 2.2,
+          "loop": false,
+          "loop_error": 0.24632370471954346,
+          "min_z": -0.47965,
+          "signature": "09c8916bad4d80822a5962b4bb76858217610e0b237419d5f16712864c0f17f5"
+        }
+      ]
+    },
+    {
+      "id": "03_Mantis_Stalker",
+      "family": "mantis",
+      "vertices": 328,
+      "triangles": 492,
+      "bones": 19,
+      "size": [
+        3.5006,
+        4.6642,
+        3.8753
+      ],
+      "clips": [
+        {
+          "name": "Idle",
+          "duration": 2.4,
+          "loop": true,
+          "loop_error": 4.408728321890747e-18,
+          "min_z": 0.05057,
+          "signature": "778ec41ea71fa3a1e9c8a7bc3f9940aade8511e9b4b32e6ee532b675c6873fa4"
+        },
+        {
+          "name": "Walk",
+          "duration": 1.53333,
+          "loop": true,
+          "loop_error": 0.0,
+          "min_z": 0.05104,
+          "signature": "0906a065ef3c29831278b1f0a85b7a192ccf1d5c4c257fb6998d4b9281afeebf"
+        },
+        {
+          "name": "Run",
+          "duration": 0.86667,
+          "loop": true,
+          "loop_error": 0.0,
+          "min_z": 0.04858,
+          "signature": "b999245d515d3238e5f236f8d35b9b303c9ed3dc37e540f7eef76ae2e9447b1b"
+        },
+        {
+          "name": "Attack",
+          "duration": 1.26667,
+          "loop": false,
+          "loop_error": 0.0,
+          "min_z": 0.05675,
+          "signature": "ef512b0a915ec70ab6550527130de82df8da2dee7ef42b2b6037489bda144625"
+        },
+        {
+          "name": "Skill",
+          "duration": 2.0,
+          "loop": false,
+          "loop_error": 0.0,
+          "min_z": 0.09621,
+          "signature": "4b909711f1bbf9861f3abd9db04ba21f1dd2a0412f694be40f4d770a6f4e14aa"
+        },
+        {
+          "name": "Roar",
+          "duration": 2.0,
+          "loop": false,
+          "loop_error": 0.0,
+          "min_z": 0.09621,
+          "signature": "c35e341726556b8ed93642663c8e02e77ffbf813aca349e1c52612981351f170"
+        },
+        {
+          "name": "Hit",
+          "duration": 0.8,
+          "loop": false,
+          "loop_error": 0.0,
+          "min_z": 0.015,
+          "signature": "3266bb33b2c5c3481843aea3806d7382ce6c7e2e79d9d70c9438b95d6a68642c"
+        },
+        {
+          "name": "Death",
+          "duration": 2.4,
+          "loop": false,
+          "loop_error": 0.624897301197052,
+          "min_z": 0.015,
+          "signature": "49200ed279ee48e65dd75805deb1a116f02ace16f789c21dcd7ba0b00b8fb8f2"
+        },
+        {
+          "name": "Spawn",
+          "duration": 2.2,
+          "loop": false,
+          "loop_error": 2.299999952316284,
+          "min_z": 0.00481,
+          "signature": "63e310d961dc9f86ec611fa472a5e418fd3cda86fafabbef4adcd4401e89d0ee"
+        }
+      ]
+    },
+    {
+      "id": "04_Dire_Wolf",
+      "family": "wolf",
+      "vertices": 424,
+      "triangles": 636,
+      "bones": 20,
+      "size": [
+        1.383,
+        5.584,
+        2.867
+      ],
+      "clips": [
+        {
+          "name": "Idle",
+          "duration": 2.6,
+          "loop": true,
+          "loop_error": 3.0036727159632738e-18,
+          "min_z": 0.01499,
+          "signature": "c8e96778f1d2e6b7a1633a8b2391ec96daed5e78d5c91f15e8667f0e7fbb8b48"
+        },
+        {
+          "name": "Walk",
+          "duration": 1.26667,
+          "loop": true,
+          "loop_error": 7.809549475094818e-18,
+          "min_z": 0.015,
+          "signature": "35bf7c6b7046bc7e8f279a64d09c541241d0effece30f4d713d884259fa6db93"
+        },
+        {
+          "name": "Run",
+          "duration": 0.8,
+          "loop": true,
+          "loop_error": 1.2246467698671066e-17,
+          "min_z": 0.015,
+          "signature": "77959270223ac4834799a32414ced38a787f6125ce2350c3490a20a113b909ca"
+        },
+        {
+          "name": "Attack",
+          "duration": 1.06667,
+          "loop": false,
+          "loop_error": 0.0,
+          "min_z": 0.015,
+          "signature": "0fc298393f4b62f74f7b067285184f95a37efb80f8544ae2900f6388b2d7395f"
+        },
+        {
+          "name": "Skill",
+          "duration": 1.8,
+          "loop": false,
+          "loop_error": 0.0,
+          "min_z": 0.015,
+          "signature": "0c06dc284fd95a6bbbeb34f2a67ca3589df1e64cc0c25e645b24639cf1927b09"
+        },
+        {
+          "name": "Roar",
+          "duration": 2.0,
+          "loop": false,
+          "loop_error": 0.0,
+          "min_z": 0.015,
+          "signature": "31573c9a5dcd053325ed2ef6c18fefca72b5b077f90ceedff46ffb8f61445dcf"
+        },
+        {
+          "name": "Hit",
+          "duration": 0.8,
+          "loop": false,
+          "loop_error": 0.0,
+          "min_z": 0.015,
+          "signature": "e3d6942bf9d8b712d15b47dacc609617097fe36d488c5827583be0708558196e"
+        },
+        {
+          "name": "Death",
+          "duration": 2.4,
+          "loop": false,
+          "loop_error": 0.6857940098270774,
+          "min_z": 0.015,
+          "signature": "51f24d8491b031fd198dd8b816578eecc68a401b1a012f4046bdd25bae3c943f"
+        },
+        {
+          "name": "Spawn",
+          "duration": 2.2,
+          "loop": false,
+          "loop_error": 1.2899999478831887,
+          "min_z": -0.08596,
+          "signature": "b99b5007ba75b7a90628e236beef78b03baa2d4f48ac11328abac45ae9b43514"
+        }
+      ]
+    },
+    {
+      "id": "05_Hellhound",
+      "family": "hellhound",
+      "vertices": 512,
+      "triangles": 768,
+      "bones": 20,
+      "size": [
+        1.383,
+        5.8551,
+        2.8813
+      ],
+      "clips": [
+        {
+          "name": "Idle",
+          "duration": 2.8,
+          "loop": true,
+          "loop_error": 3.0036727159632738e-18,
+          "min_z": 0.015,
+          "signature": "b9a221d816b88be683b6c7420c0a69b9ed4265baa5ab3c4dfc89e21735410f91"
+        },
+        {
+          "name": "Walk",
+          "duration": 1.33333,
+          "loop": true,
+          "loop_error": 7.809549475094818e-18,
+          "min_z": 0.015,
+          "signature": "62c80bf55d35d9daa0f2144fc790cdb65bfd67abc048a1e6a3cc7f37e1f0db41"
+        },
+        {
+          "name": "Run",
+          "duration": 0.73333,
+          "loop": true,
+          "loop_error": 1.2246467698671066e-17,
+          "min_z": 0.01396,
+          "signature": "4a97bad0c3204a249ece427d6d64d71bb1cd6db2c1fd1fb08f0307724658c824"
+        },
+        {
+          "name": "Attack",
+          "duration": 1.26667,
+          "loop": false,
+          "loop_error": 0.0,
+          "min_z": 0.015,
+          "signature": "7eb06528bb97f006bf8f16b42401f3323a57c34e2b9a6620b1b905ba9400becf"
+        },
+        {
+          "name": "Skill",
+          "duration": 2.8,
+          "loop": false,
+          "loop_error": 0.0,
+          "min_z": 0.015,
+          "signature": "334fdc4555c2bae8be4e9d2643b47595787934373146089b23d30484a8e82a3d"
+        },
+        {
+          "name": "Roar",
+          "duration": 2.0,
+          "loop": false,
+          "loop_error": 0.0,
+          "min_z": 0.015,
+          "signature": "0e877bd4e660e3f0682eb7ee80b3cdcef2d29ee6c72490f554268f258cc980d3"
+        },
+        {
+          "name": "Hit",
+          "duration": 0.8,
+          "loop": false,
+          "loop_error": 0.0,
+          "min_z": 0.015,
+          "signature": "d73463d5ac9ed8825c1069232a3869efebf22336d0091ef2f1aa00b516faaaa7"
+        },
+        {
+          "name": "Death",
+          "duration": 2.4,
+          "loop": false,
+          "loop_error": 0.7027429481968284,
+          "min_z": 0.015,
+          "signature": "2725cc6f6f2429254a434c552d208dca2808f2c28757cd9cdcaddfcc6a11d942"
+        },
+        {
+          "name": "Spawn",
+          "duration": 2.2,
+          "loop": false,
+          "loop_error": 0.7999999970197678,
+          "min_z": 0.015,
+          "signature": "8304ef1bbd814c3effaa0934c73fd95454f80b0c43e6105786017a3571792b29"
+        }
+      ]
+    },
+    {
+      "id": "06_Basilisk",
+      "family": "basilisk",
+      "vertices": 456,
+      "triangles": 684,
+      "bones": 19,
+      "size": [
+        2.44,
+        7.6126,
+        1.7486
+      ],
+      "clips": [
+        {
+          "name": "Idle",
+          "duration": 2.4,
+          "loop": true,
+          "loop_error": 4.408728321890747e-18,
+          "min_z": 0.015,
+          "signature": "e457eac9de5500d92e40cd0d44b850557853e4bf9de4631379cf95337a3315b9"
+        },
+        {
+          "name": "Walk",
+          "duration": 1.46667,
+          "loop": true,
+          "loop_error": 7.831804769475557e-18,
+          "min_z": 0.015,
+          "signature": "d8f6d2d296ea3a55252cb00b75d42356b134b16d3162c5f01cc6203b30f8c158"
+        },
+        {
+          "name": "Run",
+          "duration": 0.93333,
+          "loop": true,
+          "loop_error": 1.2246467698671066e-17,
+          "min_z": 0.01494,
+          "signature": "8adb39ebe31315e4387759212f257c147e7544da30dc3e50c15ce94d21ec5b77"
+        },
+        {
+          "name": "Attack",
+          "duration": 1.33333,
+          "loop": false,
+          "loop_error": 0.0,
+          "min_z": 0.015,
+          "signature": "12b45b1006c7bdb7dd5b44b8f5ab98b921b79e6d0ca3f3a56f4c5aad81b4b25f"
+        },
+        {
+          "name": "Skill",
+          "duration": 2.4,
+          "loop": false,
+          "loop_error": 0.0,
+          "min_z": 0.03,
+          "signature": "c946c83b501defc1326f9cb3c840f7c890fc3db7bb4d7bb49d8f5c2a11a8597c"
+        },
+        {
+          "name": "Roar",
+          "duration": 2.0,
+          "loop": false,
+          "loop_error": 0.0,
+          "min_z": 0.03,
+          "signature": "621ecc47ea4f9e2715856171827b76c1abb0cedaffb348959e58cd202262086d"
+        },
+        {
+          "name": "Hit",
+          "duration": 0.8,
+          "loop": false,
+          "loop_error": 0.0,
+          "min_z": 0.015,
+          "signature": "c4416c95dda4b97362cfe24d5f4e7659f174fd8733a90974f6e141c36b1830ab"
+        },
+        {
+          "name": "Death",
+          "duration": 2.4,
+          "loop": false,
+          "loop_error": 0.3389439582824707,
+          "min_z": 0.015,
+          "signature": "0af3222bbc927205b6da0dbc8690501d2f9835fa97a9ad73d8ba7ad284745496"
+        },
+        {
+          "name": "Spawn",
+          "duration": 2.2,
+          "loop": false,
+          "loop_error": 0.550000011920929,
+          "min_z": -0.91902,
+          "signature": "e4db7d03ac64cd0f8b0575e736af8e9261d2fd55961b98c2f4aaaf135556be59"
+        }
+      ]
+    },
+    {
+      "id": "07_Dread_Bear",
+      "family": "bear",
+      "vertices": 432,
+      "triangles": 648,
+      "bones": 18,
+      "size": [
+        2.1245,
+        4.3902,
+        3.2514
+      ],
+      "clips": [
+        {
+          "name": "Idle",
+          "duration": 2.6,
+          "loop": true,
+          "loop_error": 3.0616169246677665e-18,
+          "min_z": 0.01499,
+          "signature": "02fe483786f35d45c565b20749e48902284d404f144e1a4c52352240885b1e46"
+        },
+        {
+          "name": "Walk",
+          "duration": 1.93333,
+          "loop": true,
+          "loop_error": 1.102182101152202e-17,
+          "min_z": 0.015,
+          "signature": "f970b7501279fdf58887e412c7db1e355b3e398fcca65ce44db3f8da2d2244c1"
+        },
+        {
+          "name": "Run",
+          "duration": 1.13333,
+          "loop": true,
+          "loop_error": 1.2246467698671066e-17,
+          "min_z": 0.01516,
+          "signature": "04ee3dcdf1ff089ecefaa196181f900f97809b4b8d128ceb690067bcb7e437b2"
+        },
+        {
+          "name": "Attack",
+          "duration": 1.6,
+          "loop": false,
+          "loop_error": 0.0,
+          "min_z": 0.015,
+          "signature": "21d9b7fb6db4fbe2068a179dd4264b46faf79a267c2fe3ba90db9bdfb731905a"
+        },
+        {
+          "name": "Skill",
+          "duration": 2.4,
+          "loop": false,
+          "loop_error": 0.0,
+          "min_z": 0.015,
+          "signature": "e44a9dba470d84461c640396e2e283af0ac20884f57ee443350b5d95d83b280a"
+        },
+        {
+          "name": "Roar",
+          "duration": 2.0,
+          "loop": false,
+          "loop_error": 0.0,
+          "min_z": 0.015,
+          "signature": "fd6f3b2e24179219e27be5e274b334d8ee96f6f87a42eb01b5b2dde178067f74"
+        },
+        {
+          "name": "Hit",
+          "duration": 0.8,
+          "loop": false,
+          "loop_error": 0.0,
+          "min_z": 0.015,
+          "signature": "4d7c7bb0d4b27b06468f1f5322f524e1c966e41fd44ab619ae0c9c20b40aec54"
+        },
+        {
+          "name": "Death",
+          "duration": 2.4,
+          "loop": false,
+          "loop_error": 0.5646424889564514,
+          "min_z": 0.015,
+          "signature": "253ace2401c9e6263517326690956e41994e8d6b0d5b85ea7f7787a98936bb80"
+        },
+        {
+          "name": "Spawn",
+          "duration": 2.2,
+          "loop": false,
+          "loop_error": 1.1543469205498695,
+          "min_z": -1.62082,
+          "signature": "ed08fd1bf19bc90ce4ec423d05d310af855c361a24d08a5d3ac6b95af93f7a93"
+        }
+      ]
+    },
+    {
+      "id": "08_King_Cobra",
+      "family": "cobra",
+      "vertices": 304,
+      "triangles": 456,
+      "bones": 19,
+      "size": [
+        2.6708,
+        7.6268,
+        3.6003
+      ],
+      "clips": [
+        {
+          "name": "Idle",
+          "duration": 2.8,
+          "loop": true,
+          "loop_error": 4.408728321890747e-18,
+          "min_z": 0.01545,
+          "signature": "b298ae16fe0ace3c8f5b9b64cd1d82e958fb7a35954d3e1c7aab4a0409a970e7"
+        },
+        {
+          "name": "Walk",
+          "duration": 1.6,
+          "loop": true,
+          "loop_error": 2.3450392522046636e-18,
+          "min_z": 0.015,
+          "signature": "0ac2dbd516b6522d0237607370256a6f1b211273f6a1633b67c11d8bd21525ed"
+        },
+        {
+          "name": "Run",
+          "duration": 1.0,
+          "loop": true,
+          "loop_error": 2.3450392522046636e-18,
+          "min_z": 0.015,
+          "signature": "cca935c7ff7c7c8eeafc3c8da9b7c5b50f0cc31373affbb6190d300aef36fba3"
+        },
+        {
+          "name": "Attack",
+          "duration": 1.0,
+          "loop": false,
+          "loop_error": 0.0,
+          "min_z": 0.01595,
+          "signature": "61e504dc7cf65634359372ebd20c0ff548d85c38d3ed91cf812ac727cf0cc1bf"
+        },
+        {
+          "name": "Skill",
+          "duration": 2.2,
+          "loop": false,
+          "loop_error": 0.0,
+          "min_z": 0.03713,
+          "signature": "4569ba8ccf3821e8381fe673a7466e58fa661b613dd19381d9035ce6f8a94e40"
+        },
+        {
+          "name": "Roar",
+          "duration": 2.0,
+          "loop": false,
+          "loop_error": 0.0,
+          "min_z": 0.03713,
+          "signature": "9d47fb3d1e1099c4717870af01bec0d9c02c98fb53dd40bace02465d424419fa"
+        },
+        {
+          "name": "Hit",
+          "duration": 0.8,
+          "loop": false,
+          "loop_error": 0.0,
+          "min_z": 0.015,
+          "signature": "590f826d68828e4f206a96d5746c09264d2688613c22e373bbd5c3c8f2e5ed78"
+        },
+        {
+          "name": "Death",
+          "duration": 2.4,
+          "loop": false,
+          "loop_error": 0.17410817742347717,
+          "min_z": 0.015,
+          "signature": "ea2f8598374e1cb25f8c6b54f31b8f6d0e487f60960e3790d02f0f5790419788"
+        },
+        {
+          "name": "Spawn",
+          "duration": 2.2,
+          "loop": false,
+          "loop_error": 0.20000000298023224,
+          "min_z": -0.26944,
+          "signature": "82f277289ac60b2a7079c062a304acb8448c8b2cf112d1886652abe153377dda"
+        }
+      ]
+    },
+    {
+      "id": "09_Giant_Centipede",
+      "family": "centipede",
+      "vertices": 1048,
+      "triangles": 1572,
+      "bones": 84,
+      "size": [
+        2.1669,
+        8.3609,
+        1.0369
+      ],
+      "clips": [
+        {
+          "name": "Idle",
+          "duration": 2.4,
+          "loop": true,
+          "loop_error": 4.408728321890747e-18,
+          "min_z": 0.015,
+          "signature": "13e522a76545a3b5c84038125d4cb31bca6a672101445adc861052da4e52d817"
+        },
+        {
+          "name": "Walk",
+          "duration": 1.46667,
+          "loop": true,
+          "loop_error": 0.0,
+          "min_z": 0.0241,
+          "signature": "d5664417abfcf9708edab939b4ff3206d25a5b615aea7080e98f698dbf49dc41"
+        },
+        {
+          "name": "Run",
+          "duration": 0.8,
+          "loop": true,
+          "loop_error": 0.0,
+          "min_z": 0.015,
+          "signature": "4be2dee69deaf0b20a9e18894967f03a403983ed618342e096d52c01eb0e5e62"
+        },
+        {
+          "name": "Attack",
+          "duration": 1.2,
+          "loop": false,
+          "loop_error": 0.0,
+          "min_z": 0.015,
+          "signature": "eafb7b6f8fe5fb130f96508bb61451d98967f1a6885c3138d9a30786fb17e35e"
+        },
+        {
+          "name": "Skill",
+          "duration": 2.6,
+          "loop": false,
+          "loop_error": 0.0,
+          "min_z": 0.0461,
+          "signature": "7e3fc27d4bc46c970499dd1d5bb75b284488eb55502c00ec679b4f2ddc35c3d1"
+        },
+        {
+          "name": "Roar",
+          "duration": 2.0,
+          "loop": false,
+          "loop_error": 0.0,
+          "min_z": 0.0461,
+          "signature": "f9bab1115b6ebbb6f328c0e491131599ac5332349c5162b16b60d1ed2867d94a"
+        },
+        {
+          "name": "Hit",
+          "duration": 0.8,
+          "loop": false,
+          "loop_error": 0.0,
+          "min_z": 0.015,
+          "signature": "daa071f8a14e3c3354393404ef9a5ff4ae64f82c311d104e0344844f69371832"
+        },
+        {
+          "name": "Death",
+          "duration": 2.4,
+          "loop": false,
+          "loop_error": 0.3901972323656082,
+          "min_z": 0.015,
+          "signature": "ac9d757de3632596179aa5996a757ae3bb88a0280d9089dec608311874534b00"
+        },
+        {
+          "name": "Spawn",
+          "duration": 2.2,
+          "loop": false,
+          "loop_error": 0.550000011920929,
+          "min_z": -0.92823,
+          "signature": "5eb5ce8581df47ca7669ed36fb3f0780a9351bcab0e89d80e1c6ec193f5abf44"
+        }
+      ]
+    },
+    {
+      "id": "10_Sandworm",
+      "family": "sandworm",
+      "vertices": 472,
+      "triangles": 708,
+      "bones": 21,
+      "size": [
+        1.7239,
+        8.8186,
+        1.6657
+      ],
+      "clips": [
+        {
+          "name": "Idle",
+          "duration": 2.6,
+          "loop": true,
+          "loop_error": 4.408728321890747e-18,
+          "min_z": 0.0397,
+          "signature": "2744e01d1adc23a5937e575cd2a406508662078eaea5f6238da6b8206d84a8c6"
+        },
+        {
+          "name": "Walk",
+          "duration": 2.0,
+          "loop": true,
+          "loop_error": 0.0,
+          "min_z": 0.015,
+          "signature": "c2200d9273ea92ae8f63394026037214c770da2afb267bcf13d52f8aeb539ace"
+        },
+        {
+          "name": "Run",
+          "duration": 1.4,
+          "loop": true,
+          "loop_error": 0.0,
+          "min_z": 0.015,
+          "signature": "7424f8bc404e41fe6ffc1907b2014306411d6609c5395cc8b50ba47a8ab2967f"
+        },
+        {
+          "name": "Attack",
+          "duration": 1.8,
+          "loop": false,
+          "loop_error": 0.0,
+          "min_z": 0.01715,
+          "signature": "81bc4836e321161cd7edc02e8e83783fe54c33b36b9e8faf32f1c961285af3d0"
+        },
+        {
+          "name": "Skill",
+          "duration": 2.8,
+          "loop": false,
+          "loop_error": 0.0,
+          "min_z": 0.015,
+          "signature": "5393459556f9744a0b00adc846c38c30f3d58137d845b46f7bbf094e5f952215"
+        },
+        {
+          "name": "Roar",
+          "duration": 2.0,
+          "loop": false,
+          "loop_error": 0.0,
+          "min_z": 0.09489,
+          "signature": "d44031134f7137ac6954e4accee9bf97958c09f728d42a373dd33812ccfd34a2"
+        },
+        {
+          "name": "Hit",
+          "duration": 0.8,
+          "loop": false,
+          "loop_error": 0.0,
+          "min_z": 0.015,
+          "signature": "242951ab5d984891d3622efa2758daf903c00ac8f9f675ef6506beb71ce650f2"
+        },
+        {
+          "name": "Death",
+          "duration": 2.4,
+          "loop": false,
+          "loop_error": 0.36627253890037537,
+          "min_z": 0.015,
+          "signature": "28c37d82ed202cf255735d39bb8426c536a1a63067e5b47ab41994bd0f85961b"
+        },
+        {
+          "name": "Spawn",
+          "duration": 2.2,
+          "loop": false,
+          "loop_error": 2.200000047683716,
+          "min_z": -2.35799,
+          "signature": "44b2d640f301c5849f23804bb2cde55701e4b71f3b0046d1c0c4c8751d60ae99"
+        }
+      ]
+    },
+    {
+      "id": "11_Abyss_Serpent",
+      "family": "abyss",
+      "vertices": 608,
+      "triangles": 912,
+      "bones": 30,
+      "size": [
+        1.6042,
+        9.691,
+        1.4828
+      ],
+      "clips": [
+        {
+          "name": "Idle",
+          "duration": 2.8,
+          "loop": true,
+          "loop_error": 4.408728321890747e-18,
+          "min_z": 0.19731,
+          "signature": "064a2f7cff496b7c5a4355fa06ff6ca78fff074d0f26e9b277a56c429eae97ad"
+        },
+        {
+          "name": "Walk",
+          "duration": 1.8,
+          "loop": true,
+          "loop_error": 1.102182101152202e-17,
+          "min_z": 0.05123,
+          "signature": "2170c5ef899b6d9ebef6d886319f7485bde0cc5244c2afc6a67e62d514082f8e"
+        },
+        {
+          "name": "Run",
+          "duration": 1.0,
+          "loop": true,
+          "loop_error": 1.102182101152202e-17,
+          "min_z": 0.015,
+          "signature": "76f7bf8963dc76467d1a072c917fff82e07da2d7e7643c71fa664adaba14364f"
+        },
+        {
+          "name": "Attack",
+          "duration": 1.46667,
+          "loop": false,
+          "loop_error": 0.0,
+          "min_z": 0.015,
+          "signature": "6aa55cb9c831697adbb38eded814c59882e5f6641395b391d9b5c8c9b949d572"
+        },
+        {
+          "name": "Skill",
+          "duration": 2.6,
+          "loop": false,
+          "loop_error": 0.0,
+          "min_z": 0.015,
+          "signature": "60c063bfdd4bf3a93a79f86265d87a64bf01602b6a080df02e4e99d7fec27b98"
+        },
+        {
+          "name": "Roar",
+          "duration": 2.0,
+          "loop": false,
+          "loop_error": 0.0,
+          "min_z": 0.2458,
+          "signature": "d1d3d18c64939ea46c6c639c2b0b27510dc3f0af0938e0fdf9b0a7d206c20317"
+        },
+        {
+          "name": "Hit",
+          "duration": 0.8,
+          "loop": false,
+          "loop_error": 0.0,
+          "min_z": 0.015,
+          "signature": "35e517de9fe106d08a98753e797f8d21b2799793459d3b74a8c8b6fa436869e1"
+        },
+        {
+          "name": "Death",
+          "duration": 2.4,
+          "loop": false,
+          "loop_error": 0.35227423906326294,
+          "min_z": 0.015,
+          "signature": "e6d2d904192b25ba722bd17b3ad4a26d05d741dd59922617046de28244040ccb"
+        },
+        {
+          "name": "Spawn",
+          "duration": 2.2,
+          "loop": false,
+          "loop_error": 0.550000011920929,
+          "min_z": -0.58453,
+          "signature": "33a47455eba391b7afd24fff6dde8183f9e47328baca9c40e941196f3586053a"
+        }
+      ]
+    }
+  ]
+}

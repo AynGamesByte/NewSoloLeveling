@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4342a790aba626f4fa881e281b4c2b6c, type: 3}
+  m_Name: GreatSword
+  m_EditorClassIdentifier: Assembly-CSharp::SoloLeveling.Combat.WeaponLoadoutData
+  displayName: Great Sword
+  weapon: {fileID: 11400000, guid: 1aae08b2aecfa0f4eae4174b5592ae77, type: 2}
+  controller: {fileID: 22100000, guid: 24128491caa97a94498bb5c8b8375a9a, type: 2}
+  guardReaction: {fileID: 7400000, guid: f61398441ebfd684a85651ae71cf9133, type: 2}
+  hitReaction: {fileID: 7400000, guid: cb3e66cba2ceb4640aa6db55dc88c52c, type: 2}
+  rightHandVisual: {fileID: 11400000, guid: d8db42bc255e00e429e37b331fe6bb5f, type: 2}
+  leftHandVisual: {fileID: 0}
+  rightMeshName: 
+  leftMeshName: 
