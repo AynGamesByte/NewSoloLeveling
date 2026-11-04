@@ -1,0 +1,35 @@
+CombatTest: actual Play Mode checks
+PASS: Forest has more authored spawn points than its population cap
+PASS: Forest uses Common pool with 2s global spawning and 30s population reviews
+PASS: All 70 imported characters have separate enemy prefabs
+PASS: Every prefab has atlas, animation, combat, balance and zone-managed lifecycle references
+PASS: Startup creates one enemy and queues the remaining population
+PASS: Startup does not instantiate a population burst inside two seconds
+PASS: The next queued enemy appears after the global two-second interval
+PASS: Level-one brainrot is fragile and ordinary hits interrupt it
+PASS: Level40 scales health/reward and resists ordinary hit interruption
+PASS: Rig-free enemy starts its actual Animator attack
+PASS: High-level windup survives a normal hit
+PASS: The same normal hit staggers a level-one brainrot
+PASS: Normal lean-and-lunge attack starts
+PASS: Normal windup cannot damage the player
+PASS: The lunge contacts once during its actual Animator active interval
+PASS: Doubling attack playback keeps contact on the faster Animator timeline
+PASS: Player can parry the lunge, damage enemy posture and interrupt the attack
+PASS: Broken brainrot is stunned and cannot be instantly deathblown
+PASS: Hits during the break deal critical double damage
+PASS: Posture stun lasts beyond one second
+PASS: Posture stun recovers within three seconds
+PASS: Spinning lift-and-slam attack starts
+PASS: Slam shows the full danger radius before impact
+PASS: Slam lifts the model while the grounded root and windup stay harmless
+PASS: Slam deals one AoE hit at landing
+PASS: Danger area disappears after the attack
+PASS: Player outside the marked radius takes no slam damage
+PASS: Leaving the danger area during windup avoids the slam
+PASS: Nearby player triggers aggro and chase
+RESULT: FAIL
+System.Exception: FAIL: Forest HUD follows a nearby brainrot and shows its name and level
+  at SoloLeveling.Combat.Editor.CombatPlayModeChecks.Check (System.Boolean condition, System.String label) [0x0003e] in C:\Users\user\NewSoloLeveling\Assets\Game\Scripts\Editor\Tests\CombatPlayModeChecks.cs:114 
+  at SoloLeveling.Combat.Editor.CombatPlayModeChecks+<BrainrotChecks>d__1.MoveNext () [0x01129] in C:\Users\user\NewSoloLeveling\Assets\Game\Scripts\Editor\Tests\CombatBrainrotChecks.cs:171 
+  at SoloLeveling.Combat.Editor.CombatPlayModeChecks.Tick () [0x0009c] in C:\Users\user\NewSoloLeveling\Assets\Game\Scripts\Editor\Tests\CombatPlayModeChecks.cs:105 

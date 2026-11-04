@@ -1,0 +1,46 @@
+﻿{
+  "result": {
+    "success": true,
+    "message": "Test job status retrieved.",
+    "error": null,
+    "data": {
+      "job_id": "1193c44c70734bf89cadfbec22c913c9",
+      "status": "succeeded",
+      "mode": "EditMode",
+      "started_unix_ms": 1793786347555,
+      "finished_unix_ms": 1793786353314,
+      "last_update_unix_ms": 1793786353314,
+      "progress": {
+        "completed": 12,
+        "total": 12,
+        "current_test_full_name": null,
+        "current_test_started_unix_ms": null,
+        "last_finished_test_full_name": "NewSoloLeveling.Tests.Editor.CombatConfigurationTests.Weapon_HasUsableAttackAndGuardConfiguration(\"SentinelTrident\")",
+        "last_finished_unix_ms": 1793786353100,
+        "stuck_suspected": false,
+        "editor_is_focused": false,
+        "run_in_background": false,
+        "focus_nudge_attempts": null,
+        "focus_nudge_limit": null,
+        "focus_nudge_status": null,
+        "blocked_reason": null,
+        "failures_so_far": [],
+        "failures_capped": false
+      },
+      "error": null,
+      "result": {
+        "mode": "EditMode",
+        "summary": {
+          "total": 12,
+          "passed": 12,
+          "failed": 0,
+          "skipped": 0,
+          "durationSeconds": 1.7274509,
+          "resultState": "Passed"
+        },
+        "results": []
+      }
+    },
+    "hint": null
+  }
+}

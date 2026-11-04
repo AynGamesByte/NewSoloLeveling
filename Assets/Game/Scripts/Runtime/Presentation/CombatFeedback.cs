@@ -1,4 +1,5 @@
 using UnityEngine;
+using MoreMountains.Feedbacks;
 
 namespace SoloLeveling.Combat
 {
@@ -8,6 +9,12 @@ namespace SoloLeveling.Combat
         public ParticleSystem sparks;
         [Range(0, 1)] public float volume = .32f;
         [Range(0, .15f)] public float deflectHitStop = .065f;
+        [Header("Authored Feel presets")]
+        public MMF_Player hitFeedback, heavyHitFeedback, criticalFeedback, blockFeedback, deflectFeedback;
+        public MMF_Player postureFeedback, deathFeedback, slamFeedback, swingFeedback, heavySwingFeedback;
+        public ParticleSystem slamWave;
+        [Range(0, 1)] public float cameraImpactScale = 1;
+        [Range(0, 1)] public float hitStopScale = 1;
         static CombatFeedback instance;
         readonly AudioSource[] voices = new AudioSource[8];
         AudioClip clang, block, hit, whoosh;
@@ -17,6 +24,11 @@ namespace SoloLeveling.Combat
         void Awake()
         {
             instance = this;
+            if (!hitFeedback) InitializeLegacy();
+        }
+        void InitializeLegacy()
+        {
+            if (voices[0]) return;
             for (int i = 0; i < voices.Length; i++)
             {
                 voices[i] = gameObject.AddComponent<AudioSource>();
@@ -45,26 +57,61 @@ namespace SoloLeveling.Combat
         }
         void Play(AudioClip clip, float pitch = 1)
         {
+            InitializeLegacy();
             var source = voices[voice++ % voices.Length];
             source.pitch = pitch; source.clip = clip; source.volume = volume; source.Play();
         }
         public static void Whoosh(Vector3 point, bool heavy)
         {
-            if (instance) instance.Play(instance.whoosh, heavy ? .65f : 1.1f);
+            if (instance && PlayFeel(heavy ? instance.heavySwingFeedback : instance.swingFeedback, point)) return;
+            if (instance) { instance.InitializeLegacy(); instance.Play(instance.whoosh, heavy ? .65f : 1.1f); }
+        }
+        static bool PlayFeel(MMF_Player feedback, Vector3 point)
+        {
+            // MMF_Player disables its own Update while idle and re-enables on PlayFeedbacks.
+            if (!feedback || !feedback.gameObject.activeInHierarchy) return false;
+            feedback.PlayFeedbacks(point, 1);
+            return true;
+        }
+        public static void Damage(CharacterCombat target, Vector3 point, float damage, bool critical, bool heavy, bool brokePosture)
+        {
+            if (!instance || damage <= 0) return;
+            if (target.Health.IsDead) { if (!instance.deathFeedback) Emit(HitResult.Hit, point); return; }
+            if (brokePosture) return;
+            var feedback = critical ? instance.criticalFeedback : heavy ? instance.heavyHitFeedback : instance.hitFeedback;
+            if (!PlayFeel(feedback, point)) Emit(HitResult.Hit, point);
+        }
+        public static void Defeated(Vector3 point)
+        {
+            if (instance) PlayFeel(instance.deathFeedback, point);
+        }
+        public static void Slam(Vector3 point, float radius)
+        {
+            if (!instance) return;
+            if (instance.slamWave) { var main = instance.slamWave.main; main.startSize = radius * 2; }
+            if (!PlayFeel(instance.slamFeedback, point + Vector3.up * .08f)) instance.Burst(point, new Color(.65f, .5f, .25f), 24);
         }
         public static void Emit(HitResult result, Vector3 point)
         {
             if (!instance) return;
+            // OnDeath has already played the authored defeat preset, including for deathblows.
+            if (result == HitResult.Deathblow && instance.deathFeedback) return;
+            var feedback = result == HitResult.Deflected ? instance.deflectFeedback : result == HitResult.Blocked ? instance.blockFeedback :
+                result == HitResult.Deathblow ? instance.deathFeedback : instance.hitFeedback;
+            if (PlayFeel(feedback, point)) return;
+            instance.InitializeLegacy();
             Color color = result == HitResult.Deflected ? new Color(1, .87f, .35f) : result == HitResult.Hit ? new Color(1, .24f, .12f) : new Color(.6f, .83f, 1);
             int count = result == HitResult.Deflected || result == HitResult.Deathblow ? 30 : 12;
             instance.Burst(point, color, count);
             instance.Play(result == HitResult.Deflected || result == HitResult.Deathblow ? instance.clang : result == HitResult.Blocked ? instance.block : instance.hit);
             if (instance.cameraRig) instance.cameraRig.Shake(result == HitResult.Deflected ? .1f : .035f);
-            if (result == HitResult.Deflected || result == HitResult.Deathblow) instance.HitStop();
+            if (result == HitResult.Deflected || result == HitResult.Deathblow) instance.HitStop(instance.deflectHitStop);
         }
         public static void PostureBreak(Vector3 point)
         {
             if (!instance) return;
+            if (PlayFeel(instance.postureFeedback, point)) return;
+            instance.InitializeLegacy();
             instance.Burst(point, new Color(1, .25f, .08f), 40);
             instance.Play(instance.clang, .55f);
             if (instance.cameraRig) instance.cameraRig.Shake(.11f);
@@ -82,19 +129,31 @@ namespace SoloLeveling.Combat
                 sparks.Emit(emission, 1);
             }
         }
-        void HitStop()
+        public static void ImpactAt(Vector3 point, float cameraShake, float hitStop)
+        { if (instance) instance.PlayImpact(point, cameraShake, hitStop); }
+        public void PlayImpact(Vector3 point, float cameraShake, float hitStop)
         {
+            float distance = cameraRig && cameraRig.player ? Vector3.Distance(cameraRig.player.transform.position, point) : 0;
+            float nearby = 1 - Mathf.InverseLerp(4, 18, distance);
+            if (nearby <= 0) return;
+            if (cameraRig) cameraRig.Shake(cameraShake * cameraImpactScale * nearby);
+            HitStop(hitStop * hitStopScale * nearby);
+        }
+        void HitStop(float duration)
+        {
+            if (duration <= 0 || Time.timeScale <= 0) return;
             if (!stopped) { savedScale = Time.timeScale; stopped = true; }
-            stopUntil = Time.unscaledTime + deflectHitStop;
-            Time.timeScale = .035f;
+            stopUntil = Mathf.Max(stopUntil, Time.unscaledTime + Mathf.Min(.09f, duration));
+            Time.timeScale = Mathf.Min(Time.timeScale, .035f);
         }
         void Update()
         {
-            if (stopped && Time.unscaledTime >= stopUntil) { Time.timeScale = savedScale; stopped = false; }
+            if (stopped && Time.unscaledTime >= stopUntil)
+            { if (Time.timeScale > 0) Time.timeScale = savedScale; stopped = false; }
         }
         void OnDisable()
         {
-            if (stopped) Time.timeScale = savedScale;
+            if (stopped && Time.timeScale > 0) Time.timeScale = savedScale;
             stopped = false;
             if (instance == this) instance = null;
         }

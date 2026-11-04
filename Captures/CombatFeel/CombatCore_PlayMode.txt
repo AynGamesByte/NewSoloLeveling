@@ -1,0 +1,176 @@
+CombatTest: actual Play Mode checks
+PASS: Scene references, HUD, feedback, valid Generic Avatars and root motion disabled
+PASS: Scene uses the centred R15_Base_New model
+PASS: Both actors use the new Generic Avatar
+PASS: Both attacks use the prepared Trident clips
+PASS: Fitting-only BASE_ANIM is absent from all gameplay dependencies
+PASS: All 22 Trident clips have matching paths on the new model
+PASS: All HUD bars have valid fill sprites
+PASS: HUD posture fill follows the resource
+PASS: Light attack starts
+PASS: R15 hand and attached weapon animate through the active phase
+PASS: The rendered RightHand geometry follows the animated bone
+PASS: The new rig stays centred inside its CharacterController
+PASS: Swept/volume contact hits exactly once per light swing and never during windup
+PASS: Heavy attack starts
+PASS: Heavy hit uses its configured damage
+PASS: A late recovery input buffers one following swing
+Measured slow/fast: windup 0,307/0,126s; duration 1,204/0,491s
+PASS: AttackSpeedMultiplier retimes both Animator playback and active-window onset
+PASS: Changing speed during a swing immediately retimes its animation and combat clock
+PASS: Strength below requirement slows attacks; meeting and exceeding it gives normal speed
+PASS: Fresh guard press opens deflect window
+PASS: Deflect prevents HP damage and pressures attacker's posture
+PASS: Deflect triggers hit stop
+PASS: Repeated guard presses cannot immediately rearm deflect
+PASS: Hit stop restores time scale
+PASS: Held guard blocks HP damage and builds defender posture
+PASS: Attacks from behind bypass guard
+Animated deflect probe: normalized=0,718, lead=0,037, ready=True
+Animated deflect result: DEFLECT!, playerHP=120, attackerPosture=47, attacking=False
+PASS: A real animated heavy weapon contact is deflected and interrupts the attacker
+PASS: Posture break disables combat and exposes a nearby deathblow target
+PASS: Deathblow kills the broken enemy at the animation's active phase
+PASS: Enemy automatically respawns with restored resources
+PASS: Player automatically respawns
+PASS: Low health substantially slows posture recovery
+PASS: Lock-on selects nearest living enemy
+PASS: Lock-on toggles off
+PASS: Bot detects and approaches player
+PASS: Bot's telegraphed attack makes real contact
+PASS: WASD input moves CharacterController relative to camera
+PASS: Space input makes the player jump
+PASS: Player returns to arena floor after jump
+Camera collision probe position: (9.00, 1.79, -7.22)
+PASS: Camera collision pulls the camera in front of a tall arena pillar
+PASS: Lock marker projects onto the visible enemy
+PASS: All eight weapon loadouts and the weapon HUD are connected
+PASS: Key 1 equips Trident, its animations and combat data
+PASS: Trident is shown in the HUD
+PASS: Trident has live weapon contacts on the right hand
+PASS: Trident uses the correct number of hands
+Trident idle root: (0.000, 1.203, 0.000)
+PASS: Trident stays centred inside the CharacterController
+PASS: Trident can guard
+PASS: Trident light attack starts
+PASS: Trident light attack hits once, including dual weapons
+PASS: Trident heavy attack starts
+PASS: Trident heavy attack hits once
+PASS: Key 2 equips Dual Axes, its animations and combat data
+PASS: Dual Axes is shown in the HUD
+PASS: Dual Axes has live weapon contacts on the right hand
+PASS: Dual Axes uses the correct number of hands
+Dual Axes idle root: (0.000, 1.203, 0.000)
+PASS: Dual Axes stays centred inside the CharacterController
+PASS: Dual Axes can guard
+PASS: Dual Axes light attack starts
+PASS: Dual Axes light attack hits once, including dual weapons
+PASS: Dual Axes heavy attack starts
+PASS: Dual Axes heavy attack hits once
+PASS: Key 3 equips Dual Great Shield, its animations and combat data
+PASS: Dual Great Shield is shown in the HUD
+PASS: Dual Great Shield has live weapon contacts on the right hand
+PASS: Dual Great Shield uses the correct number of hands
+Dual Great Shield idle root: (0.000, 1.203, 0.000)
+PASS: Dual Great Shield stays centred inside the CharacterController
+PASS: Dual Great Shield can guard
+PASS: Dual Great Shield light attack starts
+PASS: Dual Great Shield light attack hits once, including dual weapons
+PASS: Dual Great Shield heavy attack starts
+PASS: Dual Great Shield heavy attack hits once
+PASS: Key 4 equips Gauntlets, its animations and combat data
+PASS: Gauntlets is shown in the HUD
+PASS: Gauntlets has live weapon contacts on the right hand
+PASS: Gauntlets uses the correct number of hands
+Gauntlets idle root: (0.000, 1.203, 0.000)
+PASS: Gauntlets stays centred inside the CharacterController
+PASS: Gauntlets can guard
+PASS: Gauntlets light attack starts
+PASS: Gauntlets light attack hits once, including dual weapons
+PASS: Gauntlets heavy attack starts
+PASS: Gauntlets heavy attack hits once
+PASS: Key 5 equips Great Sword, its animations and combat data
+PASS: Great Sword is shown in the HUD
+PASS: Great Sword has live weapon contacts on the right hand
+PASS: Great Sword uses the correct number of hands
+Great Sword idle root: (0.000, 1.203, 0.000)
+PASS: Great Sword stays centred inside the CharacterController
+PASS: Great Sword can guard
+PASS: Great Sword light attack starts
+PASS: Great Sword light attack hits once, including dual weapons
+PASS: Great Sword heavy attack starts
+PASS: Great Sword heavy attack hits once
+PASS: Key 6 equips Lance, its animations and combat data
+PASS: Lance is shown in the HUD
+PASS: Lance has live weapon contacts on the right hand
+PASS: Lance uses the correct number of hands
+Lance idle root: (0.000, 1.203, 0.000)
+PASS: Lance stays centred inside the CharacterController
+PASS: Lance can guard
+PASS: Lance light attack starts
+PASS: Lance light attack hits once, including dual weapons
+PASS: Lance heavy attack starts
+PASS: Lance heavy attack hits once
+PASS: Key 7 equips Oathkeeper, its animations and combat data
+PASS: Oathkeeper is shown in the HUD
+PASS: Oathkeeper has live weapon contacts on the right hand
+PASS: Oathkeeper uses the correct number of hands
+Oathkeeper idle root: (0.000, 1.203, 0.000)
+PASS: Oathkeeper stays centred inside the CharacterController
+PASS: Oathkeeper can guard
+PASS: Oathkeeper light attack starts
+PASS: Oathkeeper light attack hits once, including dual weapons
+PASS: Oathkeeper heavy attack starts
+PASS: Oathkeeper heavy attack hits once
+PASS: Key 8 equips Requiem, its animations and combat data
+PASS: Requiem is shown in the HUD
+PASS: Requiem has live weapon contacts on the right hand
+PASS: Requiem uses the correct number of hands
+Requiem idle root: (0.000, 1.203, 0.000)
+PASS: Requiem stays centred inside the CharacterController
+PASS: Requiem can guard
+PASS: Requiem light attack starts
+PASS: Requiem light attack hits once, including dual weapons
+PASS: Requiem heavy attack starts
+PASS: Requiem heavy attack hits once
+PASS: Weapon changes requested during an attack wait for its completion
+PASS: Pending weapon change applies after recovery
+PASS: A dead character cannot switch weapons
+PASS: Numpad 8 also selects Requiem
+PASS: Player has the authored stats and progression components
+PASS: Editable character panel is authored and initially closed
+PASS: Initial reference attributes preserve authored HP and posture
+PASS: XP below threshold does not award a level or points
+PASS: One reward can cross multiple levels and retain exact XP remainder
+PASS: Increasing XP requirements and unspent points accumulate correctly
+PASS: Invalid XP and attribute requests cannot change progression
+PASS: Vitality increases maximum HP without healing current HP
+PASS: Posture allocation preserves accumulated pressure and an existing break
+PASS: Points can be assigned independently to all four attributes
+PASS: An exhausted point budget rejects further allocations
+PASS: Repeated initialization and reenable neither refill resources nor reset progression
+PASS: Vitality allocation cannot resurrect a dead character
+PASS: Large constant-cost XP rewards finish with no integer overflow or per-level loop
+PASS: Strength removes the weapon speed penalty at its requirement and never exceeds normal speed
+PASS: Weapon damage supports independent Strength and Dexterity scaling
+PASS: Zero scaling coefficient excludes an attribute from weapon damage
+PASS: Insufficient Dexterity penalizes damage while leaving attack speed unchanged
+PASS: Weapon equip remains available even when attributes do not meet its requirements
+PASS: A Strength requirement is an efficiency penalty rather than an equip restriction
+PASS: Direct combat HP damage uses the attacker's calculated weapon damage
+PASS: Chip damage uses the same calculated attack damage before the defender's block fraction
+PASS: Ordinary fixed-window parry remains the sole successful parry result
+PASS: Earned level point can increase player Dexterity
+PASS: Dexterity increases parry posture damage without changing attack, movement, dodge or parry-window speed
+PASS: A lethal hit grants XP once; further hits on a corpse grant none
+PASS: An unrelated death cannot reuse an earlier nonlethal attack's attribution
+PASS: Actual animation can start a deathblow against the broken enemy
+PASS: An animation-timed deathblow grants the same single death reward
+PASS: Zero-reward training targets do not award XP
+PASS: Respawn preserves level, XP and allocated attributes
+PASS: C opens the authored panel, releases the pointer and blocks gameplay input
+PASS: A real mouse click on the uGUI allocation button spends one point and refreshes its value
+PASS: Escape closes the character panel and restores gameplay input
+PASS: Play Mode screenshot captured
+RESULT: PASS
+All checks passed.

@@ -39,13 +39,22 @@ namespace SoloLeveling.Combat
             if (secondaryTrail) secondaryTrail.emitting = active;
             if (active)
             {
-                // Clip the sampled motion to this frame's intersection with the active window.
-                // Windup and recovery poses must never extend the damaging arc.
-                Sweep(owner, Vector3.Lerp(previousBase, currentBase, sweepFrom), Vector3.Lerp(previousTip, currentTip, sweepFrom),
-                    Vector3.Lerp(previousBase, currentBase, sweepTo), Vector3.Lerp(previousTip, currentTip, sweepTo));
-                if (secondaryBase && secondaryTip)
-                    Sweep(owner, Vector3.Lerp(previousSecondaryBase, secondaryBase.position, sweepFrom), Vector3.Lerp(previousSecondaryTip, secondaryTip.position, sweepFrom),
-                        Vector3.Lerp(previousSecondaryBase, secondaryBase.position, sweepTo), Vector3.Lerp(previousSecondaryTip, secondaryTip.position, sweepTo));
+                if (owner.CurrentAttack.areaRadius > 0)
+                {
+                    Vector3 center = owner.transform.position + Vector3.up * .5f;
+                    Resolve(owner, Physics.OverlapSphereNonAlloc(center, owner.CurrentAttack.areaRadius, overlaps, targetMask,
+                        QueryTriggerInteraction.Ignore), center, center);
+                }
+                else
+                {
+                    // Clip the sampled motion to this frame's intersection with the active window.
+                    // Windup and recovery poses must never extend the damaging arc.
+                    Sweep(owner, Vector3.Lerp(previousBase, currentBase, sweepFrom), Vector3.Lerp(previousTip, currentTip, sweepFrom),
+                        Vector3.Lerp(previousBase, currentBase, sweepTo), Vector3.Lerp(previousTip, currentTip, sweepTo));
+                    if (secondaryBase && secondaryTip)
+                        Sweep(owner, Vector3.Lerp(previousSecondaryBase, secondaryBase.position, sweepFrom), Vector3.Lerp(previousSecondaryTip, secondaryTip.position, sweepFrom),
+                            Vector3.Lerp(previousSecondaryBase, secondaryBase.position, sweepTo), Vector3.Lerp(previousSecondaryTip, secondaryTip.position, sweepTo));
+                }
             }
             previousBase = currentBase; previousTip = currentTip;
             if (secondaryBase && secondaryTip) { previousSecondaryBase = secondaryBase.position; previousSecondaryTip = secondaryTip.position; }

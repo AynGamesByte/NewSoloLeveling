@@ -1,0 +1,13 @@
+CombatTest: actual Play Mode checks
+PASS: Existing combat feedback owner has all ten authored Feel presets
+PASS: Feel drives particles, pooled sound and the existing camera/hit-stop adapter
+PASS: All70 saved brainrot prefabs contain native Feel body feedback, shared-material flash and knockback
+PASS: Feedback managed references reload with Unity6-compatible serializable concrete types
+PASS: Feel deformation has its own pivot and does not move the weapon contact markers
+PASS: R15 gets body flash without a rig or weapon-holder hierarchy change
+PASS: Audio sources are warmed pools, never created on each impact
+RESULT: FAIL
+System.Exception: FAIL: Positive damage immediately triggers one hurt preset and one physical recoil
+  at SoloLeveling.Combat.Editor.CombatPlayModeChecks.Check (System.Boolean condition, System.String label) [0x0003e] in C:\Users\user\NewSoloLeveling\Assets\Game\Scripts\Editor\Tests\CombatPlayModeChecks.cs:124 
+  at SoloLeveling.Combat.Editor.CombatPlayModeChecks+<FeelChecks>d__5.MoveNext () [0x0067e] in C:\Users\user\NewSoloLeveling\Assets\Game\Scripts\Editor\Tests\CombatFeelChecks.cs:76 
+  at SoloLeveling.Combat.Editor.CombatPlayModeChecks.Tick () [0x0009c] in C:\Users\user\NewSoloLeveling\Assets\Game\Scripts\Editor\Tests\CombatPlayModeChecks.cs:115 

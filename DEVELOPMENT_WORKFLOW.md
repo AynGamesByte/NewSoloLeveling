@@ -142,6 +142,8 @@ Play Mode, но не должны сохранять runtime-правки. За�
 |---|---|---|
 | Run Play Mode Checks | Попадания/активные фазы, скорость атаки, блок, Deflect/cooldown, posture обоих участников, deathblow/respawn, AI, камера, HUD, оружие | Library/CombatPrototype.tests.txt |
 | Check Combos, Dodges and Air Attacks | Восемь combo-цепочек, буфер, dodge/коллизии/i-frames, air/input и holders | Library/CombatMovesets.tests.txt |
+| Tools/Brainrots/Run Play Mode Checks | 70 prefab references, старт/межзональная очередь, реальный Animator тычка/парирования/AoE, уровни, стан/крит, XP/смерть | Library/CombatBrainrots.tests.txt |
+| Check Feel and Knockback | Нативные Feel-компоненты/сериализация, hurt/crit/parry/death/slam, реальный контакт, CC отскок/стена/край, общий hit stop и пулы | Library/CombatFeel.tests.txt |
 | Check Weapon Contacts and Disengagement | Контакты, промахи, выход из боя, столкновения | Library/CombatContacts.tests.txt |
 | Check Full Weapon and Air Contacts | Полная длина оружия, допуск, gate окна урона, jump/air strikes | Library/CombatForgiveness.tests.txt |
 | Check Forest Weapon Switching | Переключение наборов и сохранность ручных holders | Library/CombatWeapons.forest-tests.txt |

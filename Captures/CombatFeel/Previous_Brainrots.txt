@@ -1,0 +1,47 @@
+CombatTest: actual Play Mode checks
+PASS: Forest has more authored spawn points than its population cap
+PASS: Forest uses Common pool with 2s global spawning and 30s population reviews
+PASS: All 70 imported characters have separate enemy prefabs
+PASS: Every prefab has atlas, animation, combat, balance and zone-managed lifecycle references
+PASS: Startup creates one enemy and queues the remaining population
+PASS: Startup does not instantiate a population burst inside two seconds
+PASS: The next queued enemy appears after the global two-second interval
+PASS: Level-one brainrot is fragile and ordinary hits interrupt it
+PASS: Level40 scales health/reward and resists ordinary hit interruption
+PASS: Rig-free enemy starts its actual Animator attack
+PASS: High-level windup survives a normal hit
+PASS: The same normal hit staggers a level-one brainrot
+PASS: Normal lean-and-lunge attack starts
+PASS: Normal windup cannot damage the player
+PASS: The lunge contacts once during its actual Animator active interval
+PASS: Doubling attack playback keeps contact on the faster Animator timeline
+PASS: Player can parry the lunge, damage enemy posture and interrupt the attack
+PASS: Broken brainrot is stunned and cannot be instantly deathblown
+PASS: Hits during the break deal critical double damage
+PASS: Posture stun lasts beyond one second
+PASS: Posture stun recovers within three seconds
+PASS: Spinning lift-and-slam attack starts
+PASS: Slam shows the full danger radius before impact
+PASS: Slam lifts the model while the grounded root and windup stay harmless
+PASS: Slam deals one AoE hit at landing
+PASS: Danger area disappears after the attack
+PASS: Player outside the marked radius takes no slam damage
+PASS: Leaving the danger area during windup avoids the slam
+PASS: Nearby player triggers aggro and chase
+PASS: Escaping the aggro radius sends the enemy home
+PASS: Returning enemy can re-aggro a player who approaches inside its home range
+PASS: Forest HUD follows a nearby brainrot and shows its name and level
+PASS: Defeating a brainrot grants its XP to the lethal player
+PASS: A defeated enemy cannot award XP twice
+PASS: Defeated brainrot corpse is removed instead of self-respawning
+PASS: Level initialization cannot revive an enemy defeated before Start
+PASS: Multiple deficient zones still spawn only one enemy per scheduler tick
+PASS: Repeated reviews count queued requests and do not duplicate deficits
+PASS: Round-robin queue serves both zones before filling the first zone
+PASS: Independent zones reach their caps through the shared staggered queue
+PASS: A defeated enemy immediately leaves its zone's living population count
+PASS: Population review queues only the missing resident
+PASS: Replenishment restores the deficient zone without overfilling another zone
+PASS: Disabling the scheduler clears pending requests
+RESULT: PASS
+All checks passed.

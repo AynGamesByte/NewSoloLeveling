@@ -18,6 +18,8 @@ namespace SoloLeveling.Combat
         [Min(0)] public float healthDamage = 18;
         [Min(0)] public float postureDamage = 24;
         [Min(0)] public float forwardTravel = .35f;
+        [Tooltip("Zero uses weapon contact. Positive values hit a sphere at the actor's feet during the active window.")]
+        [Min(0)] public float areaRadius;
         public Color telegraphColor = new Color(1, .72f, .22f);
         public float Duration(float speed) => clip ? clip.length / Mathf.Max(.05f, speed * playbackSpeed) : 0;
     }

@@ -28,11 +28,20 @@ namespace SoloLeveling.Combat
         [Min(1)] public float respawnDelay = 4;
         [Tooltip("XP granted to the lethal attacker's progression. Zero for training targets.")]
         [Min(0)] public int experienceReward;
+        [Header("Actor-specific combat tuning")]
+        [Min(0)] public float outgoingDamageMultiplier = 1;
+        [Min(0)] public float outgoingPostureMultiplier = 1;
+        [Tooltip("Whether a posture break makes this actor eligible for an instant deathblow.")]
+        public bool allowDeathblow = true;
+        [Min(1)] public float brokenDamageMultiplier = 1;
+        [Tooltip("Ordinary hit interruption. Zero grants resistance to click-stun; deflections still interrupt.")]
+        [Min(0)] public float normalHitStaggerDuration = .26f;
         public Health Health { get; private set; }
         public Posture Posture { get; private set; }
         public CombatAnimationController Animation { get; private set; }
         public CharacterStats Stats { get; private set; }
         public CharacterProgression Progression { get; private set; }
+        public CombatFeelTarget Feel { get; private set; }
         public float Strength => Stats ? Stats.Strength : baseStrength;
         public float Dexterity => Stats ? Stats.Dexterity : 10;
         public float WeaponDamageMultiplier => weapon ? weapon.DamageMultiplier(Strength, Dexterity,
@@ -65,6 +74,7 @@ namespace SoloLeveling.Combat
         bool playedSwingSound;
         float previousNormalized;
         CharacterController controller;
+        BrainrotKnockback recoil;
         bool airAttackSpent;
         Vector3 dodgeDirection;
         float dodgeStarted, dodgeDuration, dodgeDistance, dodgePreviousTravel, nextDodge;
@@ -78,7 +88,9 @@ namespace SoloLeveling.Combat
         {
             Health = GetComponent<Health>(); Posture = GetComponent<Posture>(); Animation = GetComponent<CombatAnimationController>();
             Stats = GetComponent<CharacterStats>(); Progression = GetComponent<CharacterProgression>();
+            Feel = GetComponent<CombatFeelTarget>();
             controller = GetComponent<CharacterController>();
+            recoil = GetComponent<BrainrotKnockback>();
             spawnPosition = transform.position; spawnRotation = transform.rotation;
             Health.Died += OnDeath; Posture.Broken += OnBroken; Posture.Recovered += OnRecovered;
         }
@@ -118,12 +130,17 @@ namespace SoloLeveling.Combat
             AttackNormalizedTime = t;
             Phase = t < CurrentAttack.activeStart ? AttackPhase.Windup : t <= CurrentAttack.activeEnd ? AttackPhase.Active : AttackPhase.Recovery;
             float travel = (Mathf.InverseLerp(CurrentAttack.activeStart, CurrentAttack.activeEnd, t) - Mathf.InverseLerp(CurrentAttack.activeStart, CurrentAttack.activeEnd, previousNormalized)) * CurrentAttack.forwardTravel;
-            if (travel > 0 && controller) controller.Move(transform.forward * travel);
+            if (travel > 0 && controller && (!recoil || !recoil.IsActive)) controller.Move(transform.forward * travel);
             // Intersect the traversed normalized interval, including a whole active window skipped by a slow frame.
             bool active = t >= CurrentAttack.activeStart && previousNormalized <= CurrentAttack.activeEnd;
             if (active)
             {
-                if (!playedSwingSound) { playedSwingSound = true; CombatFeedback.Whoosh(AimPoint, IsHeavyAttack); }
+                if (!playedSwingSound)
+                {
+                    playedSwingSound = true;
+                    if (CurrentAttack.areaRadius > 0) CombatFeedback.Slam(transform.position, CurrentAttack.areaRadius);
+                    else CombatFeedback.Whoosh(AimPoint, IsHeavyAttack);
+                }
                 if (deathblowTarget)
                 {
                     if (deathblowTarget.Posture.IsBroken && !deathblowTarget.Health.IsDead && Vector3.Distance(transform.position, deathblowTarget.transform.position) <= deathblowRange + .3f)
@@ -245,7 +262,7 @@ namespace SoloLeveling.Combat
             CharacterCombat nearest = null; float best = deathblowRange;
             foreach (var target in All)
             {
-                if (target == this || target.team == team || target.Health.IsDead || !target.Posture.IsBroken) continue;
+                if (target == this || target.team == team || target.Health.IsDead || !target.Posture.IsBroken || !target.allowDeathblow) continue;
                 float distance = Vector3.Distance(transform.position, target.transform.position);
                 if (distance < best && Vector3.Dot(transform.forward, (target.transform.position - transform.position).normalized) > .15f && !hitDetection.Obstructed(this, target))
                 { nearest = target; best = distance; }
@@ -263,25 +280,33 @@ namespace SoloLeveling.Combat
                 if (DeflectReady)
                 {
                     deflectUntil = -100; LastDeflectTime = Time.time; LastResult = "DEFLECT!";
-                    float deflectDamage = weapon.deflectPostureDamage + attack.postureDamage * .25f;
+                    float deflectDamage = weapon.deflectPostureDamage + attack.postureDamage * Mathf.Max(0, attacker.outgoingPostureMultiplier) * .25f;
                     attacker.Posture.Add(deflectDamage * (Stats ? Stats.DeflectPostureMultiplier : 1));
                     attacker.Interrupt(.3f, true);
+                    attacker.Feel?.Parried(point); Feel?.Parried(point);
                     Animation.Reaction(true); reactionUntil = Time.time + .22f;
                     Posture.Pressure();
                     CombatFeedback.Emit(HitResult.Deflected, point);
                     return HitResult.Deflected;
                 }
                 LastResult = "Blocked";
-                ApplyHealthDamage(attack.healthDamage * attacker.WeaponDamageMultiplier * weapon.blockChipFraction, attacker);
-                Posture.Add(attack.postureDamage);
+                ApplyHealthDamage(attack.healthDamage * attacker.WeaponDamageMultiplier * Mathf.Max(0, attacker.outgoingDamageMultiplier) * weapon.blockChipFraction, attacker);
+                Posture.Add(attack.postureDamage * Mathf.Max(0, attacker.outgoingPostureMultiplier));
                 CombatFeedback.Emit(HitResult.Blocked, point);
                 return HitResult.Blocked;
             }
-            LastResult = "Hit";
-            ApplyHealthDamage(attack.healthDamage * attacker.WeaponDamageMultiplier, attacker);
-            Posture.Add(attack.postureDamage * .7f);
-            if (!Health.IsDead && !Posture.IsBroken) Interrupt(.26f, false);
-            CombatFeedback.Emit(HitResult.Hit, point);
+            bool critical = Posture.IsBroken && brokenDamageMultiplier > 1;
+            bool wasBroken = Posture.IsBroken;
+            float healthBefore = Health.Current;
+            LastResult = critical ? "CRITICAL" : "Hit";
+            ApplyHealthDamage(attack.healthDamage * attacker.WeaponDamageMultiplier * Mathf.Max(0, attacker.outgoingDamageMultiplier)
+                * (Posture.IsBroken ? Mathf.Max(1, brokenDamageMultiplier) : 1), attacker);
+            Posture.Add(attack.postureDamage * Mathf.Max(0, attacker.outgoingPostureMultiplier) * .7f);
+            if (!Health.IsDead && !Posture.IsBroken && normalHitStaggerDuration > 0) Interrupt(normalHitStaggerDuration, false);
+            float damage = healthBefore - Health.Current;
+            bool heavy = attacker.IsHeavyAttack || attack == attacker.weapon.heavy;
+            if (damage > 0) Feel?.Hit(attacker, point, heavy, critical);
+            CombatFeedback.Damage(this, point, damage, critical, heavy, !wasBroken && Posture.IsBroken);
             return HitResult.Hit;
         }
         void ApplyHealthDamage(float amount, CharacterCombat source)
@@ -304,17 +329,21 @@ namespace SoloLeveling.Combat
         {
             CancelAttack(); IsDodging = false; bufferPending = false; guardHeld = false; deflectUntil = -100;
             Animation.Broken(); LastResult = "POSTURE BREAK"; CombatFeedback.PostureBreak(AimPoint);
+            Feel?.Broken(AimPoint);
         }
         void OnRecovered() { staggerUntil = 0; reactionUntil = 0; Animation.Resume(); }
         void OnDeath()
         {
             CancelAttack(); IsDodging = false; bufferPending = false; guardHeld = false; deflectUntil = -100;
             respawnAt = Time.time + respawnDelay; Animation.Die();
+            Feel?.Defeated(AimPoint); CombatFeedback.Defeated(AimPoint);
             if (damageSource && damageSource.team != team && experienceReward > 0)
                 damageSource.Progression?.AddExperience(experienceReward);
         }
         public void Respawn()
         {
+            Feel?.ResetFeedbacks();
+            GetComponent<BrainrotKnockback>()?.ResetRecoil();
             CancelAttack(); IsDodging = false; airAttackSpent = false; nextDodge = 0; bufferPending = false; guardHeld = false; deflectUntil = -100;
             var controller = GetComponent<CharacterController>();
             controller.enabled = false; transform.SetPositionAndRotation(spawnPosition, spawnRotation); controller.enabled = true;

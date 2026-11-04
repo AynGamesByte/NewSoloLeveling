@@ -8784,6 +8784,19 @@ MonoBehaviour:
   sparks: {fileID: 954051363}
   volume: 0.32
   deflectHitStop: 0.065
+  hitFeedback: {fileID: 1556864900}
+  heavyHitFeedback: {fileID: 1556864899}
+  criticalFeedback: {fileID: 1556864898}
+  blockFeedback: {fileID: 1556864897}
+  deflectFeedback: {fileID: 1556864896}
+  postureFeedback: {fileID: 1556864895}
+  deathFeedback: {fileID: 1556864894}
+  slamFeedback: {fileID: 1556864893}
+  swingFeedback: {fileID: 1556864892}
+  heavySwingFeedback: {fileID: 1556864891}
+  slamWave: {fileID: 1556864889}
+  cameraImpactScale: 1
+  hitStopScale: 1
 --- !u!4 &970094082
 Transform:
   m_ObjectHideFlags: 0
@@ -8798,6 +8811,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 954051365}
+  - {fileID: 1556864890}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &976018277
@@ -11192,6 +11206,183 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1556864888
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 970094082}
+    m_Modifications:
+    - target: {fileID: 6138986750745661618, guid: 41ba8702843c8a745ba6f664946d0a33, type: 3}
+      propertyPath: m_Name
+      value: CombatFeelPresets
+      objectReference: {fileID: 0}
+    - target: {fileID: 7531739427639381399, guid: 41ba8702843c8a745ba6f664946d0a33, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7531739427639381399, guid: 41ba8702843c8a745ba6f664946d0a33, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7531739427639381399, guid: 41ba8702843c8a745ba6f664946d0a33, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7531739427639381399, guid: 41ba8702843c8a745ba6f664946d0a33, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7531739427639381399, guid: 41ba8702843c8a745ba6f664946d0a33, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7531739427639381399, guid: 41ba8702843c8a745ba6f664946d0a33, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7531739427639381399, guid: 41ba8702843c8a745ba6f664946d0a33, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7531739427639381399, guid: 41ba8702843c8a745ba6f664946d0a33, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7531739427639381399, guid: 41ba8702843c8a745ba6f664946d0a33, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7531739427639381399, guid: 41ba8702843c8a745ba6f664946d0a33, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 41ba8702843c8a745ba6f664946d0a33, type: 3}
+--- !u!198 &1556864889 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 4298728865260952284, guid: 41ba8702843c8a745ba6f664946d0a33, type: 3}
+  m_PrefabInstance: {fileID: 1556864888}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1556864890 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7531739427639381399, guid: 41ba8702843c8a745ba6f664946d0a33, type: 3}
+  m_PrefabInstance: {fileID: 1556864888}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1556864891 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8842554330611912475, guid: 41ba8702843c8a745ba6f664946d0a33, type: 3}
+  m_PrefabInstance: {fileID: 1556864888}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6da43522623d4704e979466dc7650b65, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MoreMountains.Tools::MoreMountains.Feedbacks.MMF_Player
+--- !u!114 &1556864892 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6309029197437156609, guid: 41ba8702843c8a745ba6f664946d0a33, type: 3}
+  m_PrefabInstance: {fileID: 1556864888}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6da43522623d4704e979466dc7650b65, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MoreMountains.Tools::MoreMountains.Feedbacks.MMF_Player
+--- !u!114 &1556864893 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6244452873979683028, guid: 41ba8702843c8a745ba6f664946d0a33, type: 3}
+  m_PrefabInstance: {fileID: 1556864888}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6da43522623d4704e979466dc7650b65, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MoreMountains.Tools::MoreMountains.Feedbacks.MMF_Player
+--- !u!114 &1556864894 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7824207557628826827, guid: 41ba8702843c8a745ba6f664946d0a33, type: 3}
+  m_PrefabInstance: {fileID: 1556864888}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6da43522623d4704e979466dc7650b65, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MoreMountains.Tools::MoreMountains.Feedbacks.MMF_Player
+--- !u!114 &1556864895 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4910206417099229457, guid: 41ba8702843c8a745ba6f664946d0a33, type: 3}
+  m_PrefabInstance: {fileID: 1556864888}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6da43522623d4704e979466dc7650b65, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MoreMountains.Tools::MoreMountains.Feedbacks.MMF_Player
+--- !u!114 &1556864896 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2852056651914745874, guid: 41ba8702843c8a745ba6f664946d0a33, type: 3}
+  m_PrefabInstance: {fileID: 1556864888}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6da43522623d4704e979466dc7650b65, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MoreMountains.Tools::MoreMountains.Feedbacks.MMF_Player
+--- !u!114 &1556864897 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5759734663737394357, guid: 41ba8702843c8a745ba6f664946d0a33, type: 3}
+  m_PrefabInstance: {fileID: 1556864888}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6da43522623d4704e979466dc7650b65, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MoreMountains.Tools::MoreMountains.Feedbacks.MMF_Player
+--- !u!114 &1556864898 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5873414844194690450, guid: 41ba8702843c8a745ba6f664946d0a33, type: 3}
+  m_PrefabInstance: {fileID: 1556864888}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6da43522623d4704e979466dc7650b65, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MoreMountains.Tools::MoreMountains.Feedbacks.MMF_Player
+--- !u!114 &1556864899 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6532101498558658312, guid: 41ba8702843c8a745ba6f664946d0a33, type: 3}
+  m_PrefabInstance: {fileID: 1556864888}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6da43522623d4704e979466dc7650b65, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MoreMountains.Tools::MoreMountains.Feedbacks.MMF_Player
+--- !u!114 &1556864900 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3396141585940186328, guid: 41ba8702843c8a745ba6f664946d0a33, type: 3}
+  m_PrefabInstance: {fileID: 1556864888}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6da43522623d4704e979466dc7650b65, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MoreMountains.Tools::MoreMountains.Feedbacks.MMF_Player
 --- !u!114 &1558597787
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12648,6 +12839,9 @@ MonoBehaviour:
   flash: {fileID: 1519122133}
   canvasRect: {fileID: 1891608079}
   weaponLabel: {fileID: 937201777}
+  selectNearbyEnemy: 0
+  enemyReadoutRange: 16
+  enemyReadoutObjects: []
 --- !u!114 &1891608077
 MonoBehaviour:
   m_ObjectHideFlags: 0

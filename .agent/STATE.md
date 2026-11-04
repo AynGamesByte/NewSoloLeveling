@@ -1,38 +1,32 @@
 ﻿# Goal
-Реализована базовая система четырёх характеристик, XP/уровней и распределения очков с существующим боем и editable uGUI. Работа завершена локально.
+Installed Feel integrated into combat; short collision-aware enemy recoil and layered feedback completed locally.
 
 # Ownership
-- Главный интегрировал код, Editor, UI, тесты. stats_progression завершил3 core-файла.
-- Активных специалистов/работ в Editor нет.
+All specialists complete; no agents/tests running. Root completed Editor integration. User controls Git history; no staging/commit/branch/push/rollback performed.
 
-# Relevant Files
-- Runtime/Combat: CharacterStats.cs, CharacterProgression.cs, CharacterCombat.cs, Health.cs, Posture.cs.
-- Runtime/Configuration: CharacterProgressionData.cs, WeaponData.cs.
-- Runtime/Presentation: CharacterProgressionUI.cs, CombatUI.cs; Controllers/PlayerController.cs.
-- Editor/CharacterProgressionSetup.cs; Editor/Tests/CombatProgressionChecks.cs и существующий runner.
-- Assets/Game/Configs/CharacterProgression.asset; Player.prefab; CombatTest/ForestTest.
-- Assets/Game/Documentation/CharacterProgression.md; Captures/CharacterProgression/Verification.md.
+# Implementation
+- Runtime: CombatFeelFeedbacks.cs (serializable native Feel wrappers + adapter), CombatFeelTarget.cs, BrainrotKnockback.cs; existing CombatFeedback, CharacterCombat, BrainrotEnemy and camera shake hook integrated.
+- Native MMF_Player/SquashAndStretch/Flicker(MPB)/Particles/Sound(Pool); no vendor changes or second time manager.
+- Editable CombatFeelPresets.prefab with10 event presets, shared particles +30 pooled AudioSources. Existing CombatFeedback owns camera/time-scale.
+-70 brainrot prefabs: Motion/Impact identity wrapper,5 local Feel players, recoil0.28m/.13s, heavy/crit1.5x capped0.55m. AI/root lunge translation cannot cancel recoil; attack clocks/rules retained.
+- R15 Player/TrainingSentinel: flash only, original rig/holders retained. Hurt red, parry gold.
+- Both ForestTest/CombatTest wired to global presets. RGB Feel particle artwork uses additive URP materials; ring emitted above ground.
+- Future BrainrotContentSetup creations receive Feel when preset exists.
+- Existing test harness extended by CombatFeelChecks; progression screenshot path moved into Library to avoid clobbering tracked captures.
 
-# Decisions
-- Временный баланс в Inspector; базовые10 сохраняют authored HP/стойкость/урон.
-- Strength замедляет только ниже требования. Dexterity не меняет скорость/движение/дэш/окно парирования.
-- Рост HP сохраняет абсолютный Current без лечения; рост стойкости сохраняет давление и broken-state.
-- XP за смертельный удар/добивание однократно; training sentinel0. Menu Tools/RPG/Grant One Level (Play Mode) для проверки.
-- Прогресс переживает Respawn того же экземпляра, без переноса между сценами и долговременного сохранения.
-- C открывает панель, C/Esc закрывают; мир продолжает работать. Static uGUI создана Editor tooling.
+# Actually Verified
+- Final Feel Play Mode39PASS, actual weapon contact, FX scale/tint/restore, pooled audio count, positive-damage recoil/zero/block cases, wall/ledge, high-level attack, hitstop overlap/base-scale/pause, parry/crit/break/death/slam, visible live particles/ring.
+- Existing core161PASS; brainrot44PASS; UTF EditMode12/12Passed.
+- Final additive/tint/ring edits covered by final39PASS. Last screenshot-path-only edit compiled/inspected.
+- Hit/parry/slam GameView1397x786 opened and inspected; final no black texture rectangles and distinct red player-hurt tint.
+-70 prefab missing-script count0; Console0errors/warnings. ForestTest clean/Edit Mode, timeScale1, backgroundfalse, default InputSystem settings restored.
+- All2143 old Forest scene blocks retained; only CombatFeedback +its child-list changed,13new binding blocks. R15 bone/holder transforms retained. Assets/Feel, Packages and ProjectSettings unchanged.
 
-# Verified
-- UTF EditMode12/12 PASS; core Play Mode161PASS (127 прежних и34 новых); адресная прогрессия повторно34PASS.
-- Реальные C/Esc и mouse click по+; actual-Animator deathblow XP.
-- Осмотр GameView CombatTest/ForestTest958x539 и512x512.
-- Сцены: исходные объекты/Transform/Renderer/Collider и holders сохранены, добавлены только UI/EventSystem.
-- Итоговый Editor: ForestTest clean/Edit Mode, GameView size/maximized восстановлены; Console0 ошибок/предупреждений.
-- Временный bootstrap удалён; использован cached MCP10.3.0 без установки зависимостей.
-- Исходное чужое изменение Tools/RBXMonkeyBulk не затрагивалось. Git mutations не выполнялись.
+# Files/Artifacts
+Tools/CombatFeel/README_RU.md; Captures/CombatFeel/Verification.md and final images/logs/Preservation.json. Architecture/style/workflow docs updated.
 
-# Limits
-- Баланс временный; WebGL build/browser и profiling не запускались.
-- Полный отчёт и артефакты: Captures/CharacterProgression/.
+# Caveat
+Existing core suite overwrote already-modified Captures/CharacterProgression/PanelPlay.png; its pre-run bytes were not archived. No attempt to restore from HEAD. Screenshot output now Library/*.panel.png for future protection. This was a generated capture, not progression code/UI.
 
-# Next
-- Передать пользователю краткий результат, управление, временный баланс и границы сохранения.
+# Limits / Next
+No WebGL build/browser profile or recorded-audio listening. Subjective strength remains editable in Inspector. No required implementation remains; deliver result and controls/settings link.

@@ -63,7 +63,17 @@ namespace SoloLeveling.Combat.Editor
                 bool contacts = SessionState.GetBool("CombatPrototype.Contacts", false);
                 bool forgiveness = SessionState.GetBool("CombatPrototype.Forgiveness", false);
                 bool progression = SessionState.GetBool("CombatPrototype.Progression", false);
-                activeReportPath = progression ? "Library/CombatProgression.tests.txt" : forgiveness ? "Library/CombatForgiveness.tests.txt" : contacts ? "Library/CombatContacts.tests.txt" : movesets ? "Library/CombatMovesets.tests.txt" : SessionState.GetBool("CombatPrototype.ForestWeapons", false) ? "Library/CombatWeapons.forest-tests.txt" : ReportPath;
+                bool brainrots = SessionState.GetBool("CombatPrototype.Brainrots", false);
+                bool feel = SessionState.GetBool("CombatPrototype.Feel", false);
+                if (!brainrots && !feel && UnityEngine.SceneManagement.SceneManager.GetActiveScene().path == "Assets/Game/Scenes/ForestTest.unity")
+                {
+                    // Legacy weapon/contact suites keep their isolated training target in runtime only.
+                    var forestSpawner = Object.FindFirstObjectByType<BrainrotSpawner>();
+                    if (forestSpawner) forestSpawner.enabled = false;
+                    var training = Object.FindObjectsByType<EnemyAI>(FindObjectsInactive.Include, FindObjectsSortMode.None).FirstOrDefault();
+                    if (training) training.gameObject.SetActive(true);
+                }
+                activeReportPath = feel ? "Library/CombatFeel.tests.txt" : brainrots ? "Library/CombatBrainrots.tests.txt" : progression ? "Library/CombatProgression.tests.txt" : forgiveness ? "Library/CombatForgiveness.tests.txt" : contacts ? "Library/CombatContacts.tests.txt" : movesets ? "Library/CombatMovesets.tests.txt" : SessionState.GetBool("CombatPrototype.ForestWeapons", false) ? "Library/CombatWeapons.forest-tests.txt" : ReportPath;
                 report = new StringBuilder("CombatTest: actual Play Mode checks\n");
                 runtimeError = null; deadline = EditorApplication.timeSinceStartup + 240; waitUntil = 0; lastFrame = -1;
                 savedBackground = Application.runInBackground; Application.runInBackground = true;
@@ -73,7 +83,9 @@ namespace SoloLeveling.Combat.Editor
                 InputSystem.settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
                 InputSystem.settings.editorInputBehaviorInPlayMode = InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
                 Application.logMessageReceived += Log;
-                routine = progression ? ProgressionOnly() : forgiveness ? Forgiveness() : contacts ? Contacts() : movesets ? Movesets() : SessionState.GetBool("CombatPrototype.ForestWeapons", false) ? ForestWeapons() : Checks();
+                routine = feel ? FeelChecks() : brainrots ? BrainrotChecks() : progression ? ProgressionOnly() : forgiveness ? Forgiveness() : contacts ? Contacts() : movesets ? Movesets() : SessionState.GetBool("CombatPrototype.ForestWeapons", false) ? ForestWeapons() : Checks();
+                SessionState.SetBool("CombatPrototype.Feel", false);
+                SessionState.SetBool("CombatPrototype.Brainrots", false);
                 SessionState.SetBool("CombatPrototype.Progression", false);
                 SessionState.SetBool("CombatPrototype.Forgiveness", false);
                 SessionState.SetBool("CombatPrototype.Contacts", false);

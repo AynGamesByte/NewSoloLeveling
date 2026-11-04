@@ -195,7 +195,7 @@ namespace SoloLeveling.Combat.Editor
                 Check(player.Stats.Strength == strengthBefore + 1 && player.Progression.UnspentPoints == pointsBefore - 1
                     && ui.strengthValue.text.Contains(player.Stats.Strength.ToString()),
                     "A real mouse click on the uGUI allocation button spends one point and refreshes its value");
-                ScreenCapture.CaptureScreenshot("Captures/CharacterProgression/PanelPlay.png"); yield return .1f;
+                ScreenCapture.CaptureScreenshot(System.IO.Path.ChangeExtension(activeReportPath, ".panel.png")); yield return .1f;
                 InputSystem.QueueStateEvent(testKeyboard, new KeyboardState(Key.Escape)); yield return .05f;
                 InputSystem.QueueStateEvent(testKeyboard, new KeyboardState()); yield return .05f;
                 Check(!ui.IsOpen && !player.GetComponent<PlayerController>().UIInputBlocked,

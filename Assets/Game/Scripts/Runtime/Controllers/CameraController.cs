@@ -17,7 +17,7 @@ namespace SoloLeveling.Combat
         public float lockBreakDistance = 15;
         float yaw, pitch = 19, shake;
         Vector3 pivot, pivotVelocity;
-        public void Shake(float strength) => shake = Mathf.Max(shake, strength);
+        public void Shake(float strength) => shake = Mathf.Min(.14f, Mathf.Max(shake, strength));
         void Start()
         {
             pivot = player.transform.position + Vector3.up * 1.5f;
@@ -53,7 +53,9 @@ namespace SoloLeveling.Combat
             transform.SetPositionAndRotation(pivot + directionBack * safeDistance, rotation);
             if (shake > .001f)
             {
-                transform.position += rotation * new Vector3(Mathf.Sin(Time.unscaledTime * 173), Mathf.Cos(Time.unscaledTime * 151), 0) * shake;
+                float t = Time.unscaledTime;
+                transform.position += rotation * new Vector3(Mathf.Sin(t * 52) + .25f * Mathf.Sin(t * 87),
+                    Mathf.Cos(t * 43) * .7f, 0) * shake;
                 shake = Mathf.MoveTowards(shake, 0, Time.unscaledDeltaTime * .8f);
             }
         }
