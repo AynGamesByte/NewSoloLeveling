@@ -139,7 +139,7 @@ namespace SoloLeveling.Combat
                 {
                     playedSwingSound = true;
                     if (CurrentAttack.areaRadius > 0) CombatFeedback.Slam(transform.position, CurrentAttack.areaRadius);
-                    else CombatFeedback.Whoosh(AimPoint, IsHeavyAttack);
+                    else CombatFeedback.Whoosh(AimPoint, IsHeavyAttack, this);
                 }
                 if (deathblowTarget)
                 {
@@ -286,7 +286,7 @@ namespace SoloLeveling.Combat
                     attacker.Feel?.Parried(point); Feel?.Parried(point);
                     Animation.Reaction(true); reactionUntil = Time.time + .22f;
                     Posture.Pressure();
-                    CombatFeedback.Emit(HitResult.Deflected, point);
+                    CombatFeedback.Emit(HitResult.Deflected, point, -incoming);
                     return HitResult.Deflected;
                 }
                 LastResult = "Blocked";
@@ -306,7 +306,7 @@ namespace SoloLeveling.Combat
             float damage = healthBefore - Health.Current;
             bool heavy = attacker.IsHeavyAttack || attack == attacker.weapon.heavy;
             if (damage > 0) Feel?.Hit(attacker, point, heavy, critical);
-            CombatFeedback.Damage(this, point, damage, critical, heavy, !wasBroken && Posture.IsBroken);
+            CombatFeedback.Damage(this, point, damage, critical, heavy, !wasBroken && Posture.IsBroken, attacker);
             return HitResult.Hit;
         }
         void ApplyHealthDamage(float amount, CharacterCombat source)
@@ -336,7 +336,7 @@ namespace SoloLeveling.Combat
         {
             CancelAttack(); IsDodging = false; bufferPending = false; guardHeld = false; deflectUntil = -100;
             respawnAt = Time.time + respawnDelay; Animation.Die();
-            Feel?.Defeated(AimPoint); CombatFeedback.Defeated(AimPoint);
+            Feel?.Defeated(AimPoint, damageSource); CombatFeedback.Defeated(AimPoint, damageSource);
             if (damageSource && damageSource.team != team && experienceReward > 0)
                 damageSource.Progression?.AddExperience(experienceReward);
         }

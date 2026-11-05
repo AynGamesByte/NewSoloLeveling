@@ -1,0 +1,76 @@
+CombatTest: actual Play Mode checks
+PASS: Existing combat feedback owner has all ten authored Feel presets
+PASS: Forest uses purchased VFX profile, warmed visual pools and the Pipi Kiwi reaction pilot
+PASS: Purchased visual variants contain no audio sources
+PASS: Purchased particles are bounded, non-looping and safe to reuse
+PASS: Slice excludes GrabPass and Built-in-only materials
+PASS: Feel drives particles, pooled sound and the existing camera/hit-stop adapter
+PASS: All70 brainrot prefabs enable the cinematic death launch and strong contact compression
+PASS: All70 saved brainrot prefabs contain native Feel body feedback, shared-material flash and knockback
+PASS: Feedback managed references reload with Unity6-compatible serializable concrete types
+PASS: Feel deformation has its own pivot and does not move the weapon contact markers
+PASS: R15 gets body flash without a rig or weapon-holder hierarchy change
+PASS: Audio sources are warmed pools, never created on each impact
+PASS: Positive damage immediately triggers one hurt preset and one physical recoil
+PASS: A confirmed ordinary hit has a short hit-stop
+PASS: Native Feel flicker brightens the target through a material property block
+PASS: Confirmed contact punches camera FOV during hit-stop
+PASS: Visual camera impulse leaves the movement/orbit basis unchanged
+PASS: Native Feel compresses the body and conserves volume
+PASS: Ordinary damage pushes the enemy about0.28m and stops (actual=0,2794937, active=False)
+PASS: Scale and tint return exactly to rest without cloning the atlas material
+PASS: Ordinary hit-stop restores the prior time scale
+PASS: Camera FOV returns exactly to its resting lens
+PASS: Repeated hits refresh bounded recoil and leave no accumulated visual scale
+PASS: Rapid impacts do not grow audio-source or material instances
+PASS: Rapid contacts recycle the fixed visual pool without creating objects
+PASS: Zero HP damage produces no hurt recoil or hit feedback
+PASS: Ignored friendly/self contacts do not push the target
+PASS: Blocked attacks use their own preset without hurt knockback
+PASS: Resistant high-level enemy starts its actual Animator attack
+PASS: High-level recoil does not add a stagger or cancel its attack timeline
+PASS: Actual-timeline parry plays its gold preset and posture pressure without HP recoil
+PASS: Posture break plays a distinct strong preset while preserving the existing stun
+PASS: Critical damage uses the stronger critical preset
+PASS: A weaker overlapping impact cannot shorten the stronger hit-stop
+PASS: Overlapping hit-stops restore time without getting stuck
+PASS: Hit-stop preserves a pre-existing non-unit time scale
+PASS: Feedback never unpauses a paused world
+PASS: CharacterController recoil stops against a wall instead of tunneling through it
+PASS: Ground probing stops recoil before an unsupported ledge
+PASS: Respawn/debug reset clears residual physical and visual recoil
+PASS: A missed slam emits exactly one landing preset at actual activeStart without dealing damage
+PASS: Missed landing effects do not add hit-stop
+PASS: A real player weapon contact triggers the authored impact preset
+PASS: Purchased impact particles remain alive and visible in the forest Game View
+PASS: AoE landing ring remains alive and visible on the forest ground
+PASS: Lethal damage plays defeat once and ends physical recoil
+PASS: The deathblow notification cannot duplicate the defeat burst
+PASS: Lethal launch moves only the visual pivot, preserving the dead actor's gameplay root
+PASS: Reset restores death flight position, rotation and scale exactly
+PASS: All finite purchased effects return to the idle pool
+PASS: Common: lethal hit launches and spins the model without moving its gameplay root
+PASS: Common: landed model collapses completely
+PASS: Common: respawn restores the original model pose and scale
+PASS: Cosmic: lethal hit launches and spins the model without moving its gameplay root
+PASS: Cosmic: landed model collapses completely
+PASS: Cosmic: respawn restores the original model pose and scale
+PASS: Epic: lethal hit launches and spins the model without moving its gameplay root
+PASS: Epic: landed model collapses completely
+PASS: Epic: respawn restores the original model pose and scale
+PASS: Legendary: lethal hit launches and spins the model without moving its gameplay root
+PASS: Legendary: landed model collapses completely
+PASS: Legendary: respawn restores the original model pose and scale
+PASS: Mythical: lethal hit launches and spins the model without moving its gameplay root
+PASS: Mythical: landed model collapses completely
+PASS: Mythical: respawn restores the original model pose and scale
+PASS: Forest authors a test level button and binds visual power to player progression
+PASS: Clicking the authored test button grants ten normal levels and their unspent points
+PASS: Earned levels grow visual power without changing allocated Strength or weapon contact geometry
+PASS: F8 grants ten levels directly during combat with the character panel closed
+PASS: Repeated test boosts reach the strongest authored visual tier
+PASS: Maximum anime power still uses a real Animator weapon contact
+PASS: High-power corpse stretches in flight after the native Feel contact compression
+PASS: Unlocked high-power layers return to the same fixed pool without creating impact objects
+RESULT: PASS
+All checks passed.

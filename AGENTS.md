@@ -1,106 +1,189 @@
-# NewSoloLeveling — проектные инструкции Codex
+# AGENTS.md — Global Codex Instructions
 
-Эти правила дополняют глобальный `~/.codex/AGENTS.md` и не ослабляют его Git Safety.
-Не изменять глобальные инструкции. Работа локальная: без commit, push, создания/
-переключения/удаления веток, reset, restore, clean, stash, checkout и удаления
-пользовательских изменений без явного разрешения. Рабочее дерево содержит чужую
-незавершённую работу: перед правкой проверять status и релевантный diff.
+These are reusable instructions for working in any repository. The repository, its existing conventions, and any more specific project-level instructions are the source of truth. Do not assume every project is a Unity project, a WebGL project, or close to release.
 
-## Контекст и источники
+## Working Principles
 
-- Unity **6000.3.6f1**, **WebGL**, **URP 17.3.0**, **uGUI 2.0.0**,
-  Input System 1.18.0; Roblox **R15 Generic**, без Humanoid-ретаргетинга.
-- PvE RPG с боем на парировании. Сейчас реализован локальный боевой прототип,
-  восемь наборов оружия, комбо, уклонения, воздушные атаки и лесная тестовая зона.
-- Код: `Assets/Game/Scripts/Runtime`, namespace `SoloLeveling.Combat`.
-  Существующие Editor-инструменты и проверки: `Assets/Game/Scripts/Editor`.
-- `ForestTest` — рабочая лесная сцена; `CombatTest` — изолированная арена и
-  единственная включённая build-сцена на дату аудита. Не считать активную сцену
-  автоматически сценой сборки. Backups и WeaponFitting — не игровые уровни.
-- Карта систем: [ARCHITECTURE.md](ARCHITECTURE.md).
-  Бой: [существующий контракт](Tools/CombatUpgrade/README_RU.md), особенно
-  `ContactForgiveness_RU.md`. Анимации:
-  [BlenderPipeline.md](Assets/Game/Documentation/BlenderPipeline.md).
-  Визуал: [ART_STYLE.md](ART_STYLE.md).
-- Код, сериализованные настройки и live Editor имеют приоритет над историческими
-  отчётами. Старый README и WeaponSwitching_RU местами описывают предыдущий этап.
-  Не придумывать инвентарь, прогрессию, экономику, классы или новые боевые правила.
+Prefer correct, focused, maintainable changes over unnecessary complexity.
 
-## Выбор Skills и специалистов
+- Make the smallest change that fully solves the requested task.
+- Preserve working behavior unless the task explicitly calls for changing it.
+- Reuse existing architecture, utilities, assets, and project conventions before introducing new ones.
+- Do not refactor unrelated code or perform opportunistic cleanup.
+- Do not introduce managers, services, packages, abstractions, or tooling without a clear need.
+- Do not modify unrelated files, scenes, prefabs, assets, or settings.
+- Preserve the user's configuration and unfinished work.
+- Treat existing code and serialized project data as evidence; verify assumptions instead of inventing project facts.
 
-1. Определить затронутую систему и прочитать только нужные документы/код.
-2. Найти установленный Skill по актуальному каталогу сессии, открыть его SKILL.md.
-   Для Unity предпочитать официальный `unity:*`; `unity-mcp-orchestrator`
-   описывает основной доступ к Editor. GameDev Skills дополняют его по задаче.
-3. Выполнить маленькую локальную задачу главным агентом. Делегирование разрешено
-   этим проектным правилом, когда есть самостоятельная специализированная подзадача;
-   не запускать автоматическую команду QA/review на каждую мелкую правку.
-4. Выбрать минимум специалистов из `.codex/agents/*.toml`:
+## Git Safety — Strict
 
-| Агент | Ответственность | Основные Skills |
-|---|---|---|
-| `combat_designer` | Боевой контракт, окна, баланс, критерии игрового отклика; без реализации C# | game-feel |
-| `level_designer` | 3D-композиция, маршруты, арены, окружение в выданных сценах | level-design; camera-systems; unity:urp-postprocessing по необходимости |
-| `ui_ux_designer` | uGUI-иерархии, HUD/меню, читаемость; без изменения правил боя | game-ui-ux; unity:ui; unity:ui-ugui |
-| `gameplay_programmer` | Runtime C#, интеграция согласованной механики и анимаций | unity:physics-3d-collision; game-ai/camera-systems по задаче |
-| `qa_engineer` | Воспроизведение, тесты, регрессии, доказательства; без исправления runtime | unity-mcp-orchestrator; профильный Skill по дефекту |
-| `performance_engineer` | Измерения и точечная оптимизация WebGL | performance-optimization; unity:optimize-web |
+All work stays local unless the user explicitly authorizes otherwise.
 
-Полный каталог и ограничения Skills — в [DEVELOPMENT_WORKFLOW.md](DEVELOPMENT_WORKFLOW.md).
-Не копировать существующие Skills и не устанавливать зависимости ради рецепта.
-Skill не доказывает работоспособность инструмента. Для optimise-web/CLI-рецептов
-использовать эквивалент через MCP, если API подтверждён; не устанавливать Pipeline
-или CLI, пока существующий MCP покрывает задачу. Unity 6.6+ GTK здесь неприменим.
+- NEVER commit or push unless explicitly requested.
+- NEVER create, delete, or switch branches unless explicitly requested.
+- NEVER reset, revert, restore, clean, stash, or discard the user's changes without explicit permission.
+- Do not run destructive Git commands or overwrite uncommitted work.
+- Do not modify `.gitignore` unless the task requires it.
+- Do not assume that a working-tree change belongs to you.
+- Before a potentially risky edit, inspect relevant changes and preserve existing work. Ask before destructive operations.
 
-## Совместная работа и владение
+The user controls version history.
 
-- Главный Codex — интегратор. В каждой передаче указать цель, разрешённые файлы,
-  запреты, критерии приёмки и проверки. Прочитать профиль агента и передать его
-  инструкции, если текущий интерфейс не умеет выбирать custom agent по имени.
-- По умолчанию не более двух независимых специалистов одновременно. Они могут
-  читать один код, но каждый изменяемый файл имеет ровно одного владельца.
-- Сцена, prefab и его зависимости не редактируются разными агентами одновременно.
-  Общие конфиги, Animator/override, материалы и `.meta` тоже требуют владельца.
-- **Весь live Editor — один последовательный ресурс.** Главный агент выдаёт
-  владение Editor одному специалисту либо сам выполняет его запросы. Во время
-  тестов/компиляции/Play Mode остальные не вызывают Editor и не импортируют код.
-  Смена сцены, Play/Stop и Refresh тоже требуют этого владения.
-- Владение — договорённость оркестратора, не файловая/системная блокировка.
-  Для долгой задачи фиксировать владельцев и следующий шаг в `.agent/STATE.md`.
+## Scope and Autonomy
 
-## Безопасность Unity и изменения
+- Stay within the requested scope. A local fix is not permission for a repository-wide redesign.
+- Independently resolve routine implementation details using project conventions and context.
+- Ask before destructive operations, major architectural changes, broad interface changes, removing content, or changing gameplay behavior beyond the request.
+- Mention significant unrelated issues briefly; do not fix them without permission.
+- Do not add unrequested features under the guise of polish or optimization.
+- Use specialized subagents only when explicitly requested or clearly authorized. Do not launch automatic QA/reviewer/tester subagents for routine tasks.
 
-- Основной способ управления Editor — проверенный UnityMCP. В начале новой
-  сессии: instances, editor/state, custom-tools, активная сцена/иерархия и Console.
-  Подтвердить путь проекта, версию, ready_for_tools, Play Mode и dirty-сцены.
-  При нескольких Editor закрепить точный instance. При разрыве — одна адресная
-  проверка здоровья; не повторять вслепую мутацию.
-- Не сохранять чужие unsaved-изменения автоматически. Сначала согласовать
-  необходимую смену dirty-сцены. Не перестраивать сцену ради локального изменения.
-- Сохранять `.meta`, GUID и Inspector-ссылки. Не переписывать YAML сцен/prefab
-  вручную. Редактировать существующие объекты через Editor/MCP; новые `.meta`
-  создаёт Unity. Существующие builders могут пересоздать/сохранить сцены — сначала
-  читать их код и побочные эффекты, не запускать как обычную «проверку».
-- ForestTest использует ручные WeaponHolder под кистями. Не заменять их профилями
-  и не обнулять Transform. CombatTest сохраняет схему WeaponVisualData.
-- Временные данные тестов/съёмки восстанавливать в finally; не сохранять runtime
-  состояния в сцену. Статический UI создавать как editable сцену/prefab в Editor.
-- Без ненужного рефакторинга, новых managers/сервисов, миграций UI, пакетов,
-  изменения gameplay или полной пересборки сцены вне запроса пользователя.
-- WebGL: учитывать память, загрузку и ограничения браузера; избегать новых
-  аллокаций в горячих циклах. Бюджеты FPS/памяти/загрузки ещё не согласованы.
+## Multi-Agent Delegation
 
-## Проверки и отчётность
+- For substantial tasks involving multiple independent specialties, proactively delegate suitable subtasks to installed specialized agents.
+- Keep routine tasks with the main agent. Do not spawn agents solely for verification, code review, or exploratory audits.
+- Delegate only clearly separated work, avoid overlapping file ownership and concurrent Unity Editor operations.
 
-- Тайминг атаки брать из Animator normalizedTime. Не заменять его независимыми
-  таймерами ради тестов. Deflect сейчас имеет отдельное окно в Time.time.
-- Применять существующие боевые Play Mode-наборы, не дублировать их новым runner.
-  Быстрый UTF EditMode preflight и таблица покрытий — в DEVELOPMENT_WORKFLOW.
-- Проверки пропорциональны изменению: код/конфиги → адресные проверки;
-  бой/анимация → соответствующий Play Mode-набор; визуал → Game View + Console.
-  Полный WebGL build и браузерный профиль — только при реальной необходимости.
-- Visual QA: исходный Game View → адресная правка → Game View с тем же ракурсом
-  и разрешением → анализ → корректировка в разрешённом scope → повторный кадр.
-  Для Overlay HUD снимать без параметра camera. Camera.Render не включает Overlay.
-- Различать чтение кода, статическую проверку, Editor-тест, визуальную оценку и
-  WebGL-проверку в браузере. Исторические PASS не выдавать за новый прогон.
+## Efficient Context and Repository Exploration
+
+Use context efficiently without compromising correctness.
+
+1. Identify the relevant subsystem and known files.
+2. Search specific symbols, references, prefabs, scenes, and nearby dependencies.
+3. Read the smallest scope that answers the question.
+4. Expand only when evidence requires it.
+
+- Prefer targeted searches and small, filtered command output.
+- Do not repeatedly read files already inspected unless they changed or their exact content is needed.
+- Avoid repeated repository-wide scans, giant diffs, logs, or source dumps.
+- Do not scan generated directories unless they are relevant to the task.
+- For Unity, normally ignore `Library/`, `Temp/`, `Logs/`, `obj/`, `Build/`, `Builds/`, and `UserSettings/` during source exploration.
+- Do not repeat large tool output or previous findings in your response.
+
+## Persistent Working State
+
+For lengthy or multi-step work, use `.agent/STATE.md` as compact execution memory when useful; do not create it for trivial tasks.
+
+Suggested sections:
+
+- **Goal** — current objective in 1–3 sentences.
+- **Relevant Files** — files that matter now.
+- **Established Facts** — verified facts worth retaining.
+- **Decisions** — choices that must remain consistent.
+- **Completed** — brief progress.
+- **Next** — immediate actions.
+- **Issues** — current blockers and uncertainties.
+
+Rules:
+
+- Prefer replacing stale information over appending a running diary.
+- Keep it concise (aim for fewer than ~150 lines).
+- Do not store chain-of-thought, raw tool results, long logs, or code dumps.
+- Read it when resuming a relevant long-running task; update it only when state materially changes.
+- The repository remains the source of truth; STATE.md is only a working summary.
+
+## Tools, Plugins, and Skills
+
+Use installed tools and skills when they materially improve the task; verify availability rather than assuming installation implies usability.
+
+- Discover relevant `SKILL.md` instructions before undertaking substantial specialist work.
+- For Unity tasks, prefer the official Unity skills when applicable.
+- For level design, game UI/UX, animation, game feel, game AI, or performance, use the relevant installed game-development skills if available.
+- If a skill is absent or inaccessible, report that plainly and continue using verified project knowledge where possible.
+- Do not invoke unrelated skills or load every skill for every small task.
+- Treat skills as guidance, not as proof that an editor, service, or tool is connected.
+- Do not install packages, extensions, MCP servers, or other dependencies without a concrete need and appropriate user approval.
+
+## Unity Editor / MCP — Verify Real Access
+
+Apply this section only to Unity projects.
+
+At the start of a new Unity project/session **when a task depends on interacting with the live Editor**, verify UnityMCP (or the project's equivalent Editor integration) once:
+
+1. Confirm that Unity Editor is open on the intended project.
+2. Check that the MCP server is actually connected and its tools are available.
+3. Make a real, read-only tool call to obtain the active scene and basic hierarchy or Editor state.
+4. When relevant, read Console errors and verify the Editor reports that it is ready.
+
+**Do not** infer that MCP works merely because it appears in `config.toml`, a package is installed, or a TCP port responds. A successful live Editor tool call is required.
+
+- Avoid rechecking the connection before every trivial action in the same healthy session.
+- If MCP disconnects, retry a focused health check; do not blindly repeat a failed operation.
+- If a task requires the live Editor and MCP is unavailable, report the blocker and the concrete fix. Do not pretend to have inspected or changed the live scene.
+- Pure file-based tasks may proceed without MCP when safe, but clearly distinguish file inspection from live Editor validation.
+- Unity CLI is optional; do not require it when working MCP tools already cover the task.
+
+## Unity Assets, Scenes, and Serialization
+
+- Preserve `.meta` files, GUIDs, serialized references, and Inspector assignments.
+- Never manually regenerate GUIDs or casually rewrite scene/prefab YAML.
+- Prefer Unity Editor operations through a verified MCP connection for scene, prefab, GameObject, component, and material changes.
+- Editor scripts are acceptable for repeatable operations when they create editable Unity assets and objects.
+- Before editing a scene, confirm it is the intended scene and check for unsaved/unrelated changes.
+- Never overwrite or replace a scene wholesale when a targeted change will work.
+- Avoid unnecessary asset reimports and changes to `Packages/` or `ProjectSettings/`.
+- Before adding a new manager or system, check for an existing equivalent.
+- Respect the project's actual render pipeline, input system, UI system, animation rig type, and target platforms rather than assuming defaults.
+- Use platform-compatible runtime APIs. If WebGL is a target, consider browser restrictions, memory, allocations, loading, and performance.
+- Avoid unnecessary allocations and expensive repeated operations in `Update`, `LateUpdate`, and `FixedUpdate`; prefer caching or event-driven updates when appropriate.
+
+## Unity UI Authoring
+
+- Do not generate complete static HUDs, windows, panels, or menus at **runtime** using `Awake`/`Start` just to avoid authoring prefabs.
+- Create static UI structure as editable scene objects or prefabs in the Unity Editor (directly via MCP or through editor-time tooling).
+- Scripts should control UI behavior, state, and genuinely dynamic content, not rebuild the entire static visual hierarchy at runtime.
+- Prefer serialized component references and reusable prefabs.
+- Runtime instantiation is appropriate for genuinely variable collections such as inventory slots, list items, and grid entries instantiated from prefabs.
+- Respect the project's chosen UI system (uGUI, UI Toolkit, or another); do not migrate systems without a task-specific reason.
+- For visual UI changes, evaluate hierarchy, anchors, scaling, readability, and the actual Game View when accessible.
+
+## 3D Level Design and Visual Work
+
+When the task concerns scene composition, environment art, levels, lighting, or gameplay readability:
+
+- Examine existing level structure and the intended gameplay camera before rearranging objects.
+- Preserve established routes, encounter logic, boundaries, and working gameplay unless changes are requested.
+- Separate functional layout/blockout from the visual polish pass.
+- Consider player navigation, encounter spacing, silhouettes, landmarks, visual hierarchy, depth, lighting, and performance.
+- When supported by the available tools, capture or inspect the Game View after meaningful visual changes; do not assume numerical Transform changes look good.
+- If visual capture is unavailable, say so and ask for a screenshot only when needed.
+
+## Validation Efficiency — Token Budget
+
+Validation must be proportional to the task. Avoid excessive verification and repeated tool calls.
+
+- Perform one targeted validation pass after completing a logical batch of changes, rather than after every file edit.
+- Do not repeatedly check Unity MCP connectivity, active scene, hierarchy, or Console during a healthy session.
+- Do not run full builds, broad asset audits, or comprehensive test suites unless explicitly requested or necessary to diagnose a concrete failure.
+- Prefer targeted compilation checks and relevant Console errors over broad project-wide validation.
+- For visual changes, inspect the Game View once after completing a meaningful iteration, not after every individual adjustment.
+- Do not re-read unchanged files or repeat successful checks.
+- Stop investigating once sufficient evidence confirms the requested behavior.
+- When broader testing is deferred, report what remains unverified instead of claiming success.
+- Never skip essential checks needed to prevent data loss or destructive changes.
+
+## Communication
+
+Be concise and useful.
+
+- Do not narrate routine file opens, searches, or commands.
+- Report significant discoveries, blockers, meaningful design tradeoffs, risky changes, and completed work.
+- Avoid repeatedly restating the request or duplicating long tool output.
+- For ordinary coding tasks, a concise final report should cover: what changed, important files, checks actually performed, and unresolved issues.
+- Do not claim successful execution, compilation, Unity Editor interaction, visual inspection, or testing without evidence.
+
+## Project-Specific Instructions
+
+These global rules intentionally do not prescribe the game genre, platform, release stage, art style, or concrete architecture.
+
+Keep project-specific facts in the repository's own `AGENTS.md`, GDD, and technical documentation, for example:
+
+- Game concept and current development stage.
+- Target platforms (WebGL, Windows, mobile, etc.).
+- Unity version and render pipeline.
+- Rig, animation, and asset pipelines.
+- Combat, input, UI, networking, and progression decisions.
+- Visual references and level-design constraints.
+- Relevant build, test, and release procedures.
+
+Project-specific instructions may add context, but they should not silently weaken the Git safety or destructive-operation restrictions above.

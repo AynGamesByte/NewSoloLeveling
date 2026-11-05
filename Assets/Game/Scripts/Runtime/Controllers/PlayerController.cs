@@ -53,8 +53,8 @@ namespace SoloLeveling.Combat
                 foreach (var character in CharacterCombat.All) character.Respawn();
             Vector2 input = new Vector2((keyboard.dKey.isPressed ? 1 : 0) - (keyboard.aKey.isPressed ? 1 : 0), (keyboard.wKey.isPressed ? 1 : 0) - (keyboard.sKey.isPressed ? 1 : 0));
             input = Vector2.ClampMagnitude(input, 1);
-            Vector3 forward = cameraRig.transform.forward; forward.y = 0; forward.Normalize();
-            Vector3 right = cameraRig.transform.right; right.y = 0; right.Normalize();
+            Vector3 forward = cameraRig.LookRotation * Vector3.forward; forward.y = 0; forward.Normalize();
+            Vector3 right = cameraRig.LookRotation * Vector3.right; right.y = 0; right.Normalize();
             Vector3 direction = forward * input.y + right * input.x;
             if (keyboard.leftAltKey.wasPressedThisFrame) combat.TryDodge(direction);
             if (keyboard.spaceKey.wasPressedThisFrame) RequestJump();

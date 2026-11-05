@@ -5,6 +5,8 @@ using MoreMountains.Feedbacks;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
 using Object = UnityEngine.Object;
 
 namespace SoloLeveling.Combat.Editor
@@ -23,6 +25,7 @@ namespace SoloLeveling.Combat.Editor
 
         static IEnumerator FeelChecks()
         {
+            System.IO.Directory.CreateDirectory("Captures/CombatVisualSlice");
             var spawner = Object.FindFirstObjectByType<BrainrotSpawner>(); spawner.enabled = false;
             foreach (var actor in Object.FindObjectsByType<BrainrotEnemy>(FindObjectsSortMode.None)) Object.Destroy(actor.gameObject);
             yield return .25f;
@@ -51,9 +54,26 @@ namespace SoloLeveling.Combat.Editor
                 Check(global.hitFeedback && global.heavyHitFeedback && global.criticalFeedback && global.blockFeedback && global.deflectFeedback
                     && global.postureFeedback && global.deathFeedback && global.slamFeedback && global.swingFeedback && global.heavySwingFeedback,
                     "Existing combat feedback owner has all ten authored Feel presets");
+                Check(global.visualProfile && global.VisualCapacity > 0 && body.cinematicReactions,
+                    "Forest uses purchased VFX profile, warmed visual pools and the Pipi Kiwi reaction pilot");
+                var purchased = global.transform.Find("Purchased VFX Pool");
+                Check(purchased && purchased.GetComponentsInChildren<AudioSource>(true).Length == 0,
+                    "Purchased visual variants contain no audio sources");
+                Check(purchased.GetComponentsInChildren<ParticleSystem>(true).All(p => !p.main.loop && !p.main.playOnAwake
+                    && p.main.stopAction == ParticleSystemStopAction.None && p.main.maxParticles <= 32),
+                    "Purchased particles are bounded, non-looping and safe to reuse");
+                Check(purchased.GetComponentsInChildren<Renderer>(true).Where(r => r.enabled).SelectMany(r => r.sharedMaterials)
+                    .Where(m => m).All(m => !m.shader.name.Contains("GrabPass") && !m.shader.name.Contains("BuiltIn")),
+                    "Slice excludes GrabPass and Built-in-only materials");
                 Check(global.hitFeedback.FeedbacksList.Any(f => f is MMF_Particles) && global.hitFeedback.FeedbacksList.Any(f => f is MMF_Sound)
                     && global.hitFeedback.FeedbacksList.Any(f => f is CombatFeelImpact), "Feel drives particles, pooled sound and the existing camera/hit-stop adapter");
                 var paths = AssetDatabase.FindAssets("t:Prefab", new[] { BrainrotContentSetup.Prefabs });
+                Check(paths.Length == 70 && paths.All(g => {
+                    var target = AssetDatabase.LoadAssetAtPath<GameObject>(AssetDatabase.GUIDToAssetPath(g)).GetComponent<CombatFeelTarget>();
+                    return target && target.cinematicReactions && target.impactPivot && target.deathFeedback
+                        && target.deathDistance > 0 && target.deathHeight > 0
+                        && target.deathFeedback.FeedbacksList.OfType<CombatFeelSquash>().Any(s => s.RemapCurveOne <= .55f);
+                }), "All70 brainrot prefabs enable the cinematic death launch and strong contact compression");
                 Check(paths.Length == 70 && paths.All(g => {
                     var p = AssetDatabase.LoadAssetAtPath<GameObject>(AssetDatabase.GUIDToAssetPath(g));
                     var target = p.GetComponent<CombatFeelTarget>();
@@ -68,6 +88,9 @@ namespace SoloLeveling.Combat.Editor
                     "Feel deformation has its own pivot and does not move the weapon contact markers");
                 Check(player.Feel && !player.Feel.impactPivot, "R15 gets body flash without a rig or weapon-holder hierarchy change");
                 Reset(player,enemy); yield return .15f;
+                float baseFov = camera.GetComponent<Camera>().fieldOfView;
+                Quaternion controlBasis = camera.LookRotation;
+                int poolCapacity = global.VisualCapacity;
                 int soundSources = global.GetComponentsInChildren<AudioSource>(true).Length;
                 Check(soundSources >= 10 && global.GetComponentsInChildren<MMF_Player>().SelectMany(p=>p.FeedbacksList).OfType<MMF_Sound>()
                     .All(s=>s.PlayMethod == MMF_Sound.PlayMethods.Pool), "Audio sources are warmed pools, never created on each impact");
@@ -79,10 +102,19 @@ namespace SoloLeveling.Combat.Editor
                     "Positive damage immediately triggers one hurt preset and one physical recoil");
                 Check(Time.timeScale < .1f, "A confirmed ordinary hit has a short hit-stop");
                 yield return null;
+                float minimumImpactFov = camera.GetComponent<Camera>().fieldOfView;
                 renderer.GetPropertyBlock(tint,0);
                 Check(tint.GetColor("_BaseColor").r > 1, "Native Feel flicker brightens the target through a material property block");
                 float flashUntil = Time.unscaledTime + .035f;
-                while (Time.unscaledTime < flashUntil) yield return null;
+                while (Time.unscaledTime < flashUntil)
+                {
+                    minimumImpactFov = Mathf.Min(minimumImpactFov, camera.GetComponent<Camera>().fieldOfView);
+                    yield return null;
+                }
+                Check(minimumImpactFov < baseFov - .3f,
+                    "Confirmed contact punches camera FOV during hit-stop");
+                Check(Quaternion.Angle(controlBasis, camera.LookRotation) < .01f,
+                    "Visual camera impulse leaves the movement/orbit basis unchanged");
                 Check(body.impactPivot.localScale.y < .98f && body.impactPivot.localScale.x > 1, "Native Feel compresses the body and conserves volume");
                 yield return .3f;
                 float travel = Vector3.Dot(enemy.transform.position-before,Vector3.forward);
@@ -92,6 +124,9 @@ namespace SoloLeveling.Combat.Editor
                 Check(Vector3.Distance(body.impactPivot.localScale,Vector3.one)<.001f && tint.GetColor("_BaseColor") == Color.white
                     && renderer.sharedMaterial == material, "Scale and tint return exactly to rest without cloning the atlas material");
                 Check(Mathf.Approximately(Time.timeScale,1), "Ordinary hit-stop restores the prior time scale");
+                yield return .2f;
+                Check(Mathf.Abs(camera.GetComponent<Camera>().fieldOfView - baseFov) < .01f,
+                    "Camera FOV returns exactly to its resting lens");
 
                 Reset(player,enemy); yield return .15f; before=enemy.transform.position;
                 for (int i=0;i<10;i++) enemy.ReceiveHit(player,tap,enemy.AimPoint);
@@ -101,6 +136,8 @@ namespace SoloLeveling.Combat.Editor
                     "Repeated hits refresh bounded recoil and leave no accumulated visual scale");
                 Check(global.GetComponentsInChildren<AudioSource>(true).Length == soundSources && renderer.sharedMaterial == material,
                     "Rapid impacts do not grow audio-source or material instances");
+                Check(global.VisualCapacity == poolCapacity && purchased.childCount == poolCapacity,
+                    "Rapid contacts recycle the fixed visual pool without creating objects");
 
                 Reset(player,enemy); yield return .15f;
                 hitCount=global.hitFeedback.PlayCount; bodyCount=body.hitFeedback.PlayCount;
@@ -186,14 +223,17 @@ namespace SoloLeveling.Combat.Editor
                 Place(enemy,new Vector3(5,.04f,30.7f),Quaternion.Euler(0,180,0));
                 camera.transform.SetPositionAndRotation(new Vector3(10,3.6f,24.3f),Quaternion.LookRotation(new Vector3(5,1.1f,30.1f)-new Vector3(10,3.6f,24.3f)));
                 ui.prompt.gameObject.SetActive(false);
+                yield return .2f;
+                ScreenCapture.CaptureScreenshot("Captures/CombatVisualSlice/Forest_BeforeContact.png"); yield return null;
                 hitCount=global.hitFeedback.PlayCount; player.TryAttack(false);
                 while(player.IsAttacking&&global.hitFeedback.PlayCount==hitCount) yield return null;
                 Check(global.hitFeedback.PlayCount>hitCount,"A real player weapon contact triggers the authored impact preset");
                 until=Time.unscaledTime+.025f; while(Time.unscaledTime<until) yield return null;
-                var hitParticles=global.hitFeedback.FeedbacksList.OfType<MMF_Particles>().First().BoundParticleSystem;
-                Check(hitParticles.particleCount>0 && hitParticles.GetComponent<Renderer>().isVisible,
-                    "Impact particles remain alive and visible in the forest Game View");
-                ScreenCapture.CaptureScreenshot("Captures/CombatFeel/Hit_PlayMode.png"); yield return .3f;
+                Check(purchased.GetComponentsInChildren<ParticleSystem>().Any(p => p.particleCount > 0 && p.GetComponent<Renderer>().isVisible),
+                    "Purchased impact particles remain alive and visible in the forest Game View");
+                ScreenCapture.CaptureScreenshot("Captures/CombatVisualSlice/Hit_PlayMode.png");
+                until=Time.unscaledTime+.055f; while(Time.unscaledTime<until) yield return null;
+                ScreenCapture.CaptureScreenshot("Captures/CombatVisualSlice/Hit_Release.png"); yield return .3f;
                 player.Respawn(); enemy.Respawn();
                 Place(player,new Vector3(5,.04f,29),Quaternion.identity);
                 Place(enemy,new Vector3(5,.04f,30.7f),Quaternion.Euler(0,180,0));
@@ -201,7 +241,8 @@ namespace SoloLeveling.Combat.Editor
                 enemy.TryAttack(false);
                 while(enemy.IsAttacking&&enemy.AttackNormalizedTime<.32f) yield return null;
                 player.SetGuard(true); while(enemy.IsAttacking) yield return null;
-                ScreenCapture.CaptureScreenshot("Captures/CombatFeel/Parry_PlayMode.png"); player.SetGuard(false); yield return .3f;
+                until=Time.unscaledTime+.11f; while(Time.unscaledTime<until) yield return null;
+                ScreenCapture.CaptureScreenshot("Captures/CombatVisualSlice/Parry_PlayMode.png"); player.SetGuard(false); yield return .3f;
                 player.Respawn(); enemy.Respawn();
                 Place(player,new Vector3(5,.04f,28),Quaternion.identity);
                 Place(enemy,new Vector3(5,.04f,30.6f),Quaternion.Euler(0,180,0));
@@ -210,16 +251,139 @@ namespace SoloLeveling.Combat.Editor
                 until=Time.unscaledTime+.03f; while(Time.unscaledTime<until) yield return null;
                 Check(global.slamWave.particleCount>0 && global.slamWave.GetComponent<Renderer>().isVisible,
                     "AoE landing ring remains alive and visible on the forest ground");
-                ScreenCapture.CaptureScreenshot("Captures/CombatFeel/Slam_PlayMode.png");
+                ScreenCapture.CaptureScreenshot("Captures/CombatVisualSlice/Slam_PlayMode.png");
                 while(enemy.IsAttacking) yield return null;
                 int deaths=global.deathFeedback.PlayCount;
+                Vector3 corpseRoot = enemy.transform.position;
                 enemy.ReceiveHit(player,new AttackDefinition{healthDamage=99999,postureDamage=0},enemy.AimPoint);
                 Check(global.deathFeedback.PlayCount==deaths+1 && body.deathFeedback.PlayCount>0 && !knockback.IsActive,
                     "Lethal damage plays defeat once and ends physical recoil");
                 CombatFeedback.Emit(HitResult.Deathblow,enemy.AimPoint);
                 Check(global.deathFeedback.PlayCount==deaths+1,"The deathblow notification cannot duplicate the defeat burst");
-                yield return .3f;
-                Check(Vector3.Distance(body.impactPivot.localScale,Vector3.one)<.001f,"Defeat compression also settles to its original scale");
+                until=Time.unscaledTime+.045f; while(Time.unscaledTime<until) yield return null;
+                ScreenCapture.CaptureScreenshot("Captures/CombatVisualSlice/Defeat_Contact.png");
+                until=Time.unscaledTime+.2f; while(Time.unscaledTime<until) yield return null;
+                Check(Vector3.Distance(enemy.transform.position,corpseRoot)<.001f && body.impactPivot.localPosition.sqrMagnitude>.1f,
+                    "Lethal launch moves only the visual pivot, preserving the dead actor's gameplay root");
+                ScreenCapture.CaptureScreenshot("Captures/CombatVisualSlice/Defeat_Flight.png");
+                yield return .47f;
+                ScreenCapture.CaptureScreenshot("Captures/CombatVisualSlice/Defeat_Landing.png");
+                yield return null; // ScreenCapture reads at end of frame, before restoring the test pose.
+                body.ResetFeedbacks();
+                Check(Vector3.Distance(body.impactPivot.localScale,Vector3.one)<.001f
+                    && body.impactPivot.localPosition.sqrMagnitude<.0001f && Quaternion.Angle(body.impactPivot.localRotation,Quaternion.identity)<.01f,
+                    "Reset restores death flight position, rotation and scale exactly");
+                yield return .9f;
+                Check(global.ActiveVisuals == 0, "All finite purchased effects return to the idle pool");
+
+                actorObject.SetActive(false);
+                foreach (var group in paths.Select(AssetDatabase.GUIDToAssetPath)
+                    .GroupBy(System.IO.Path.GetDirectoryName).OrderBy(g => g.Key))
+                {
+                    string rarity = System.IO.Path.GetFileName(group.Key);
+                    string samplePath = group.OrderBy(p => p).First();
+                    var sample = Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(samplePath),
+                        new Vector3(5, .04f, 30.6f), Quaternion.Euler(0, 180, 0));
+                    try
+                    {
+                        sample.GetComponent<BrainrotEnemy>().enabled = false;
+                        var sampleCombat = sample.GetComponent<CharacterCombat>();
+                        var sampleBody = sample.GetComponent<CombatFeelTarget>();
+                        Vector3 rootPosition = sample.transform.position;
+                        Vector3 restPosition = sampleBody.impactPivot.localPosition;
+                        Vector3 restScale = sampleBody.impactPivot.localScale;
+                        Quaternion restRotation = sampleBody.impactPivot.localRotation;
+                        yield return null;
+                        sampleCombat.ReceiveHit(player, new AttackDefinition { healthDamage = 99999, postureDamage = 0 }, sampleCombat.AimPoint);
+                        yield return .23f;
+                        Check(sampleCombat.Health.IsDead && Vector3.Distance(sample.transform.position, rootPosition) < .001f
+                            && Vector3.Distance(sampleBody.impactPivot.localPosition, restPosition) > .2f
+                            && Quaternion.Angle(sampleBody.impactPivot.localRotation, restRotation) > 20,
+                            rarity + ": lethal hit launches and spins the model without moving its gameplay root");
+                        ScreenCapture.CaptureScreenshot("Captures/CombatVisualSlice/Deaths_" + rarity + "_Flight.png");
+                        yield return .7f;
+                        Check(sampleBody.impactPivot.localScale.sqrMagnitude < .001f,
+                            rarity + ": landed model collapses completely");
+                        sampleCombat.Respawn();
+                        Check(Vector3.Distance(sampleBody.impactPivot.localPosition, restPosition) < .001f
+                            && Vector3.Distance(sampleBody.impactPivot.localScale, restScale) < .001f
+                            && Quaternion.Angle(sampleBody.impactPivot.localRotation, restRotation) < .01f,
+                            rarity + ": respawn restores the original model pose and scale");
+                    }
+                    finally { Object.Destroy(sample); }
+                    yield return null;
+                }
+
+                var progressionUI = Object.FindFirstObjectByType<CharacterProgressionUI>();
+                Check(progressionUI && progressionUI.enableTestProgression && progressionUI.testProgressionButton
+                    && global.followPlayerProgression, "Forest authors a test level button and binds visual power to player progression");
+                int levelBefore = player.Progression.Level;
+                long pointsBefore = player.Progression.UnspentPoints;
+                float strengthBefore = player.Strength, radiusBefore = player.hitDetection.ContactRadius;
+                float powerBefore = global.CurrentSpectacleTier;
+                originalKeyboard = Keyboard.current; originalMouse = Mouse.current;
+                testKeyboard = InputSystem.AddDevice<Keyboard>("AnimePowerChecks");
+                testMouse = InputSystem.AddDevice<Mouse>("AnimePowerChecksMouse");
+                progressionUI.SetOpen(true); yield return null;
+                ScreenCapture.CaptureScreenshot("Captures/CombatVisualSlice/TestProgression_Button.png"); yield return null;
+                var buttonRect = (RectTransform)progressionUI.testProgressionButton.transform;
+                Vector2 buttonPosition = RectTransformUtility.WorldToScreenPoint(null, buttonRect.TransformPoint(buttonRect.rect.center));
+                InputSystem.QueueStateEvent(testMouse, new MouseState { position = buttonPosition }); yield return .05f;
+                InputSystem.QueueStateEvent(testMouse, new MouseState { position = buttonPosition }.WithButton(MouseButton.Left)); yield return .05f;
+                InputSystem.QueueStateEvent(testMouse, new MouseState { position = buttonPosition }); yield return .05f;
+                Check(player.Progression.Level == levelBefore + 10 && player.Progression.UnspentPoints == pointsBefore + 10,
+                    "Clicking the authored test button grants ten normal levels and their unspent points");
+                Check(global.CurrentSpectacleTier > powerBefore && player.Strength == strengthBefore
+                    && player.hitDetection.ContactRadius == radiusBefore,
+                    "Earned levels grow visual power without changing allocated Strength or weapon contact geometry");
+                progressionUI.SetOpen(false);
+                int beforeShortcut = player.Progression.Level;
+                InputSystem.QueueStateEvent(testKeyboard, new KeyboardState(Key.F8)); yield return .05f;
+                InputSystem.QueueStateEvent(testKeyboard, new KeyboardState()); yield return .05f;
+                Check(player.Progression.Level == beforeShortcut + 10 && !progressionUI.IsOpen,
+                    "F8 grants ten levels directly during combat with the character panel closed");
+                for (int i = 0; i < 4; i++) progressionUI.GrantTestLevels();
+                Check(Mathf.Approximately(global.CurrentSpectacleTier, global.visualProfile.tiers.Length - 1),
+                    "Repeated test boosts reach the strongest authored visual tier");
+                progressionUI.SetOpen(false);
+                // The earlier corpse has reached its existing timed cleanup by now.
+                actorObject = Object.Instantiate(prefab, new Vector3(5, .04f, 30.7f), Quaternion.Euler(0, 180, 0));
+                brainrot = actorObject.GetComponent<BrainrotEnemy>(); brainrot.enabled = false; brainrot.ApplyLevel(40);
+                enemy = brainrot.Combat;
+                body = actorObject.GetComponent<CombatFeelTarget>();
+                player.Respawn(); enemy.Respawn();
+                Place(player, new Vector3(5, .04f, 29), Quaternion.identity);
+                Place(enemy, new Vector3(5, .04f, 30.7f), Quaternion.Euler(0, 180, 0));
+                yield return .2f;
+                hitCount = global.hitFeedback.PlayCount; player.TryAttack(false);
+                while (player.IsAttacking && global.hitFeedback.PlayCount == hitCount) yield return null;
+                Check(global.hitFeedback.PlayCount > hitCount, "Maximum anime power still uses a real Animator weapon contact");
+                until = Time.unscaledTime + .025f; while (Time.unscaledTime < until) yield return null;
+                ScreenCapture.CaptureScreenshot("Captures/CombatVisualSlice/Overdrive_Hit.png");
+                until = Time.unscaledTime + .055f; while (Time.unscaledTime < until) yield return null;
+                ScreenCapture.CaptureScreenshot("Captures/CombatVisualSlice/Overdrive_Release.png");
+                while (player.IsAttacking) yield return null;
+                yield return .4f;
+                camera.enabled = true;
+                player.Respawn(); enemy.Respawn();
+                Place(player, new Vector3(5, .04f, 29), Quaternion.identity);
+                Place(enemy, new Vector3(5, .04f, 30.7f), Quaternion.Euler(0, 180, 0));
+                yield return .5f;
+                enemy.TryAttack(false);
+                while (enemy.IsAttacking && enemy.AttackNormalizedTime < .32f) yield return null;
+                player.SetGuard(true); while (enemy.IsAttacking) yield return null;
+                until = Time.unscaledTime + .085f; while (Time.unscaledTime < until) yield return null;
+                ScreenCapture.CaptureScreenshot("Captures/CombatVisualSlice/Overdrive_Parry_GameCamera.png");
+                player.SetGuard(false); yield return .5f;
+                enemy.ReceiveHit(player, new AttackDefinition { healthDamage = 99999, postureDamage = 0 }, enemy.AimPoint);
+                until = Time.unscaledTime + .4f; while (Time.unscaledTime < until) yield return null;
+                Check(body.impactPivot.localScale.y > 1.1f, "High-power corpse stretches in flight after the native Feel contact compression");
+                ScreenCapture.CaptureScreenshot("Captures/CombatVisualSlice/Overdrive_Defeat_GameCamera.png");
+                until = Time.unscaledTime + .25f; while (Time.unscaledTime < until) yield return null;
+                ScreenCapture.CaptureScreenshot("Captures/CombatVisualSlice/Overdrive_Landing_GameCamera.png");
+                yield return 1f;
+                Check(global.ActiveVisuals == 0 && global.VisualCapacity == poolCapacity,
+                    "Unlocked high-power layers return to the same fixed pool without creating impact objects");
             }
             finally
             {

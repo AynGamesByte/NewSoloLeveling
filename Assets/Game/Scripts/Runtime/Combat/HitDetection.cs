@@ -22,6 +22,8 @@ namespace SoloLeveling.Combat
         Vector3 previousBase, previousTip;
         Vector3 previousSecondaryBase, previousSecondaryTip;
         bool swinging;
+        // Presentation reads the previous sampled pose; contact sampling remains unchanged.
+        public Vector3 VisualBladeMotion => bladeTip ? bladeTip.position - previousTip : Vector3.zero;
         public void BeginSwing()
         {
             hit.Clear(); swinging = true; previousBase = bladeBase.position; previousTip = bladeTip.position;

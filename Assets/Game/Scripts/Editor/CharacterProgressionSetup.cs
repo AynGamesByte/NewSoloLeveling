@@ -151,6 +151,53 @@ namespace SoloLeveling.Combat.Editor
             progression.AddExperience((int)Math.Min(int.MaxValue, remaining));
         }
 
+        [MenuItem("Tools/RPG/Author Test Progression Button")]
+        public static void ApplyTestProgressionButton()
+        {
+            var scene = SceneManager.GetActiveScene();
+            if (EditorApplication.isPlayingOrWillChangePlaymode || scene.isDirty
+                || scene.path != "Assets/Game/Scenes/ForestTest.unity")
+                throw new InvalidOperationException("Open the saved ForestTest scene in Edit Mode first.");
+            var ui = UnityEngine.Object.FindFirstObjectByType<CharacterProgressionUI>();
+            if (!ui || !ui.panel || !ui.player || !ui.closeButton)
+                throw new InvalidOperationException("Existing character progression UI is missing.");
+            var button = ui.testProgressionButton;
+            if (!button)
+            {
+                var existing = ui.panel.transform.Find("Test Level Boost");
+                if (existing) button = existing.GetComponent<UnityEngine.UI.Button>();
+                if (existing && !button) throw new InvalidOperationException("Test Level Boost exists without a Button.");
+            }
+            if (!button)
+            {
+                button = Button(ui.panel.transform, "Test Level Boost", "TEST +10 LEVELS  [ F8 ]", 42);
+                Undo.RegisterCreatedObjectUndo(button.gameObject, "Add test progression button");
+                // Keep the current panel layout and leave room for one additional row.
+                var panelRect = (RectTransform)ui.panel.transform;
+                Undo.RecordObject(panelRect, "Fit test progression row");
+                panelRect.sizeDelta = new Vector2(panelRect.sizeDelta.x, Mathf.Max(panelRect.sizeDelta.y, 712));
+            }
+            Undo.RecordObject(ui, "Connect test progression button");
+            ui.enableTestProgression = true;
+            ui.testProgressionButton = button;
+            button.gameObject.SetActive(true);
+            int closeIndex = ui.closeButton.transform.GetSiblingIndex();
+            if (button.transform.GetSiblingIndex() < closeIndex) closeIndex--;
+            button.transform.SetSiblingIndex(closeIndex);
+            var hint = ui.transform.Find("Character Hint")?.GetComponent<UnityEngine.UI.Text>();
+            if (hint)
+            {
+                Undo.RecordObject(hint, "Show progression test shortcut");
+                hint.text = "[ C ]  CHARACTER    [ F8 ]  TEST +10 LEVELS";
+                Undo.RecordObject(hint.rectTransform, "Fit progression test shortcut");
+                hint.rectTransform.sizeDelta = new Vector2(Mathf.Max(hint.rectTransform.sizeDelta.x, 520), hint.rectTransform.sizeDelta.y);
+                EditorUtility.SetDirty(hint);
+            }
+            EditorUtility.SetDirty(ui);
+            EditorSceneManager.MarkSceneDirty(scene);
+            EditorSceneManager.SaveScene(scene);
+        }
+
         static UnityEngine.UI.Text Label(Transform parent, string name, string text, int fontSize, float height)
         {
             var go = new GameObject(name, typeof(RectTransform), typeof(UnityEngine.UI.Text), typeof(LayoutElement));

@@ -288,7 +288,7 @@ MonoBehaviour:
         Axis: 3
         AnimateScaleDuration: 0.2
         RemapCurveZero: 1
-        RemapCurveOne: 0.78
+        RemapCurveOne: 0.64
         Offset: 0
         AnimateCurve:
           serializedVersion: 2
@@ -639,7 +639,7 @@ MonoBehaviour:
         Axis: 3
         AnimateScaleDuration: 0.25
         RemapCurveZero: 1
-        RemapCurveOne: 0.72
+        RemapCurveOne: 0.55
         Offset: 0
         AnimateCurve:
           serializedVersion: 2
@@ -1095,6 +1095,19 @@ MonoBehaviour:
   parriedFeedback: {fileID: 9175095666514886491}
   brokenFeedback: {fileID: 3949132706781649760}
   deathFeedback: {fileID: 2940375233651807228}
+  cinematicReactions: 1
+  hitBend: 24
+  parryBend: 38
+  visualRecoil: 0.14
+  reactionDuration: 0.24
+  deathDistance: 2.4
+  deathHeight: 1.2
+  deathFlightDuration: 0.55
+  deathHold: 0.055
+  deathShrinkDuration: 0.18
+  environmentMask:
+    serializedVersion: 2
+    m_Bits: 1024
 --- !u!114 &7635535686627338362
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1771,7 +1784,7 @@ MonoBehaviour:
         Axis: 3
         AnimateScaleDuration: 0.16
         RemapCurveZero: 1
-        RemapCurveOne: 0.87
+        RemapCurveOne: 0.74
         Offset: 0
         AnimateCurve:
           serializedVersion: 2
@@ -1896,9 +1909,9 @@ MonoBehaviour:
         ExtraBoundRenderers: []
         Mode: 1
         PropertyName: _BaseColor
-        FlickerDuration: 0.07
-        FlickerPeriod: 0.07
-        FlickerColor: {r: 3.2, g: 2.8, b: 2.4, a: 1}
+        FlickerDuration: 0.045
+        FlickerPeriod: 0.045
+        FlickerColor: {r: 1.8, g: 2.2, b: 2.5, a: 1}
         MaterialIndexes: 00000000
         UseMaterialPropertyBlocks: 1
         SpriteRendererTextureProperty: _MainTex
@@ -2336,7 +2349,7 @@ MonoBehaviour:
         Axis: 3
         AnimateScaleDuration: 0.13
         RemapCurveZero: 1
-        RemapCurveOne: 0.93
+        RemapCurveOne: 0.72
         Offset: 0
         AnimateCurve:
           serializedVersion: 2
@@ -2461,8 +2474,8 @@ MonoBehaviour:
         ExtraBoundRenderers: []
         Mode: 1
         PropertyName: _BaseColor
-        FlickerDuration: 0.075
-        FlickerPeriod: 0.075
+        FlickerDuration: 0.045
+        FlickerPeriod: 0.045
         FlickerColor: {r: 3, g: 2.6, b: 0.9, a: 1}
         MaterialIndexes: 00000000
         UseMaterialPropertyBlocks: 1

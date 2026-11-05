@@ -1,0 +1,42 @@
+CombatTest: actual Play Mode checks
+PASS: Existing combat feedback owner has all ten authored Feel presets
+PASS: Feel drives particles, pooled sound and the existing camera/hit-stop adapter
+PASS: All70 saved brainrot prefabs contain native Feel body feedback, shared-material flash and knockback
+PASS: Feedback managed references reload with Unity6-compatible serializable concrete types
+PASS: Feel deformation has its own pivot and does not move the weapon contact markers
+PASS: R15 gets body flash without a rig or weapon-holder hierarchy change
+PASS: Audio sources are warmed pools, never created on each impact
+PASS: Positive damage immediately triggers one hurt preset and one physical recoil
+PASS: A confirmed ordinary hit has a short hit-stop
+PASS: Native Feel flicker brightens the target through a material property block
+PASS: Native Feel compresses the body and conserves volume
+PASS: Ordinary damage pushes the enemy about0.28m and stops (actual=0,2790281, active=False)
+PASS: Scale and tint return exactly to rest without cloning the atlas material
+PASS: Ordinary hit-stop restores the prior time scale
+PASS: Repeated hits refresh bounded recoil and leave no accumulated visual scale
+PASS: Rapid impacts do not grow audio-source or material instances
+PASS: Zero HP damage produces no hurt recoil or hit feedback
+PASS: Ignored friendly/self contacts do not push the target
+PASS: Blocked attacks use their own preset without hurt knockback
+PASS: Resistant high-level enemy starts its actual Animator attack
+PASS: High-level recoil does not add a stagger or cancel its attack timeline
+PASS: Actual-timeline parry plays its gold preset and posture pressure without HP recoil
+PASS: Posture break plays a distinct strong preset while preserving the existing stun
+PASS: Critical damage uses the stronger critical preset
+PASS: A weaker overlapping impact cannot shorten the stronger hit-stop
+PASS: Overlapping hit-stops restore time without getting stuck
+PASS: Hit-stop preserves a pre-existing non-unit time scale
+PASS: Feedback never unpauses a paused world
+PASS: CharacterController recoil stops against a wall instead of tunneling through it
+PASS: Ground probing stops recoil before an unsupported ledge
+PASS: Respawn/debug reset clears residual physical and visual recoil
+PASS: A missed slam emits exactly one landing preset at actual activeStart without dealing damage
+PASS: Missed landing effects do not add hit-stop
+PASS: A real player weapon contact triggers the authored impact preset
+PASS: Impact particles remain alive and visible in the forest Game View
+PASS: AoE landing ring remains alive and visible on the forest ground
+PASS: Lethal damage plays defeat once and ends physical recoil
+PASS: The deathblow notification cannot duplicate the defeat burst
+PASS: Defeat compression also settles to its original scale
+RESULT: PASS
+All checks passed.

@@ -91,6 +91,7 @@ namespace SoloLeveling.Combat.Editor
                 var pivot = motion.Find("Impact");
                 if (!pivot) { pivot = Child(motion, "Impact"); model.SetParent(pivot, false); }
                 target.impactPivot = pivot;
+                target.cinematicReactions = true;
                 renderers = pivot.GetComponentsInChildren<Renderer>(true);
             }
             else
@@ -104,7 +105,7 @@ namespace SoloLeveling.Combat.Editor
             target.criticalFeedback = Body(folder, "Critical", target.impactPivot, renderers, .78f, .2f, brainrot ? new Color(3.6f, 2.25f, .8f) : new Color(2.9f,.45f,.3f), .09f);
             target.parriedFeedback = Body(folder, "Parried", target.impactPivot, renderers, .93f, .13f, brainrot ? new Color(3, 2.6f, .9f) : new Color(2,1.6f,.65f), .075f);
             target.brokenFeedback = Body(folder, "Posture Break", target.impactPivot, renderers, .8f, .24f, new Color(3.5f, 1.4f, .3f), .12f);
-            target.deathFeedback = Body(folder, "Defeat", target.impactPivot, renderers, .72f, .25f, new Color(3.6f, 2.8f, 1.3f), .1f);
+            target.deathFeedback = Body(folder, "Defeat", target.impactPivot, renderers, brainrot ? .55f : .72f, .25f, new Color(3.6f, 2.8f, 1.3f), .1f);
             EditorUtility.SetDirty(target);
             return true;
         }

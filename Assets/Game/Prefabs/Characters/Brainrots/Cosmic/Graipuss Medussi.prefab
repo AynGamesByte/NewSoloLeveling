@@ -1160,6 +1160,19 @@ MonoBehaviour:
   parriedFeedback: {fileID: 1894828691194727576}
   brokenFeedback: {fileID: 7954521412205622975}
   deathFeedback: {fileID: 2253825380816604979}
+  cinematicReactions: 1
+  hitBend: 24
+  parryBend: 38
+  visualRecoil: 0.14
+  reactionDuration: 0.24
+  deathDistance: 2.4
+  deathHeight: 1.2
+  deathFlightDuration: 0.55
+  deathHold: 0.055
+  deathShrinkDuration: 0.18
+  environmentMask:
+    serializedVersion: 2
+    m_Bits: 1024
 --- !u!114 &6315243789869894393
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2277,7 +2290,7 @@ MonoBehaviour:
         Axis: 3
         AnimateScaleDuration: 0.25
         RemapCurveZero: 1
-        RemapCurveOne: 0.72
+        RemapCurveOne: 0.55
         Offset: 0
         AnimateCurve:
           serializedVersion: 2

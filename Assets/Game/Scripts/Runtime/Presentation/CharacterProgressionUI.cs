@@ -11,6 +11,9 @@ namespace SoloLeveling.Combat
         public GameObject panel;
         public UnityEngine.UI.Text summary, strengthValue, dexterityValue, postureValue, vitalityValue, equipment;
         public UnityEngine.UI.Button strengthButton, dexterityButton, postureButton, vitalityButton, closeButton;
+        [Header("Prototype progression test")]
+        public bool enableTestProgression;
+        public UnityEngine.UI.Button testProgressionButton;
         public bool IsOpen => panel && panel.activeSelf;
         CharacterStats stats;
         CharacterProgression progression;
@@ -37,6 +40,7 @@ namespace SoloLeveling.Combat
             postureButton.onClick.RemoveListener(SpendPosture);
             vitalityButton.onClick.RemoveListener(SpendVitality);
             closeButton.onClick.RemoveListener(Close);
+            if (testProgressionButton) testProgressionButton.onClick.RemoveListener(GrantTestLevels);
             bound = false;
         }
         void Bind()
@@ -55,12 +59,14 @@ namespace SoloLeveling.Combat
             postureButton.onClick.AddListener(SpendPosture);
             vitalityButton.onClick.AddListener(SpendVitality);
             closeButton.onClick.AddListener(Close);
+            if (testProgressionButton) testProgressionButton.onClick.AddListener(GrantTestLevels);
             bound = true;
             Refresh();
         }
         void Update()
         {
             if (!bound || Keyboard.current == null) return;
+            if (enableTestProgression && Keyboard.current.f8Key.wasPressedThisFrame) GrantTestLevels();
             if (Keyboard.current.cKey.wasPressedThisFrame) SetOpen(!IsOpen);
             else if (IsOpen && Keyboard.current.escapeKey.wasPressedThisFrame) Close();
         }
@@ -91,6 +97,21 @@ namespace SoloLeveling.Combat
         void SpendDexterity() => progression.TrySpendPoint(CharacterAttribute.Dexterity);
         void SpendPosture() => progression.TrySpendPoint(CharacterAttribute.Posture);
         void SpendVitality() => progression.TrySpendPoint(CharacterAttribute.Vitality);
+        public void GrantTestLevels()
+        {
+            if (!Application.isPlaying || !enableTestProgression || !bound || !progression) return;
+            // Reuse normal XP/points events. Limit work to ten calls and never narrow an
+            // out-of-range long XP cost to int or silently spend the granted points.
+            for (int i = 0; i < 10 && !progression.IsMaxLevel; i++)
+            {
+                long remaining = progression.ExperienceToNextLevel - progression.Experience;
+                if (remaining <= 0 || remaining > int.MaxValue) break;
+                int before = progression.Level;
+                progression.AddExperience((int)remaining);
+                if (progression.Level <= before) break;
+            }
+            Refresh();
+        }
         void Refresh()
         {
             if (!bound) return;
@@ -109,6 +130,13 @@ namespace SoloLeveling.Combat
             dexterityButton.interactable = available && stats.Dexterity < int.MaxValue;
             postureButton.interactable = available && stats.Posture < int.MaxValue;
             vitalityButton.interactable = available && stats.Vitality < int.MaxValue;
+            if (testProgressionButton)
+            {
+                testProgressionButton.gameObject.SetActive(enableTestProgression);
+                long remaining = progression.ExperienceToNextLevel - progression.Experience;
+                testProgressionButton.interactable = enableTestProgression && !progression.IsMaxLevel
+                    && remaining > 0 && remaining <= int.MaxValue;
+            }
         }
     }
 }
