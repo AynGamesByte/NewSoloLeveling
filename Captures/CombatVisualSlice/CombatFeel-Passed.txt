@@ -17,7 +17,7 @@ PASS: Native Feel flicker brightens the target through a material property block
 PASS: Confirmed contact punches camera FOV during hit-stop
 PASS: Visual camera impulse leaves the movement/orbit basis unchanged
 PASS: Native Feel compresses the body and conserves volume
-PASS: Ordinary damage pushes the enemy about0.28m and stops (actual=0,2794937, active=False)
+PASS: Ordinary damage pushes the enemy about0.28m and stops (actual=0,2799469, active=False)
 PASS: Scale and tint return exactly to rest without cloning the atlas material
 PASS: Ordinary hit-stop restores the prior time scale
 PASS: Camera FOV returns exactly to its resting lens
@@ -72,5 +72,15 @@ PASS: Repeated test boosts reach the strongest authored visual tier
 PASS: Maximum anime power still uses a real Animator weapon contact
 PASS: High-power corpse stretches in flight after the native Feel contact compression
 PASS: Unlocked high-power layers return to the same fixed pool without creating impact objects
+PASS: Player windup visibly coils the torso while leaving the actor root fixed
+PASS: Active contact markers match the untouched Animator pose when presentation accents are toggled
+PASS: Purchased slash starts at the real blade rather than a detached screen anchor
+PASS: Blade-following slash detaches into world space after its short follow-through
+PASS: Real buffered light combo has a sharper first hit and a longer final contact pause
+PASS: Side strike produces a directional camera kick across the screen
+PASS: Downward strike kicks the camera down without rotating the input basis
+PASS: Existing wall-limited death flight emits one purchased wall puff without altering enemy motion
+PASS: Landing layers add purchased dust and a short ground crack mark
+PASS: Motion/contact additions leave every visual pool idle after completion
 RESULT: PASS
 All checks passed.

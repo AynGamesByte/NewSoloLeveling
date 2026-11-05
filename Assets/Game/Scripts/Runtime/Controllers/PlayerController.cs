@@ -3,20 +3,35 @@ using UnityEngine.InputSystem;
 
 namespace SoloLeveling.Combat
 {
+    [DefaultExecutionOrder(10)]
     [RequireComponent(typeof(CharacterController), typeof(CharacterCombat))]
     public sealed class PlayerController : MonoBehaviour
     {
         public CameraController cameraRig;
         public float walkSpeed = 3.2f;
         public float runSpeed = 5.8f;
+        [Tooltip("Legacy serialized tuning; horizontal input now responds immediately.")]
         public float acceleration = 26;
+        [Tooltip("Legacy serialized tuning; releasing movement now stops immediately.")]
         public float braking = 32;
         public float turnSpeed = 820;
         public float jumpHeight = 1.25f;
         public float gravity = -25;
+        [Range(1, 2)] public float fallGravityMultiplier = 1.45f;
         public float coyoteTime = .1f;
         public float jumpBuffer = .12f;
         public CharacterCombat LockTarget { get; private set; }
+        public Vector3 AttackMovementIntent { get; private set; }
+        public Vector3 ActualPlanarVelocity { get; private set; }
+        public float VerticalSpeed => Grounded && verticalVelocity < 0 ? 0 : verticalVelocity;
+        public bool IsSprinting { get; private set; }
+        public uint MovementStartSequence { get; private set; }
+        public uint JumpSequence { get; private set; }
+        public uint LandingSequence { get; private set; }
+        public float LastLandingSpeed { get; private set; }
+        public event System.Action MovementStarted;
+        public event System.Action Jumped;
+        public event System.Action<float> Landed;
         public bool UIInputBlocked => uiInputBlocked || Time.frameCount <= uiInputResumeFrame;
         bool uiInputBlocked;
         int uiInputResumeFrame = -1;
@@ -25,17 +40,27 @@ namespace SoloLeveling.Combat
         CharacterController controller;
         CharacterCombat combat;
         Vector3 velocity;
+        Vector3 frameOrigin;
+        int movementFrame = -1;
+        bool sprintRequested, airborneSinceGround, wasMoving;
         float verticalVelocity, lastGrounded = -100, jumpRequested = -100;
 
         void Awake() { controller = GetComponent<CharacterController>(); combat = GetComponent<CharacterCombat>(); }
         void Start() { Cursor.lockState = CursorLockMode.Locked; Cursor.visible = false; }
-        void OnDisable() { Cursor.lockState = CursorLockMode.None; Cursor.visible = true; }
+        void OnDisable()
+        {
+            velocity = AttackMovementIntent = ActualPlanarVelocity = Vector3.zero;
+            sprintRequested = IsSprinting = wasMoving = false; movementFrame = -1;
+            if (combat) combat.ClearAttackBuffer();
+            Cursor.lockState = CursorLockMode.None; Cursor.visible = true;
+        }
         void OnApplicationFocus(bool focused) { if (!focused && combat && isActiveAndEnabled) { combat.SetGuard(false); combat.ClearAttackBuffer(); } }
         void Update()
         {
+            BeginMovementFrame();
             if (UIInputBlocked) { combat.SetGuard(false); Move(Vector3.zero, false); return; }
             var keyboard = Keyboard.current; var mouse = Mouse.current;
-            if (keyboard == null || mouse == null) return;
+            if (keyboard == null || mouse == null) { Move(Vector3.zero, false); return; }
             if (keyboard.escapeKey.wasPressedThisFrame)
             { Cursor.lockState = CursorLockMode.None; Cursor.visible = true; combat.SetGuard(false); combat.ClearAttackBuffer(); }
             if (Cursor.lockState != CursorLockMode.Locked)
@@ -70,26 +95,64 @@ namespace SoloLeveling.Combat
         }
         void Move(Vector3 direction, bool sprint)
         {
+            BeginMovementFrame();
+            direction.y = 0; direction = Vector3.ClampMagnitude(direction, 1);
+            AttackMovementIntent = direction;
+            sprintRequested = sprint && direction.sqrMagnitude > .01f && combat.CanAct && !UIInputBlocked;
             if (controller.isGrounded)
             {
                 lastGrounded = Time.time;
                 if (verticalVelocity < 0) verticalVelocity = -2;
             }
             if (Time.time - jumpRequested <= jumpBuffer && Time.time - lastGrounded <= coyoteTime && combat.CanAct && !combat.IsAttacking && !combat.IsDodging)
-            { verticalVelocity = Mathf.Sqrt(-2 * gravity * jumpHeight); jumpRequested = -100; lastGrounded = -100; }
+            {
+                verticalVelocity = Mathf.Sqrt(-2 * gravity * jumpHeight);
+                jumpRequested = -100; lastGrounded = -100; airborneSinceGround = true;
+                JumpSequence++; Jumped?.Invoke();
+            }
             Vector3 desired = direction * (sprint ? runSpeed : walkSpeed) * combat.MovementScale;
-            velocity = Vector3.MoveTowards(velocity, desired, (direction.sqrMagnitude > .01f ? acceleration : braking) * Time.deltaTime);
+            // Controls own translation directly. Presentation may ease independently,
+            // but old-direction momentum must never survive a turn or key release.
+            velocity = desired;
             if (!combat.CanAct || combat.IsDodging) velocity = Vector3.zero;
-            verticalVelocity += gravity * Time.deltaTime;
+            verticalVelocity = Mathf.Max(-35, verticalVelocity + gravity * (verticalVelocity < 0 ? fallGravityMultiplier : 1) * Time.deltaTime);
+            float fallSpeed = Mathf.Max(0, -verticalVelocity);
+            if (!controller.isGrounded) airborneSinceGround = true;
             controller.Move((velocity + Vector3.up * verticalVelocity) * Time.deltaTime);
+            if (controller.isGrounded && verticalVelocity <= 0)
+            {
+                if (airborneSinceGround)
+                {
+                    airborneSinceGround = false;
+                    LastLandingSpeed = fallSpeed; LandingSequence++; Landed?.Invoke(fallSpeed);
+                }
+                verticalVelocity = -2;
+            }
             ValidateLock();
             if (combat.CanAct && !combat.IsDodging)
             {
-                if (sprint && !combat.IsAttacking && direction.sqrMagnitude > .01f) combat.Face(transform.position + direction, turnSpeed);
+                if (sprint && !combat.IsAttacking && direction.sqrMagnitude > .01f) transform.rotation = Quaternion.LookRotation(direction);
                 else if (LockTarget) combat.Face(LockTarget.transform.position, combat.IsAttacking ? 140 : turnSpeed);
-                else if (!combat.IsAttacking && direction.sqrMagnitude > .01f) combat.Face(transform.position + direction, turnSpeed);
+                else if (!combat.IsAttacking && direction.sqrMagnitude > .01f) transform.rotation = Quaternion.LookRotation(direction);
             }
-            combat.Animation.Locomotion(velocity.magnitude / runSpeed, controller.isGrounded && verticalVelocity <= 0, combat.IsGuarding);
+        }
+        void BeginMovementFrame()
+        {
+            if (movementFrame == Time.frameCount) return;
+            movementFrame = Time.frameCount; frameOrigin = transform.position;
+        }
+        void LateUpdate()
+        {
+            Vector3 resolved = movementFrame == Time.frameCount ? transform.position - frameOrigin : Vector3.zero;
+            resolved.y = 0;
+            ActualPlanarVelocity = Time.deltaTime > .000001f ? resolved / Time.deltaTime : Vector3.zero;
+            IsSprinting = sprintRequested && !combat.IsAttacking && !combat.IsDodging && combat.CanAct
+                && !UIInputBlocked && ActualPlanarVelocity.sqrMagnitude > .01f;
+            bool moving = !UIInputBlocked && combat.CanAct && !combat.IsAttacking && !combat.IsDodging
+                && Grounded && AttackMovementIntent.sqrMagnitude > .01f && ActualPlanarVelocity.sqrMagnitude > .04f;
+            if (moving && !wasMoving) { MovementStartSequence++; MovementStarted?.Invoke(); }
+            wasMoving = moving;
+            combat.Animation.Locomotion(ActualPlanarVelocity.magnitude / Mathf.Max(.1f, runSpeed), Grounded && verticalVelocity <= 0, combat.IsGuarding);
         }
         void ValidateLock()
         {
@@ -108,6 +171,12 @@ namespace SoloLeveling.Combat
                 if (distance < nearest && !combat.hitDetection.Obstructed(combat, target)) { nearest = distance; LockTarget = target; }
             }
         }
-        public void ResetMotion() { velocity = Vector3.zero; verticalVelocity = -2; LockTarget = null; jumpRequested = -100; }
+        public void ResetMotion()
+        {
+            velocity = AttackMovementIntent = ActualPlanarVelocity = Vector3.zero;
+            verticalVelocity = -2; LockTarget = null; jumpRequested = -100; lastGrounded = -100;
+            sprintRequested = IsSprinting = airborneSinceGround = wasMoving = false;
+            LastLandingSpeed = 0; movementFrame = -1;
+        }
     }
 }

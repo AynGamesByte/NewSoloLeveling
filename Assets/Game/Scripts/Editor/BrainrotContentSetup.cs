@@ -96,6 +96,7 @@ namespace SoloLeveling.Combat.Editor
                 }
             }
             AssetDatabase.SaveAssets();
+            BrainrotAttackSetup.Apply();
             Debug.Log("Brainrots: organized 5 packs and atlas; created " + created + " enemy prefabs.");
         }
 

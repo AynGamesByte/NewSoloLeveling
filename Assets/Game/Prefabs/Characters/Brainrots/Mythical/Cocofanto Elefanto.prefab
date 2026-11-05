@@ -2360,6 +2360,10 @@ MonoBehaviour:
   guardReaction: {fileID: 0}
   hitReaction: {fileID: 0}
   visual: {fileID: 5245407441051165929}
+  playerAttackAccents: 1
+  torsoCoil: 16
+  torsoLean: 7
+  hipCounterTurn: 3
 --- !u!114 &8171987739562248638
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2416,6 +2420,13 @@ MonoBehaviour:
   allowDeathblow: 0
   brokenDamageMultiplier: 2
   normalHitStaggerDuration: 0.26
+  attackAssist: 1
+  assistRange: 3
+  assistMaxTravel: 0.65
+  assistStopDistance: 1.8
+  assistMaxTurn: 22
+  killContinuationWindow: 0.8
+  parryFollowupWindow: 0.55
 --- !u!114 &6844464378380822286
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2440,9 +2451,27 @@ MonoBehaviour:
   attackDistance: 1.8
   turnSpeed: 300
   idleDuration: {x: 0.8, y: 2.2}
-  attackInterval: {x: 1.4, y: 2.3}
-  slamChance: 0.25
-  slamCooldown: 9
+  attackInterval: {x: 0.35, y: 0.75}
+  initialAttackDelay: {x: 0.12, y: 0.35}
+  slamChance: 0.23
+  slamCooldown: 5.5
+  aerialChance: 0.18
+  combatStyle: 1
+  seriesChance: 0.28
+  seriesGap: {x: 0.1, y: 0.18}
+  seriesRecovery: {x: 0.55, y: 0.85}
+  coordinateGroup: 1
+  maxConcurrentAttackers: 2
+  supportSpacing: 0.65
+  repositionSpeed: 1.35
+  reactiveDodgeChance: 0.18
+  reactiveDodgeCooldown: 3.5
+  dodgeReactionDelay: {x: 0.08, y: 0.16}
+  dodgeThreatRadius: 3
+  dodgeEnvironmentMask:
+    serializedVersion: 2
+    m_Bits: 1024
+  maxDodgeGroundDrop: 0.5
   corpseLifetime: 3
 --- !u!114 &4485070903112681799
 MonoBehaviour:

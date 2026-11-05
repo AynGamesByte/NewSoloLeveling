@@ -15,31 +15,66 @@ namespace SoloLeveling.Combat
         public LayerMask obstacleMask = 1 << 10;
         public float lockRange = 15;
         public float lockBreakDistance = 15;
+        [Header("Movement presentation (never changes input orientation)")]
+        public bool movementAccents = true;
+        [Range(0, 5)] public float sprintFov = 3;
+        [Range(0, .5f)] public float sprintDistance = .25f;
+        [Range(0, .35f)] public float movementLookAhead = .3f;
+        [Range(.04f, .2f)] public float airborneVerticalSmoothTime = .11f;
+        public float LocomotionFovOffset => motionFov;
+        public float LocomotionDistanceOffset => motionDistance;
+        public Vector3 LocomotionLookAhead => motionLookAhead;
         // Input uses this unperturbed orientation while the rendered camera recoils.
         public Quaternion LookRotation => Quaternion.Euler(pitch, yaw, 0);
         float yaw, pitch = 19, shake;
         Vector3 pivot, pivotVelocity;
         Camera lens;
-        Vector3 impactOffset, basePosition;
+        Vector3 impactOffset, impactFraming, basePosition;
         Quaternion baseRotation;
-        float impactStarted, impactDuration, impactZoom, impactRoll, baseFov;
+        float impactStarted, impactDuration, impactZoom, impactRoll, impactPriority, baseFov;
+        float motionFov, motionDistance, verticalFollowVelocity, neutralDistance;
+        Vector3 motionLookAhead;
+        PlayerController motionPlayer;
+        CharacterCombat motionCombat;
         bool hasBasePose, lensCaptured;
         public void Shake(float strength) => shake = Mathf.Min(.14f, Mathf.Max(shake, strength));
         // Strength is metres; positive zoom narrows FOV, roll is signed degrees.
         // One bounded envelope prevents an area hit from stacking dozens of camera kicks.
-        public void Impact(Vector3 worldDirection, float strength, float zoom, float roll, float duration)
+        public void Impact(Vector3 worldDirection, float strength, float zoom, float roll, float duration,
+            Vector3? focusPoint = null, float framing = 0)
         {
-            if (!isActiveAndEnabled || !Finite(strength) || !Finite(zoom) || !Finite(roll) || !Finite(duration)) return;
+            if (!isActiveAndEnabled || !Finite(strength) || !Finite(zoom) || !Finite(roll) || !Finite(duration) || !Finite(framing)) return;
             if (!Finite(worldDirection.x) || !Finite(worldDirection.y) || !Finite(worldDirection.z)) return;
-            if (!lens) lens = GetComponent<Camera>();
-            if (lens && !lensCaptured) { baseFov = lens.fieldOfView; lensCaptured = true; }
-            Vector3 local = Quaternion.Inverse(LookRotation) * worldDirection.normalized;
+            strength = Mathf.Clamp(strength, 0, .24f);
+            zoom = Mathf.Clamp(zoom, -7, 7);
+            roll = Mathf.Clamp(roll, -2.5f, 2.5f);
+            Vector3 focus = focusPoint.GetValueOrDefault();
+            bool hasFocus = focusPoint.HasValue && Finite(focus.x) && Finite(focus.y) && Finite(focus.z);
+            framing = hasFocus ? Mathf.Clamp(framing, 0, .12f) : 0;
+            float priority = Mathf.Max(Mathf.Max(strength / .24f, Mathf.Abs(zoom) / 7),
+                Mathf.Max(Mathf.Abs(roll) / 2.5f, framing / .12f));
+            if (priority <= 0) return;
+            // Keep the stronger contact's entire return. A weaker swing must not restart
+            // its envelope just because the contact has already reached the recoil phase.
+            if (Time.unscaledTime < impactStarted + impactDuration && priority + .001f < impactPriority) return;
+            CaptureLens();
+            Quaternion toView = Quaternion.Inverse(LookRotation);
+            Vector3 local = toView * worldDirection.normalized;
             if (local.sqrMagnitude < .0001f) local = Vector3.forward;
-            Vector3 requested = new Vector3(local.x, local.y * .6f, .45f) * Mathf.Clamp(strength, 0, .24f);
+            // Side cuts travel sideways; descending strikes kick down, with a small
+            // depth punch retained even when the strike points into the screen.
+            Vector3 requested = new Vector3(local.x, local.y * .85f, .4f + local.z * .25f) * strength;
             float remaining = Mathf.Abs(Envelope());
-            impactOffset = Vector3.ClampMagnitude(requested + impactOffset * remaining * .2f, .24f);
+            impactOffset = Vector3.ClampMagnitude(requested + impactOffset * remaining * .12f, .24f);
             impactZoom = Mathf.Clamp(Mathf.Abs(zoom) >= Mathf.Abs(impactZoom * remaining) ? zoom : impactZoom * remaining, -7, 7);
             impactRoll = Mathf.Clamp(Mathf.Abs(roll) >= Mathf.Abs(impactRoll * remaining) ? roll : impactRoll * remaining, -2.5f, 2.5f);
+            impactFraming = Vector3.zero;
+            if (hasFocus && player)
+            {
+                Vector3 reveal = toView * (focus - (player.transform.position + Vector3.up * 1.5f));
+                impactFraming = Vector3.ClampMagnitude(new Vector3(reveal.x, reveal.y * .65f, 0), 1) * framing;
+            }
+            impactPriority = priority;
             impactDuration = Mathf.Clamp(duration, .12f, .65f);
             impactStarted = Time.unscaledTime;
         }
@@ -49,11 +84,57 @@ namespace SoloLeveling.Combat
             if (impactDuration <= 0) return 0;
             float t = (Time.unscaledTime - impactStarted) / impactDuration;
             if (t >= 1) return 0;
-            // Contact kick, one small opposite recoil, then an exact return to rest.
-            return Mathf.Cos(t * Mathf.PI * 2) * Mathf.Exp(-4 * t) * (1 - t);
+            t = Mathf.Max(0, t);
+            // Fast contact, a readable release, then exactly one small opposite recoil.
+            if (t <= .42f) return 1 - Mathf.SmoothStep(0, 1, t / .42f);
+            float settle = (t - .42f) / .58f;
+            return -.12f * Mathf.Sin(settle * Mathf.PI) * (1 - settle);
+        }
+
+        float FramingEnvelope()
+        {
+            if (impactDuration <= 0) return 0;
+            float t = Mathf.Clamp01((Time.unscaledTime - impactStarted) / impactDuration);
+            // Reveal follows contact instead of competing with the initial kick.
+            return 6.75f * t * (1 - t) * (1 - t);
         }
 
         static bool Finite(float value) => !float.IsNaN(value) && !float.IsInfinity(value);
+        void CaptureLens()
+        {
+            if (!lens) lens = GetComponent<Camera>();
+            if (lens && !lensCaptured) { baseFov = lens.fieldOfView; lensCaptured = true; }
+        }
+
+        void UpdateMovementAccent()
+        {
+            if (motionPlayer != player)
+            {
+                motionPlayer = player;
+                motionCombat = player.GetComponent<CharacterCombat>();
+            }
+            bool allowed = movementAccents && player.isActiveAndEnabled && !player.UIInputBlocked
+                && motionCombat && motionCombat.CanAct;
+            Vector3 velocity = allowed ? player.ActualPlanarVelocity : Vector3.zero;
+            velocity.y = 0;
+            float speed = velocity.magnitude;
+            float running = allowed && player.IsSprinting
+                ? Mathf.InverseLerp(player.walkSpeed, Mathf.Max(player.walkSpeed + .01f, player.runSpeed), speed) : 0;
+            float targetFov = Mathf.Clamp(sprintFov, 0, 5) * running;
+            float targetDistance = Mathf.Clamp(sprintDistance, 0, .5f) * running;
+            // Only the lens eases. The movement lead never carries an old direction
+            // through a stop or a sudden reversal of the player's movement.
+            float blend = 1 - Mathf.Exp(-(running > 0 ? 14 : 22) * Time.unscaledDeltaTime);
+            motionFov = Mathf.Lerp(motionFov, targetFov, blend);
+            motionDistance = Mathf.Lerp(motionDistance, targetDistance, blend);
+            if (targetFov == 0 && motionFov < .001f) motionFov = 0;
+            if (targetDistance == 0 && motionDistance < .001f) motionDistance = 0;
+            motionLookAhead = speed > .05f ? velocity / Mathf.Max(.1f, player.runSpeed)
+                * Mathf.Clamp(movementLookAhead, 0, .35f) : Vector3.zero;
+            motionLookAhead = Vector3.ClampMagnitude(motionLookAhead, .35f);
+            if (motionFov > 0) CaptureLens();
+        }
+
         void Start()
         {
             if (!player) return;
@@ -64,6 +145,7 @@ namespace SoloLeveling.Combat
         void LateUpdate()
         {
             if (!player) return;
+            UpdateMovementAccent();
             Vector2 mouse = Cursor.lockState == CursorLockMode.Locked && Mouse.current != null ? Mouse.current.delta.ReadValue() : Vector2.zero;
             float desiredDistance = distance;
             Vector3 targetPivot = player.transform.position + Vector3.up * 1.5f;
@@ -81,17 +163,33 @@ namespace SoloLeveling.Combat
                 yaw += mouse.x * sensitivity;
                 pitch = Mathf.Clamp(pitch - mouse.y * sensitivity, pitchLimits.x, pitchLimits.y);
             }
+            if ((targetPivot - pivot).sqrMagnitude > 64)
+            {
+                // Respawn/teleport cuts clear camera follow history.
+                pivot = targetPivot; pivotVelocity = Vector3.zero; verticalFollowVelocity = 0;
+            }
+            float previousY = pivot.y;
             pivot = Vector3.SmoothDamp(pivot, targetPivot, ref pivotVelocity, followSmoothTime, Mathf.Infinity, Time.unscaledDeltaTime);
+            pivot.y = Mathf.SmoothDamp(previousY, targetPivot.y, ref verticalFollowVelocity,
+                player.Grounded ? followSmoothTime : airborneVerticalSmoothTime, Mathf.Infinity, Time.unscaledDeltaTime);
+            pivotVelocity.y = 0;
+            neutralDistance = desiredDistance;
+            desiredDistance += motionDistance;
+            float leadDistance = motionLookAhead.magnitude;
+            if (leadDistance > .0001f && Physics.SphereCast(pivot, collisionRadius, motionLookAhead / leadDistance,
+                out var leadHit, leadDistance, obstacleMask, QueryTriggerInteraction.Ignore))
+                motionLookAhead *= Mathf.Clamp01((leadHit.distance - .025f) / leadDistance);
+            Vector3 cameraPivot = pivot + motionLookAhead;
             Quaternion rotation = LookRotation;
             Vector3 directionBack = rotation * Vector3.back;
             float safeDistance = desiredDistance;
-            if (Physics.SphereCast(pivot, collisionRadius, directionBack, out RaycastHit hit, desiredDistance, obstacleMask, QueryTriggerInteraction.Ignore))
+            if (Physics.SphereCast(cameraPivot, collisionRadius, directionBack, out RaycastHit hit, desiredDistance, obstacleMask, QueryTriggerInteraction.Ignore))
                 safeDistance = Mathf.Max(.15f, hit.distance - .05f);
-            basePosition = pivot + directionBack * safeDistance;
+            basePosition = cameraPivot + directionBack * safeDistance;
             baseRotation = rotation;
             hasBasePose = true;
             float impulse = Envelope();
-            Vector3 offset = rotation * impactOffset * impulse;
+            Vector3 offset = rotation * Vector3.ClampMagnitude(impactOffset * impulse + impactFraming * FramingEnvelope(), .24f);
             if (shake > .001f)
             {
                 float t = Time.unscaledTime;
@@ -106,25 +204,35 @@ namespace SoloLeveling.Combat
                 out var recoilHit, travel, obstacleMask, QueryTriggerInteraction.Ignore))
                 offset *= Mathf.Clamp01((recoilHit.distance - .025f) / travel);
             Vector3 finalPosition = basePosition + offset;
-            Vector3 sightline = finalPosition - pivot;
+            Vector3 sightline = finalPosition - cameraPivot;
             float sightDistance = sightline.magnitude;
-            if (travel > .0001f && sightDistance > .0001f && Physics.SphereCast(pivot, collisionRadius,
+            if (travel > .0001f && sightDistance > .0001f && Physics.SphereCast(cameraPivot, collisionRadius,
                 sightline / sightDistance, out var sightHit, sightDistance, obstacleMask, QueryTriggerInteraction.Ignore))
-                finalPosition = pivot + sightline / sightDistance * Mathf.Max(.15f, sightHit.distance - .05f);
+                finalPosition = cameraPivot + sightline / sightDistance * Mathf.Max(.15f, sightHit.distance - .05f);
             transform.SetPositionAndRotation(finalPosition, rotation * Quaternion.Euler(0, 0, impactRoll * impulse));
             if (lens && lensCaptured)
             {
-                lens.fieldOfView = Mathf.Clamp(baseFov - impactZoom * impulse, 20, 100);
-                if (impulse == 0) { lens.fieldOfView = baseFov; lensCaptured = false; }
+                lens.fieldOfView = Mathf.Clamp(baseFov + motionFov - impactZoom * impulse, 20, 100);
+                if (motionFov == 0 && Time.unscaledTime >= impactStarted + impactDuration)
+                { lens.fieldOfView = baseFov; lensCaptured = false; }
             }
         }
 
         void OnDisable()
         {
             if (lens && lensCaptured) lens.fieldOfView = baseFov;
-            if (hasBasePose) transform.SetPositionAndRotation(basePosition, baseRotation);
-            impactDuration = impactZoom = impactRoll = shake = 0;
-            impactOffset = Vector3.zero;
+            if (hasBasePose)
+            {
+                Vector3 backward = baseRotation * Vector3.back;
+                float safeDistance = neutralDistance;
+                if (Physics.SphereCast(pivot, collisionRadius, backward, out var hit, safeDistance,
+                    obstacleMask, QueryTriggerInteraction.Ignore)) safeDistance = Mathf.Max(.15f, hit.distance - .05f);
+                transform.SetPositionAndRotation(pivot + backward * safeDistance, baseRotation);
+            }
+            impactDuration = impactZoom = impactRoll = impactPriority = shake = 0;
+            impactOffset = impactFraming = Vector3.zero;
+            motionFov = motionDistance = verticalFollowVelocity = 0;
+            motionLookAhead = pivotVelocity = Vector3.zero;
             lensCaptured = hasBasePose = false;
         }
     }

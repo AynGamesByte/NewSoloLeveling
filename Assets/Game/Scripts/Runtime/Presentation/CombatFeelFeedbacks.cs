@@ -10,7 +10,25 @@ namespace SoloLeveling.Combat
     public sealed class CombatFeelSquash : MMF_SquashAndStretch { }
 
     [Serializable, FeedbackPath("Combat/Material Flash")]
-    public sealed class CombatFeelFlash : MMF_Flicker { }
+    public sealed class CombatFeelFlash : MMF_Flicker
+    {
+        // Native MPBs/coroutine caches do not survive Editor script reloads, while
+        // Feel's serialized initialized state can. Rebuild only the lost cache.
+        bool EnsureCache()
+        {
+            if (!Owner || !BoundRenderer) return false;
+            if (_propertyBlock == null || _coroutines == null || _extraCoroutines == null)
+                base.CustomInitialization(Owner);
+            return true;
+        }
+        protected override void CustomReset() { if (EnsureCache()) base.CustomReset(); }
+        protected override void CustomPlayFeedback(Vector3 position, float feedbacksIntensity = 1)
+        { if (EnsureCache()) base.CustomPlayFeedback(position, feedbacksIntensity); }
+        protected override void CustomStopFeedback(Vector3 position, float feedbacksIntensity = 1)
+        { if (EnsureCache()) base.CustomStopFeedback(position, feedbacksIntensity); }
+        protected override void CustomRestoreInitialValues()
+        { if (EnsureCache()) base.CustomRestoreInitialValues(); }
+    }
 
     [Serializable, FeedbackPath("Combat/Pooled Sound")]
     public sealed class CombatFeelSound : MMF_Sound { }

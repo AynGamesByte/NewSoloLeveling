@@ -33,6 +33,8 @@ namespace SoloLeveling.Combat
         Quaternion initialRotation, deathRotation, landingRotation;
         float reactionStarted, bendAngle, bendDistance, deathIntensity;
         bool poseCaptured, bending, flying, landed, stretching;
+        bool wallImpactPending;
+        Vector3 wallPoint, wallNormal;
 
         void Awake()
         {
@@ -51,7 +53,7 @@ namespace SoloLeveling.Combat
 
         public void Hit(CharacterCombat attacker, Vector3 point, bool heavy, bool critical)
         {
-            if (!combat || combat.Health.IsDead) return;
+            if (!combat || combat.Health.IsDead || combat.HasAttackArmor) return;
             if (knockback && attacker)
             {
                 Vector3 away = transform.position - attacker.transform.position; away.y = 0;
@@ -94,9 +96,14 @@ namespace SoloLeveling.Combat
             landingRotation = Quaternion.Euler(0, transform.eulerAngles.y + 35, 0) * initialRotation;
             deathAxis = Vector3.Cross(Vector3.up, away).normalized;
             float travel = Mathf.Min(6, deathDistance * deathIntensity);
+            wallImpactPending = false;
             // The launch only moves the model. Existing collision, AI and damage remain at the root.
             if (travel > 0 && Physics.SphereCast(deathStart, .3f, away, out var wall, travel,
-                environmentMask, QueryTriggerInteraction.Ignore)) travel = Mathf.Max(0, wall.distance - .35f);
+                environmentMask, QueryTriggerInteraction.Ignore))
+            {
+                travel = Mathf.Max(0, wall.distance - .35f);
+                wallPoint = wall.point; wallNormal = wall.normal; wallImpactPending = true;
+            }
             deathEnd = deathStart + away * travel;
             float pivotHeight = Mathf.Clamp(deathStart.y - transform.position.y, .2f, 2.5f);
             Vector3 groundOrigin = deathEnd + Vector3.up * 2;
@@ -140,6 +147,11 @@ namespace SoloLeveling.Combat
                 position.y += 4 * t * (1 - t) * Mathf.Min(3, deathHeight * deathIntensity);
                 Quaternion rotation = Quaternion.AngleAxis(360 * t, deathAxis) * Quaternion.Slerp(deathRotation, landingRotation, t);
                 impactPivot.SetPositionAndRotation(position, rotation);
+                if (wallImpactPending && t >= .85f)
+                {
+                    wallImpactPending = false;
+                    CombatFeedback.WallImpact(wallPoint, wallNormal);
+                }
                 if (t > .45f && t < 1)
                 {
                     if (!stretching) { RestoreActive(); stretching = true; }
@@ -202,6 +214,7 @@ namespace SoloLeveling.Combat
         {
             RestoreActive(); protectVisualUntil = 0;
             bending = flying = landed = stretching = false;
+            wallImpactPending = false;
             RestorePose(true);
             if (knockback) knockback.ResetRecoil();
         }

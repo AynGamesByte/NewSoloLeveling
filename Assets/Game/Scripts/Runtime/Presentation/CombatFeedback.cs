@@ -3,6 +3,7 @@ using MoreMountains.Feedbacks;
 
 namespace SoloLeveling.Combat
 {
+    [DefaultExecutionOrder(75)]
     public sealed class CombatFeedback : MonoBehaviour
     {
         public CameraController cameraRig;
@@ -15,6 +16,11 @@ namespace SoloLeveling.Combat
         public ParticleSystem slamWave;
         [Range(0, 1)] public float cameraImpactScale = 1;
         [Range(0, 1)] public float hitStopScale = 1;
+        [Header("Crowd impact rhythm")]
+        [Tooltip("Maximum real-time hit-stop window for one player swing, including stronger follow-up contacts.")]
+        [Range(.02f, .12f)] public float swingHitStopBudget = .075f;
+        public int SwingAccentCount { get; private set; }
+        public float HitStopEndsAt => stopUntil;
         [Header("Purchased visual impact (presentation only)")]
         public CombatVisualProfile visualProfile;
         [Min(0)] public float spectacleTier = 1;
@@ -26,6 +32,7 @@ namespace SoloLeveling.Combat
         CombatVisualPool visualPool;
         public int ActiveVisuals => visualPool != null ? visualPool.ActiveCount : 0;
         public int VisualCapacity => visualPool != null ? visualPool.Capacity : 0;
+        public float LastHitStopDuration { get; private set; }
         public static float VisualReactionScale => instance && instance.visualProfile ? instance.visualProfile.Evaluate(instance.CurrentSpectacleTier).z : 1;
         static CombatFeedback instance;
         readonly AudioSource[] voices = new AudioSource[8];
@@ -33,6 +40,43 @@ namespace SoloLeveling.Combat
         int voice;
         float stopUntil, savedScale = 1;
         bool stopped;
+        float feedbackStopMultiplier = 1;
+        bool feedbackImpactAllowed = true;
+        float feedbackStopDeadline = float.PositiveInfinity;
+        CharacterCombat contactSource, swingSource;
+        uint accentSequence;
+        int swingPriority;
+        float swingStopDeadline;
+        PlayerController locomotionPlayer;
+        CharacterCombat locomotionCombat;
+        uint seenMoveStart, seenJump, seenLanding, seenDodge;
+        float nextMovementPuff;
+
+        // HitDetection brackets synchronous posture/death notifications as well as Damage.
+        // Returning the previous context keeps nested contact calls safe without allocations.
+        internal static CharacterCombat BeginContact(CharacterCombat source)
+        {
+            if (!instance) return null;
+            var previous = instance.contactSource; instance.contactSource = source; return previous;
+        }
+        internal static void EndContact(CharacterCombat previous)
+        { if (instance) instance.contactSource = previous; }
+
+        bool ClaimSwingAccent(CharacterCombat source, int priority, out float stopDeadline)
+        {
+            stopDeadline = float.PositiveInfinity;
+            if (!source || !source.IsAttacking || !cameraRig || !cameraRig.player
+                || source.gameObject != cameraRig.player.gameObject) return true;
+            if (swingSource != source || accentSequence != source.AttackSequence)
+            {
+                swingSource = source; accentSequence = source.AttackSequence;
+                swingPriority = 0; SwingAccentCount = 0;
+                swingStopDeadline = Time.unscaledTime + swingHitStopBudget;
+            }
+            stopDeadline = swingStopDeadline;
+            if (priority <= swingPriority) return false;
+            swingPriority = priority; SwingAccentCount++; return true;
+        }
         void Awake()
         {
             instance = this;
@@ -43,6 +87,9 @@ namespace SoloLeveling.Combat
         {
             instance = this;
             visualProgression = cameraRig && cameraRig.player ? cameraRig.player.GetComponent<CharacterProgression>() : null;
+            locomotionPlayer = cameraRig ? cameraRig.player : null;
+            locomotionCombat = locomotionPlayer ? locomotionPlayer.GetComponent<CharacterCombat>() : null;
+            SyncLocomotionSequences();
             // A script reload restores the component but not this managed pool cache.
             if (Application.isPlaying && visualProfile && visualPool == null)
                 visualPool = new CombatVisualPool(visualProfile, transform);
@@ -88,50 +135,105 @@ namespace SoloLeveling.Combat
             {
                 var blade = source.hitDetection;
                 Vector3 center = blade && blade.bladeBase && blade.bladeTip ? (blade.bladeBase.position + blade.bladeTip.position) * .5f : point;
-                Quaternion plane = source.transform.rotation;
-                if (blade && blade.bladeBase && blade.bladeTip)
-                {
-                    Vector3 normal = Vector3.Cross(blade.bladeTip.position - blade.bladeBase.position, blade.VisualBladeMotion);
-                    if (normal.sqrMagnitude > .0001f)
-                    {
-                        normal.Normalize();
-                        if (Vector3.Dot(normal, source.transform.up) < 0) normal = -normal;
-                        normal = Vector3.RotateTowards(source.transform.up, normal, 35 * Mathf.Deg2Rad, 0);
-                        Vector3 forward = Vector3.ProjectOnPlane(source.transform.forward, normal);
-                        if (forward.sqrMagnitude > .001f) plane = Quaternion.LookRotation(forward, normal);
-                    }
-                }
-                instance.Visual(CombatVisualEvent.Swing, center, source.transform.forward, true, heavy ? 1.18f : 1, plane);
+                var beat = instance.Beat(source);
+                instance.Visual(CombatVisualEvent.Swing, center, StrikeDirection(source, source.transform.forward), true,
+                    (heavy ? 1.18f : 1) * (beat?.arc ?? 1), BladePlane(source), beat?.camera ?? 1,
+                    beat?.releaseDelay ?? 0, source);
             }
             if (instance && PlayFeel(heavy ? instance.heavySwingFeedback : instance.swingFeedback, point)) return;
             if (instance) { instance.InitializeLegacy(); instance.Play(instance.whoosh, heavy ? .65f : 1.1f); }
         }
-        static bool PlayFeel(MMF_Player feedback, Vector3 point)
+        internal static Quaternion BladePlane(CharacterCombat source)
+        {
+            var blade = source.hitDetection;
+            if (blade && blade.bladeBase && blade.bladeTip)
+            {
+                Vector3 normal = Vector3.Cross(blade.bladeTip.position - blade.bladeBase.position, blade.VisualBladeMotion);
+                if (normal.sqrMagnitude > .0001f)
+                {
+                    normal.Normalize();
+                    if (Vector3.Dot(normal, source.transform.up) < 0) normal = -normal;
+                    normal = Vector3.RotateTowards(source.transform.up, normal, 75 * Mathf.Deg2Rad, 0);
+                    Vector3 forward = Vector3.ProjectOnPlane(source.transform.forward, normal);
+                    if (forward.sqrMagnitude > .001f) return Quaternion.LookRotation(forward, normal);
+                }
+            }
+            return source.transform.rotation;
+        }
+        static Vector3 StrikeDirection(CharacterCombat source, Vector3 fallback)
+        {
+            var blade = source ? source.hitDetection : null;
+            return source && source.IsAttacking && blade && blade.VisualBladeMotion.sqrMagnitude > .000001f
+                ? blade.VisualBladeMotion.normalized : fallback;
+        }
+        CombatVisualProfile.ComboBeat Beat(CharacterCombat source)
+        {
+            if (!visualProfile || !source || !source.IsAttacking || source.IsHeavyAttack || source.IsAirAttack
+                || !cameraRig || !cameraRig.player || source.gameObject != cameraRig.player.gameObject
+                || visualProfile.comboBeats == null || visualProfile.comboBeats.Length == 0) return null;
+            int count = source.weapon.LightAttackCount;
+            int beat = count <= 1 ? 1 : source.ComboIndex <= 0 ? 0 : source.ComboIndex == count - 1 ? 2 : 1;
+            return visualProfile.comboBeats[Mathf.Min(beat, visualProfile.comboBeats.Length - 1)];
+        }
+        static bool PlayFeel(MMF_Player feedback, Vector3 point, float stopMultiplier = 1,
+            bool impact = true, float stopDeadline = float.PositiveInfinity)
         {
             // MMF_Player disables its own Update while idle and re-enables on PlayFeedbacks.
             if (!feedback || !feedback.gameObject.activeInHierarchy) return false;
-            feedback.PlayFeedbacks(point, 1);
+            float previous = instance ? instance.feedbackStopMultiplier : 1;
+            bool previousImpact = instance && instance.feedbackImpactAllowed;
+            float previousDeadline = instance ? instance.feedbackStopDeadline : float.PositiveInfinity;
+            if (instance)
+            {
+                instance.feedbackStopMultiplier = stopMultiplier;
+                instance.feedbackImpactAllowed = previousImpact && impact;
+                instance.feedbackStopDeadline = Mathf.Min(previousDeadline, stopDeadline);
+            }
+            try { feedback.PlayFeedbacks(point, 1); }
+            finally
+            {
+                if (instance)
+                {
+                    instance.feedbackStopMultiplier = previous;
+                    instance.feedbackImpactAllowed = previousImpact;
+                    instance.feedbackStopDeadline = previousDeadline;
+                }
+            }
             return true;
         }
-        public static void Damage(CharacterCombat target, Vector3 point, float damage, bool critical, bool heavy, bool brokePosture, CharacterCombat attacker = null)
+        public static void Damage(CharacterCombat target, Vector3 point, float damage, bool critical, bool heavy, bool brokePosture,
+            CharacterCombat attacker = null, bool areaImpact = false)
         {
             if (!instance || damage <= 0) return;
             if (target.Health.IsDead) { if (!instance.deathFeedback) Emit(HitResult.Hit, point); return; }
-            if (brokePosture) return;
-            instance.Visual(critical || heavy ? CombatVisualEvent.HeavyHit : CombatVisualEvent.Hit, point,
-                attacker ? target.transform.position - attacker.transform.position : target.transform.forward);
+            if (brokePosture && !areaImpact) return;
+            var beat = instance.Beat(attacker);
+            bool finisher = beat != null && attacker.weapon.LightAttackCount > 1
+                && attacker.ComboIndex == attacker.weapon.LightAttackCount - 1;
+            bool mainAccent = instance.ClaimSwingAccent(attacker, critical || heavy || finisher ? 2 : 1, out float stopDeadline);
+            instance.Visual(areaImpact ? CombatVisualEvent.SlamHit : critical || heavy || finisher ? CombatVisualEvent.HeavyHit : CombatVisualEvent.Hit, point,
+                areaImpact ? Vector3.down : StrikeDirection(attacker, attacker ? target.transform.position - attacker.transform.position : target.transform.forward),
+                camera: mainAccent, size: beat?.impact ?? 1, cameraScale: beat?.camera ?? 1, releaseDelay: beat?.releaseDelay ?? 0);
             var feedback = critical ? instance.criticalFeedback : heavy ? instance.heavyHitFeedback : instance.hitFeedback;
-            if (!PlayFeel(feedback, point)) Emit(HitResult.Hit, point);
+            if (!PlayFeel(feedback, point, areaImpact ? 1.4f : beat?.hitStop ?? 1, mainAccent, stopDeadline))
+                Emit(HitResult.Hit, point);
         }
         public static void Defeated(Vector3 point, CharacterCombat attacker = null)
         {
             if (!instance) return;
-            instance.Visual(CombatVisualEvent.Defeat, point, attacker ? point - attacker.AimPoint : Vector3.forward);
-            PlayFeel(instance.deathFeedback, point);
+            Vector3 launch = attacker ? point - attacker.AimPoint : Vector3.forward;
+            launch.y = 0;
+            bool mainAccent = instance.ClaimSwingAccent(attacker, 4, out float stopDeadline);
+            instance.Visual(CombatVisualEvent.Defeat, point, StrikeDirection(attacker, launch),
+                camera: mainAccent, cinematicFocus: point + launch.normalized * 1.2f);
+            PlayFeel(instance.deathFeedback, point, impact: mainAccent, stopDeadline: stopDeadline);
         }
         public static void Slam(Vector3 point, float radius)
         {
             if (!instance) return;
+            float scale = instance.visualProfile ? instance.visualProfile.Evaluate(instance.CurrentSpectacleTier).x : 1;
+            // The ground shockwave follows the actual AoE radius, independently of player spectacle.
+            instance.Visual(CombatVisualEvent.SlamGround, point, Vector3.down, size: radius / (3 * Mathf.Max(.1f, scale)));
             if (instance.slamWave) { var main = instance.slamWave.main; main.startSize = radius * 2; }
             if (!PlayFeel(instance.slamFeedback, point + Vector3.up * .08f)) instance.Burst(point, new Color(.65f, .5f, .25f), 24);
         }
@@ -155,8 +257,9 @@ namespace SoloLeveling.Combat
         public static void PostureBreak(Vector3 point)
         {
             if (!instance) return;
-            instance.Visual(CombatVisualEvent.PostureBreak, point, Vector3.up);
-            if (PlayFeel(instance.postureFeedback, point)) return;
+            bool mainAccent = instance.ClaimSwingAccent(instance.contactSource, 3, out float stopDeadline);
+            instance.Visual(CombatVisualEvent.PostureBreak, point, Vector3.up, camera: mainAccent);
+            if (PlayFeel(instance.postureFeedback, point, impact: mainAccent, stopDeadline: stopDeadline)) return;
             instance.InitializeLegacy();
             instance.Burst(point, new Color(1, .25f, .08f), 40);
             instance.Play(instance.clang, .55f);
@@ -179,20 +282,28 @@ namespace SoloLeveling.Combat
         { if (instance) instance.PlayImpact(point, cameraShake, hitStop); }
         public void PlayImpact(Vector3 point, float cameraShake, float hitStop)
         {
+            if (!feedbackImpactAllowed) return;
             float distance = cameraRig && cameraRig.player ? Vector3.Distance(cameraRig.player.transform.position, point) : 0;
             float nearby = 1 - Mathf.InverseLerp(4, 18, distance);
             if (nearby <= 0) return;
             // Authored Feel still owns hit-stop. The visual profile supplies the directional
             // camera accent, avoiding a second shake layered over the same contact.
             if (cameraRig && !visualProfile) cameraRig.Shake(cameraShake * cameraImpactScale * nearby);
-            HitStop(hitStop * hitStopScale * nearby);
+            HitStop(hitStop * feedbackStopMultiplier * hitStopScale * nearby);
         }
         public static void DeathLanding(Vector3 point)
         {
             if (instance) instance.Visual(CombatVisualEvent.Landing, point, Vector3.forward, false);
         }
 
-        void Visual(CombatVisualEvent kind, Vector3 point, Vector3 direction, bool camera = true, float size = 1, Quaternion? swingPlane = null)
+        public static void WallImpact(Vector3 point, Vector3 normal)
+        {
+            if (instance) instance.Visual(CombatVisualEvent.WallImpact, point, -normal);
+        }
+
+        void Visual(CombatVisualEvent kind, Vector3 point, Vector3 direction, bool camera = true, float size = 1,
+            Quaternion? swingPlane = null, float cameraScale = 1, float releaseDelay = 0, CharacterCombat source = null,
+            Vector3? cinematicFocus = null)
         {
             if (!visualProfile || visualPool == null) return;
             var accent = visualProfile.Find(kind);
@@ -202,9 +313,9 @@ namespace SoloLeveling.Combat
             if (nearby <= 0) return;
             float power = CurrentSpectacleTier;
             Vector3 tier = visualProfile.Evaluate(power);
-            direction.y = 0;
             if (direction.sqrMagnitude < .001f) direction = cameraRig ? cameraRig.LookRotation * Vector3.forward : Vector3.forward;
-            Quaternion facing = Quaternion.LookRotation(direction.normalized);
+            Vector3 flatDirection = Vector3.ProjectOnPlane(direction, Vector3.up);
+            Quaternion facing = Quaternion.LookRotation(flatDirection.sqrMagnitude > .001f ? flatDirection.normalized : Vector3.forward);
             foreach (var layer in accent.layers)
             {
                 if (power < layer.minimumTier) continue;
@@ -217,33 +328,79 @@ namespace SoloLeveling.Combat
                 }
                 Quaternion orientation = layer.faceCamera && cameraRig ? cameraRig.transform.rotation : swingPlane ?? facing;
                 float reveal = layer.minimumTier > 0 ? Mathf.SmoothStep(.25f, 1, Mathf.InverseLerp(layer.minimumTier, layer.minimumTier + .35f, power)) : 1;
-                visualPool.Play(layer, anchor, layer.onGround ? Quaternion.identity : orientation, tier.x * size * reveal);
+                visualPool.Play(layer, anchor, layer.onGround ? Quaternion.identity : orientation, tier.x * size * reveal,
+                    releaseDelay, source);
             }
             if (camera && cameraRig)
             {
-                float intensity = tier.y * cameraImpactScale * nearby;
+                float intensity = tier.y * cameraImpactScale * nearby * cameraScale;
                 float side = Vector3.Dot(direction, cameraRig.LookRotation * Vector3.right) < 0 ? -1 : 1;
                 cameraRig.Impact(direction, accent.kick * intensity, accent.zoom * intensity,
-                    accent.roll * side * intensity, accent.duration);
+                    accent.roll * side * intensity, accent.duration,
+                    kind == CombatVisualEvent.Defeat ? cinematicFocus : null,
+                    kind == CombatVisualEvent.Defeat ? .1f : 0);
+                if (accent.shake > 0) cameraRig.Shake(accent.shake * intensity);
             }
         }
         void HitStop(float duration)
         {
+            duration = Mathf.Min(duration, feedbackStopDeadline - Time.unscaledTime);
             if (duration <= 0 || Time.timeScale <= 0) return;
+            LastHitStopDuration = Mathf.Min(.09f, duration);
             if (!stopped) { savedScale = Time.timeScale; stopped = true; }
-            stopUntil = Mathf.Max(stopUntil, Time.unscaledTime + Mathf.Min(.09f, duration));
+            stopUntil = Mathf.Max(stopUntil, Time.unscaledTime + LastHitStopDuration);
             Time.timeScale = Mathf.Min(Time.timeScale, .035f);
         }
         void Update()
         {
-            visualPool?.Tick();
             if (stopped && Time.unscaledTime >= stopUntil)
             { if (Time.timeScale > 0) Time.timeScale = savedScale; stopped = false; }
         }
+        void SyncLocomotionSequences()
+        {
+            if (!locomotionPlayer || !locomotionCombat) return;
+            seenMoveStart = locomotionPlayer.MovementStartSequence;
+            seenJump = locomotionPlayer.JumpSequence;
+            seenLanding = locomotionPlayer.LandingSequence;
+            seenDodge = locomotionCombat.DodgeSequence;
+        }
+        void TickLocomotion()
+        {
+            if (!locomotionPlayer || !locomotionCombat) return;
+            if (!locomotionPlayer.isActiveAndEnabled || locomotionPlayer.UIInputBlocked || locomotionCombat.Health.IsDead)
+            { SyncLocomotionSequences(); return; }
+            Vector3 point = locomotionPlayer.transform.position;
+            Vector3 direction = locomotionPlayer.AttackMovementIntent.sqrMagnitude > .001f
+                ? locomotionPlayer.AttackMovementIntent : locomotionPlayer.transform.forward;
+            // Movement feedback stays compact and independent of progression spectacle.
+            float tierScale = visualProfile ? visualProfile.Evaluate(CurrentSpectacleTier).x : 1;
+            float neutralScale = 1 / Mathf.Max(.1f, tierScale);
+            if (seenMoveStart != locomotionPlayer.MovementStartSequence && locomotionPlayer.Grounded
+                && Time.unscaledTime >= nextMovementPuff)
+            {
+                Visual(CombatVisualEvent.MoveStart, point, direction, false, neutralScale);
+                nextMovementPuff = Time.unscaledTime + .16f;
+            }
+            if (seenJump != locomotionPlayer.JumpSequence)
+                Visual(CombatVisualEvent.JumpTakeoff, point, direction, false, neutralScale);
+            if (seenLanding != locomotionPlayer.LandingSequence && locomotionPlayer.LastLandingSpeed > 3)
+            {
+                float force = Mathf.InverseLerp(4, 16, locomotionPlayer.LastLandingSpeed);
+                Visual(CombatVisualEvent.PlayerLanding, point, direction, false, neutralScale * Mathf.Lerp(.65f, 1.1f, force));
+                if (locomotionPlayer.LastLandingSpeed > 14 && cameraRig)
+                    cameraRig.Impact(Vector3.down, .015f * force, .3f * force, 0, .18f);
+            }
+            if (seenDodge != locomotionCombat.DodgeSequence && locomotionCombat.IsDodging)
+                Visual(CombatVisualEvent.DodgeBurst, point, locomotionCombat.DodgeWorldDirection, false,
+                    neutralScale, source: locomotionCombat);
+            SyncLocomotionSequences();
+        }
+        void LateUpdate() { TickLocomotion(); visualPool?.Tick(); }
         void OnDisable()
         {
             if (stopped && Time.timeScale > 0) Time.timeScale = savedScale;
             stopped = false;
+            contactSource = null; swingSource = null; swingPriority = 0; SwingAccentCount = 0;
             visualPool?.Clear();
             if (instance == this) instance = null;
         }

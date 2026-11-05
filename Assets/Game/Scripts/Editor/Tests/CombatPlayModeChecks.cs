@@ -65,7 +65,10 @@ namespace SoloLeveling.Combat.Editor
                 bool progression = SessionState.GetBool("CombatPrototype.Progression", false);
                 bool brainrots = SessionState.GetBool("CombatPrototype.Brainrots", false);
                 bool feel = SessionState.GetBool("CombatPrototype.Feel", false);
-                if (!brainrots && !feel && UnityEngine.SceneManagement.SceneManager.GetActiveScene().path == "Assets/Game/Scenes/ForestTest.unity")
+                bool enemyTactics = SessionState.GetBool("CombatPrototype.EnemyTactics", false);
+                bool flow = SessionState.GetBool("CombatPrototype.Flow", false);
+                bool locomotion = SessionState.GetBool("CombatPrototype.Locomotion", false);
+                if (!brainrots && !feel && !enemyTactics && !flow && !locomotion && UnityEngine.SceneManagement.SceneManager.GetActiveScene().path == "Assets/Game/Scenes/ForestTest.unity")
                 {
                     // Legacy weapon/contact suites keep their isolated training target in runtime only.
                     var forestSpawner = Object.FindFirstObjectByType<BrainrotSpawner>();
@@ -73,7 +76,7 @@ namespace SoloLeveling.Combat.Editor
                     var training = Object.FindObjectsByType<EnemyAI>(FindObjectsInactive.Include, FindObjectsSortMode.None).FirstOrDefault();
                     if (training) training.gameObject.SetActive(true);
                 }
-                activeReportPath = feel ? "Library/CombatFeel.tests.txt" : brainrots ? "Library/CombatBrainrots.tests.txt" : progression ? "Library/CombatProgression.tests.txt" : forgiveness ? "Library/CombatForgiveness.tests.txt" : contacts ? "Library/CombatContacts.tests.txt" : movesets ? "Library/CombatMovesets.tests.txt" : SessionState.GetBool("CombatPrototype.ForestWeapons", false) ? "Library/CombatWeapons.forest-tests.txt" : ReportPath;
+                activeReportPath = locomotion ? "Library/CombatLocomotion.tests.txt" : flow ? "Library/CombatFlow.tests.txt" : enemyTactics ? "Library/CombatEnemyTactics.tests.txt" : feel ? "Library/CombatFeel.tests.txt" : brainrots ? "Library/CombatBrainrots.tests.txt" : progression ? "Library/CombatProgression.tests.txt" : forgiveness ? "Library/CombatForgiveness.tests.txt" : contacts ? "Library/CombatContacts.tests.txt" : movesets ? "Library/CombatMovesets.tests.txt" : SessionState.GetBool("CombatPrototype.ForestWeapons", false) ? "Library/CombatWeapons.forest-tests.txt" : ReportPath;
                 report = new StringBuilder("CombatTest: actual Play Mode checks\n");
                 runtimeError = null; deadline = EditorApplication.timeSinceStartup + 240; waitUntil = 0; lastFrame = -1;
                 savedBackground = Application.runInBackground; Application.runInBackground = true;
@@ -83,7 +86,10 @@ namespace SoloLeveling.Combat.Editor
                 InputSystem.settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
                 InputSystem.settings.editorInputBehaviorInPlayMode = InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
                 Application.logMessageReceived += Log;
-                routine = feel ? FeelChecks() : brainrots ? BrainrotChecks() : progression ? ProgressionOnly() : forgiveness ? Forgiveness() : contacts ? Contacts() : movesets ? Movesets() : SessionState.GetBool("CombatPrototype.ForestWeapons", false) ? ForestWeapons() : Checks();
+                routine = locomotion ? LocomotionChecks() : flow ? CombatFlowChecks() : enemyTactics ? EnemyTacticsChecks() : feel ? FeelChecks() : brainrots ? BrainrotChecks() : progression ? ProgressionOnly() : forgiveness ? Forgiveness() : contacts ? Contacts() : movesets ? Movesets() : SessionState.GetBool("CombatPrototype.ForestWeapons", false) ? ForestWeapons() : Checks();
+                SessionState.SetBool("CombatPrototype.Locomotion", false);
+                SessionState.SetBool("CombatPrototype.Flow", false);
+                SessionState.SetBool("CombatPrototype.EnemyTactics", false);
                 SessionState.SetBool("CombatPrototype.Feel", false);
                 SessionState.SetBool("CombatPrototype.Brainrots", false);
                 SessionState.SetBool("CombatPrototype.Progression", false);

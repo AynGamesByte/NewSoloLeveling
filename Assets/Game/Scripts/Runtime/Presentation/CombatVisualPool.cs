@@ -10,8 +10,12 @@ namespace SoloLeveling.Combat
         {
             public GameObject root;
             public ParticleSystem[] particles;
+            public TrailRenderer[] trails;
             public float starts, ends;
             public bool busy, playing;
+            public CharacterCombat follow;
+            public CombatVisualProfile.Layer layer;
+            public float followUntil;
         }
         readonly Dictionary<GameObject, Slot[]> pools = new Dictionary<GameObject, Slot[]>();
         readonly Transform parent;
@@ -40,15 +44,18 @@ namespace SoloLeveling.Combat
                     {
                         var root = Object.Instantiate(layer.prefab, parent);
                         var particles = root.GetComponentsInChildren<ParticleSystem>(true);
+                        var trails = root.GetComponentsInChildren<TrailRenderer>(true);
                         foreach (var ps in particles) ps.Stop(false, ParticleSystemStopBehavior.StopEmittingAndClear);
+                        foreach (var trail in trails) { trail.emitting = false; trail.Clear(); }
                         root.SetActive(false);
-                        slots[i] = new Slot { root = root, particles = particles };
+                        slots[i] = new Slot { root = root, particles = particles, trails = trails };
                     }
                     pools.Add(layer.prefab, slots); Capacity += slots.Length;
                 }
         }
 
-        public void Play(CombatVisualProfile.Layer layer, Vector3 point, Quaternion orientation, float scale)
+        public void Play(CombatVisualProfile.Layer layer, Vector3 point, Quaternion orientation, float scale,
+            float releaseDelay = 0, CharacterCombat source = null)
         {
             if (!layer.prefab || !pools.TryGetValue(layer.prefab, out var slots)) return;
             Slot slot = slots[0];
@@ -61,15 +68,19 @@ namespace SoloLeveling.Combat
             slot.root.transform.SetPositionAndRotation(point + orientation * layer.offset,
                 orientation * Quaternion.Euler(layer.rotation));
             slot.root.transform.localScale = Vector3.one * Mathf.Clamp(scale * layer.size, .05f, 6);
-            slot.starts = Time.unscaledTime + Mathf.Max(0, layer.delay);
+            slot.starts = Time.unscaledTime + Mathf.Max(0, layer.delay + (layer.delay > 0 ? releaseDelay : 0));
             slot.ends = slot.starts + Mathf.Clamp(layer.lifetime, .05f, 3);
             slot.busy = true;
+            slot.layer = layer;
+            slot.follow = layer.followBladeDuration > 0 || layer.followActorDuration > 0 ? source : null;
+            slot.followUntil = slot.starts + Mathf.Max(layer.followBladeDuration, layer.followActorDuration);
             if (layer.delay <= 0) Start(slot);
         }
 
         static void Start(Slot slot)
         {
             slot.root.SetActive(true);
+            foreach (var trail in slot.trails) { trail.Clear(); trail.emitting = true; }
             foreach (var ps in slot.particles) ps.Play(false);
             slot.playing = true;
         }
@@ -83,6 +94,28 @@ namespace SoloLeveling.Combat
                 {
                     if (!slot.busy) continue;
                     if (now >= slot.ends) { Clear(slot); continue; }
+                    if (slot.follow && slot.layer.followActorDuration > 0 && now < slot.followUntil
+                        && slot.follow.IsDodging && !slot.follow.Health.IsDead)
+                    {
+                        slot.root.transform.position = slot.follow.transform.position
+                            + slot.root.transform.rotation * slot.layer.offset;
+                    }
+                    else if (slot.follow && slot.layer.followActorDuration <= 0 && now < slot.followUntil && slot.follow.IsAttacking && slot.follow.hitDetection)
+                    {
+                        var blade = slot.follow.hitDetection;
+                        if (blade.bladeBase && blade.bladeTip)
+                        {
+                            Quaternion plane = CombatFeedback.BladePlane(slot.follow);
+                            slot.root.transform.SetPositionAndRotation((blade.bladeBase.position + blade.bladeTip.position) * .5f
+                                + plane * slot.layer.offset, Quaternion.Slerp(slot.root.transform.rotation,
+                                    plane * Quaternion.Euler(slot.layer.rotation), 1 - Mathf.Exp(-65 * Time.unscaledDeltaTime)));
+                        }
+                    }
+                    else
+                    {
+                        slot.follow = null;
+                        foreach (var trail in slot.trails) trail.emitting = false;
+                    }
                     if (!slot.playing && now >= slot.starts) Start(slot);
                     ActiveCount++;
                 }
@@ -92,8 +125,10 @@ namespace SoloLeveling.Combat
         {
             if (slot.playing)
                 foreach (var ps in slot.particles) ps.Stop(false, ParticleSystemStopBehavior.StopEmittingAndClear);
+            foreach (var trail in slot.trails) { trail.emitting = false; trail.Clear(); }
             slot.root.SetActive(false);
             slot.busy = slot.playing = false;
+            slot.follow = null; slot.layer = null;
         }
 
         public void Clear()

@@ -31,20 +31,61 @@ MonoBehaviour:
     postureDamage: 12
     forwardTravel: 0.25
     areaRadius: 0
+    uninterruptible: 0
     telegraphColor: {r: 1, g: 0.72, b: 0.22, a: 1}
-  lightCombo: []
+  lightCombo:
+  - clip: {fileID: 7400000, guid: a26d06e52a2562246979dd4fd37abb64, type: 2}
+    animatorState: RightAttack
+    playbackSpeed: 1
+    activeStart: 0.42
+    activeEnd: 0.57
+    comboInputFrom: 0
+    comboAcceptFrom: 0.9
+    healthDamage: 5
+    postureDamage: 12
+    forwardTravel: 0.25
+    areaRadius: 0
+    uninterruptible: 0
+    telegraphColor: {r: 1, g: 0.72, b: 0.22, a: 1}
+  - clip: {fileID: 7400000, guid: b523f51f096cec542a65842417027335, type: 2}
+    animatorState: LeftAttack
+    playbackSpeed: 1
+    activeStart: 0.42
+    activeEnd: 0.57
+    comboInputFrom: 0
+    comboAcceptFrom: 0.9
+    healthDamage: 5
+    postureDamage: 12
+    forwardTravel: 0.25
+    areaRadius: 0
+    uninterruptible: 0
+    telegraphColor: {r: 1, g: 0.72, b: 0.22, a: 1}
+  - clip: {fileID: 7400000, guid: d9cea79d8a5bd3142958e8d6a493bcf3, type: 2}
+    animatorState: AirAttack
+    playbackSpeed: 1
+    activeStart: 0.64
+    activeEnd: 0.71
+    comboInputFrom: 0
+    comboAcceptFrom: 0.9
+    healthDamage: 5
+    postureDamage: 12
+    forwardTravel: 1.4
+    areaRadius: 0
+    uninterruptible: 0
+    telegraphColor: {r: 1, g: 0.72, b: 0.22, a: 1}
   heavy:
     clip: {fileID: 7400000, guid: 52d4073d5b46a864c925bf8c42b8cad4, type: 2}
     animatorState: HeavyAttack
     playbackSpeed: 1
-    activeStart: 0.72
-    activeEnd: 0.755
+    activeStart: 0.7
+    activeEnd: 0.74
     comboInputFrom: 0
-    comboAcceptFrom: 0.93
+    comboAcceptFrom: 0.94
     healthDamage: 10
     postureDamage: 22
     forwardTravel: 0
     areaRadius: 3
+    uninterruptible: 1
     telegraphColor: {r: 1, g: 0.25, b: 0.05, a: 1}
   airLight:
     clip: {fileID: 0}
@@ -58,6 +99,7 @@ MonoBehaviour:
     postureDamage: 24
     forwardTravel: 0.35
     areaRadius: 0
+    uninterruptible: 0
     telegraphColor: {r: 1, g: 0.72, b: 0.22, a: 1}
   airHeavy:
     clip: {fileID: 0}
@@ -71,17 +113,18 @@ MonoBehaviour:
     postureDamage: 24
     forwardTravel: 0.35
     areaRadius: 0
+    uninterruptible: 0
     telegraphColor: {r: 1, g: 0.72, b: 0.22, a: 1}
   dodge:
-    forward: {fileID: 0}
-    backward: {fileID: 0}
-    left: {fileID: 0}
-    right: {fileID: 0}
-    duration: 0.42
-    distance: 3.4
-    cooldown: 0.62
-    invulnerableStart: 0.08
-    invulnerableEnd: 0.64
+    forward: {fileID: 7400000, guid: 0b56ad757adea174b980000a2bed78e9, type: 2}
+    backward: {fileID: 7400000, guid: 2c5fe72856a33094197d4d9146478006, type: 2}
+    left: {fileID: 7400000, guid: a95c441452a608148b1a429bd83d6321, type: 2}
+    right: {fileID: 7400000, guid: 63a1630062067e04fbcc7c4da39c1d59, type: 2}
+    duration: 0.26
+    distance: 1.4
+    cooldown: 3.2
+    invulnerableStart: 0.12
+    invulnerableEnd: 0.65
   blockChipFraction: 0
   deflectPostureDamage: 38
   guardHalfAngle: 65

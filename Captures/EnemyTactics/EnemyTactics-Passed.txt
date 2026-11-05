@@ -1,0 +1,33 @@
+CombatTest: actual Play Mode checks
+PASS: All70 enemies author faster cadence, four normal variants, dodges and armored AoE
+PASS: Attack variant 0 starts its real Animator state
+PASS: Attack variant 0 has a harmless readable windup
+PASS: Attack variant 0 damages once through actual contact sampling
+PASS: Attack variant 1 starts its real Animator state
+PASS: Attack variant 1 has a harmless readable windup
+PASS: Attack variant 1 damages once through actual contact sampling
+PASS: Attack variant 2 starts its real Animator state
+PASS: Attack variant 2 has a harmless readable windup
+PASS: Attack variant 2 damages once through actual contact sampling
+PASS: Attack variant 3 starts its real Animator state
+PASS: Attack variant 3 has a harmless readable windup
+PASS: Attack variant 3 damages once through actual contact sampling
+PASS: Right and left attacks visibly prepare on opposite sides
+PASS: AoE enters the protected attack timeline
+PASS: AoE takes damage but cannot be canceled, flinched or physically pushed by an ordinary hit
+PASS: Posture break does not replace the protected AoE animation
+PASS: AoE has a clear top hang before its damaging back-first drop
+PASS: Protected AoE still damages exactly once at the actual landing window
+PASS: An accumulated posture break becomes effective after the AoE finishes
+PASS: Escaping the marked radius avoids AoE damage and hitstop
+PASS: Nearby AoE miss gives a small camera accent while actual damage gives a much stronger one
+PASS: A real-timeline parry protects the player without canceling the armored slam
+PASS: Fatal damage still cancels an armored AoE
+PASS: Enemy can let an incoming swing pass without attempting a dodge
+PASS: A delayed reactive dodge uses actual controlled movement and dodge animation
+PASS: Reactive dodge cooldown prevents evading every subsequent player swing
+PASS: Active enemy starts at least three attacks in six seconds at close range
+PASS: AI mixes actual attack states without repeating the previous ordinary attack
+PASS: Aerial AI sequence retreats through a real dodge then jumps and dives with variant three
+RESULT: PASS
+All checks passed.

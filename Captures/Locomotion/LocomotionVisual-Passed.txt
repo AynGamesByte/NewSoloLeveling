@@ -1,0 +1,33 @@
+CombatTest: actual Play Mode checks
+PASS: First movement update reaches requested sprint speed without acceleration delay
+PASS: A 180-degree reversal immediately moves in the new direction without old momentum
+PASS: Free movement heading turns immediately with input
+PASS: A 90-degree turn retains no previous-axis sliding
+PASS: Releasing movement stops horizontal translation in the same update
+PASS: Diagonal input cannot exceed requested movement speed
+PASS: Real keyboard sprint reports the controller's resolved movement
+PASS: Sprint adds a player-only body pose
+PASS: Sprint camera adds bounded lens/distance/lead accents
+PASS: Movement presentation does not turn the input camera heading
+PASS: Combat FOV punch composes with the current sprint lens
+PASS: Impact recovery returns to the current sprint FOV
+PASS: Releasing real keyboard input clears actor movement and camera lead
+PASS: Stopping restores the neutral lens without FOV drift
+PASS: A blocked controller stops the run animation instead of running against a wall
+PASS: A fresh jump produces one takeoff and one actual landing
+PASS: Jump retains the intended apex height
+PASS: The descent is faster than ascent while preserving jump responsiveness
+PASS: Actual landing emits a compact purchased contact accent
+PASS: Directional dodge starts once with its existing authored parameters
+PASS: An early dodge press cannot auto-queue an attack
+PASS: Dodge reuses two pooled purchased ribbons with actual moving trail vertices
+PASS: A fresh late dodge press is buffered without shortening the dodge
+PASS: Dodge completion consumes exactly one buffered attack
+PASS: Locomotion deformation never leaks into damaging attack frames
+PASS: Presentation and buffering preserve dodge duration, distance and invulnerability settings
+PASS: Opening UI clears a pending dodge follow-up
+PASS: A UI-canceled dodge buffer never starts an attack later
+PASS: Pooled dodge ribbons stop emitting and clear on recycling
+PASS: Movement feedback returns the bounded pool and time scale to idle
+RESULT: PASS
+All checks passed.

@@ -25,7 +25,7 @@ namespace SoloLeveling.Combat
             if (active)
             {
                 combat.Animation.TryAttackTime(out time);
-                active = time <= combat.CurrentAttack.activeEnd + .07f;
+                active = time <= combat.CurrentAttack.activeEnd;
             }
             if (active != wasVisible)
             {
@@ -39,9 +39,13 @@ namespace SoloLeveling.Combat
             dangerArea.localScale = Vector3.one * radius;
             progressArea.localScale = Vector3.one * (radius * Mathf.Lerp(.05f, 1, progress));
             Color color = Color.Lerp(new Color(1, .5f, .07f, .38f), new Color(1, .08f, .025f, .7f), progress);
+            float release = Mathf.InverseLerp(combat.CurrentAttack.activeStart - .12f, combat.CurrentAttack.activeStart, time);
+            color.a = Mathf.Lerp(color.a, .78f + .08f * Mathf.Sin(Time.time * 28), release);
+            float fade = 1 - Mathf.InverseLerp(combat.CurrentAttack.activeStart, combat.CurrentAttack.activeEnd, time);
+            color.a *= fade;
             colors.SetColor(BaseColor, color);
             dangerRenderer.SetPropertyBlock(colors);
-            colors.SetColor(BaseColor, new Color(1, .2f, .035f, .16f + progress * .25f));
+            colors.SetColor(BaseColor, new Color(1, .2f, .035f, (.16f + progress * .25f) * fade * fade));
             progressRenderer.SetPropertyBlock(colors);
         }
 

@@ -13,10 +13,12 @@ namespace SoloLeveling.Combat
         [Min(0)] public float maxGroundDrop = .5f;
         public LayerMask environmentMask = 1 << 10;
 
-        public bool IsActive => active && isActiveAndEnabled && controller && controller.enabled && health && !health.IsDead;
+        public bool IsActive => active && isActiveAndEnabled && controller && controller.enabled && health && !health.IsDead
+            && (!combat || !combat.HasAttackArmor);
 
         CharacterController controller;
         Health health;
+        CharacterCombat combat;
         Vector3 direction, observedPosition;
         float travelDistance, appliedDistance, elapsed;
         bool active;
@@ -25,6 +27,7 @@ namespace SoloLeveling.Combat
         {
             controller = GetComponent<CharacterController>();
             health = GetComponent<Health>();
+            combat = GetComponent<CharacterCombat>();
             health.Died += ResetRecoil;
         }
 
@@ -36,6 +39,7 @@ namespace SoloLeveling.Combat
         public void Kick(Vector3 awayFromAttacker, float intensity = 1)
         {
             if (!isActiveAndEnabled || !controller || !controller.enabled || !health || health.IsDead ||
+                (combat && combat.HasAttackArmor) ||
                 !Finite(intensity) || intensity <= 0 || !Finite(awayFromAttacker.x) || !Finite(awayFromAttacker.z)) return;
             awayFromAttacker.y = 0;
             if (awayFromAttacker.sqrMagnitude < .00001f) return;

@@ -249,7 +249,8 @@ namespace SoloLeveling.Combat.Editor
                 yield return .2f; slams=global.slamFeedback.PlayCount; enemy.TryAttack(true);
                 while(enemy.IsAttacking&&global.slamFeedback.PlayCount==slams) yield return null;
                 until=Time.unscaledTime+.03f; while(Time.unscaledTime<until) yield return null;
-                Check(global.slamWave.particleCount>0 && global.slamWave.GetComponent<Renderer>().isVisible,
+                Check(purchased.Cast<Transform>().Where(t => t.name.StartsWith("Landing Wave"))
+                    .SelectMany(t => t.GetComponentsInChildren<ParticleSystem>()).Any(p => p.particleCount > 0 && p.GetComponent<Renderer>().isVisible),
                     "AoE landing ring remains alive and visible on the forest ground");
                 ScreenCapture.CaptureScreenshot("Captures/CombatVisualSlice/Slam_PlayMode.png");
                 while(enemy.IsAttacking) yield return null;
@@ -384,6 +385,10 @@ namespace SoloLeveling.Combat.Editor
                 yield return 1f;
                 Check(global.ActiveVisuals == 0 && global.VisualCapacity == poolCapacity,
                     "Unlocked high-power layers return to the same fixed pool without creating impact objects");
+                if (actorObject) Object.Destroy(actorObject); actorObject = null; yield return null;
+                var polish = MotionPolishChecks(player, global, camera, prefab);
+                try { while (polish.MoveNext()) yield return polish.Current; }
+                finally { (polish as IDisposable)?.Dispose(); }
             }
             finally
             {
@@ -392,6 +397,116 @@ namespace SoloLeveling.Combat.Editor
                 camera.transform.SetPositionAndRotation(cameraPosition,cameraRotation); camera.enabled=cameraBefore;
                 ui.prompt.gameObject.SetActive(promptBefore);
                 input.enabled=true; spawner.enabled=true;
+            }
+        }
+
+        static IEnumerator MotionPolishChecks(CharacterCombat player, CombatFeedback feedback, CameraController camera, GameObject prefab)
+        {
+            var actor = Object.Instantiate(prefab, new Vector3(5, .04f, 34), Quaternion.Euler(0, 180, 0));
+            var brainrot = actor.GetComponent<BrainrotEnemy>(); brainrot.enabled = false; brainrot.ApplyLevel(40);
+            var enemy = brainrot.Combat;
+            var animation = player.Animation;
+            bool accentsBefore = animation.playerAttackAccents;
+            GameObject wall = null;
+            try
+            {
+                player.Respawn();
+                Place(player, new Vector3(5, .04f, 29), Quaternion.identity);
+                camera.enabled = false;
+                camera.transform.SetPositionAndRotation(new Vector3(9, 3.1f, 25),
+                    Quaternion.LookRotation(new Vector3(5, 1.1f, 29.5f) - new Vector3(9, 3.1f, 25)));
+                yield return .15f;
+                animation.playerAttackAccents = true;
+                player.TryAttack(false);
+                while (player.IsAttacking && player.AttackNormalizedTime < player.weapon.light.activeStart * .4f) yield return null;
+                ScreenCapture.CaptureScreenshot("Captures/CombatVisualSlice/Motion_Anticipation.png"); yield return null;
+                var torso = animation.animator.transform.Find("__r15_Armature/HumanoidRootPart/LowerTorso/UpperTorso");
+                Quaternion coiled = torso.localRotation;
+                Vector3 root = player.transform.position;
+                animation.playerAttackAccents = false; animation.animator.Update(0);
+                Check(Quaternion.Angle(coiled, torso.localRotation) > 2 && Vector3.Distance(root, player.transform.position) < .001f,
+                    "Player windup visibly coils the torso while leaving the actor root fixed");
+                animation.playerAttackAccents = true;
+                while (player.IsAttacking && player.AttackNormalizedTime < player.weapon.light.activeStart + .02f) yield return null;
+                Vector3 tip = player.hitDetection.bladeTip.position, bladeBase = player.hitDetection.bladeBase.position;
+                animation.playerAttackAccents = false; animation.animator.Update(0);
+                Check(Vector3.Distance(tip, player.hitDetection.bladeTip.position) < .003f
+                    && Vector3.Distance(bladeBase, player.hitDetection.bladeBase.position) < .003f,
+                    "Active contact markers match the untouched Animator pose when presentation accents are toggled");
+                animation.playerAttackAccents = true;
+                var pool = feedback.transform.Find("Purchased VFX Pool");
+                var arc = pool.Cast<Transform>().FirstOrDefault(t => t.gameObject.activeSelf && t.name.StartsWith("Azure Slash"));
+                Check(arc && Vector3.Distance(arc.position, (tip + bladeBase) * .5f) < .18f,
+                    "Purchased slash starts at the real blade rather than a detached screen anchor");
+                float until = Time.unscaledTime + .09f; while (Time.unscaledTime < until) yield return null;
+                Vector3 released = arc.position;
+                yield return .035f;
+                Check(Vector3.Distance(released, arc.position) < .001f,
+                    "Blade-following slash detaches into world space after its short follow-through");
+                while (player.IsAttacking)
+                {
+                    if (player.Phase == AttackPhase.Recovery && player.AttackNormalizedTime > player.weapon.light.activeEnd + .04f)
+                    { ScreenCapture.CaptureScreenshot("Captures/CombatVisualSlice/Motion_FollowThrough.png"); break; }
+                    yield return null;
+                }
+                while (player.IsAttacking) yield return null;
+                yield return .2f;
+                enemy.Respawn(); player.Respawn();
+                Place(player, new Vector3(5, .04f, 29), Quaternion.identity);
+                Place(enemy, new Vector3(5, .04f, 30.7f), Quaternion.Euler(0, 180, 0));
+                yield return .15f;
+                int count = player.weapon.LightAttackCount, queued = -1;
+                var stops = new float[count];
+                float hp = enemy.Health.Current;
+                player.TryAttack(false);
+                while (player.IsAttacking)
+                {
+                    int step = player.ComboIndex;
+                    if (enemy.Health.Current < hp) { stops[step] = feedback.LastHitStopDuration; hp = enemy.Health.Current; }
+                    if (step < count - 1 && queued != step && player.AttackNormalizedTime > .5f)
+                    { player.TryAttack(false); queued = step; }
+                    yield return null;
+                }
+                Check(stops[0] > 0 && stops[count - 1] > stops[0] * 1.25f,
+                    "Real buffered light combo has a sharper first hit and a longer final contact pause");
+                yield return .5f;
+                camera.enabled = true; yield return .5f;
+                Vector3 rest = camera.transform.position; Quaternion basis = camera.LookRotation;
+                camera.Impact(basis * Vector3.right, .15f, 2, 0, .3f); yield return null;
+                Check((Quaternion.Inverse(basis) * (camera.transform.position - rest)).x > .015f,
+                    "Side strike produces a directional camera kick across the screen");
+                yield return .35f;
+                rest = camera.transform.position;
+                camera.Impact(basis * Vector3.down, .15f, 2, 0, .3f); yield return null;
+                Check((Quaternion.Inverse(basis) * (camera.transform.position - rest)).y < -.015f
+                    && Quaternion.Angle(basis, camera.LookRotation) < .01f,
+                    "Downward strike kicks the camera down without rotating the input basis");
+                yield return .35f;
+                player.Respawn(); enemy.Respawn();
+                Place(player, new Vector3(5, .04f, 29), Quaternion.identity);
+                Place(enemy, new Vector3(5, .04f, 30.7f), Quaternion.Euler(0, 180, 0));
+                wall = GameObject.CreatePrimitive(PrimitiveType.Cube); wall.name = "Temporary visual contact wall"; wall.layer = 10;
+                wall.transform.position = new Vector3(5, 1, 32.2f); wall.transform.localScale = new Vector3(3, 3, .2f);
+                Physics.SyncTransforms(); yield return .2f;
+                Vector3 corpseRoot = enemy.transform.position;
+                enemy.ReceiveHit(player, new AttackDefinition { healthDamage = 99999, postureDamage = 0 }, enemy.AimPoint);
+                yield return .56f;
+                int wallBursts = pool.Cast<Transform>().Count(t => t.gameObject.activeSelf && t.name.StartsWith("Wall Dust"));
+                Check(wallBursts == 1 && Vector3.Distance(corpseRoot, enemy.transform.position) < .001f,
+                    "Existing wall-limited death flight emits one purchased wall puff without altering enemy motion");
+                ScreenCapture.CaptureScreenshot("Captures/CombatVisualSlice/Motion_WallContact.png");
+                yield return .15f;
+                Check(pool.Cast<Transform>().Any(t => t.gameObject.activeSelf && t.name.StartsWith("Landing Dust"))
+                    && pool.Cast<Transform>().Any(t => t.gameObject.activeSelf && t.name.StartsWith("Ground Scuff")),
+                    "Landing layers add purchased dust and a short ground crack mark");
+                ScreenCapture.CaptureScreenshot("Captures/CombatVisualSlice/Motion_GroundContact.png");
+                yield return 1.1f;
+                Check(feedback.ActiveVisuals == 0, "Motion/contact additions leave every visual pool idle after completion");
+            }
+            finally
+            {
+                animation.playerAttackAccents = accentsBefore;
+                if (actor) Object.Destroy(actor); if (wall) Object.Destroy(wall);
             }
         }
     }

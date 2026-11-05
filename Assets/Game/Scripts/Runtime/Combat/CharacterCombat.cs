@@ -36,6 +36,15 @@ namespace SoloLeveling.Combat
         [Min(1)] public float brokenDamageMultiplier = 1;
         [Tooltip("Ordinary hit interruption. Zero grants resistance to click-stun; deflections still interrupt.")]
         [Min(0)] public float normalHitStaggerDuration = .26f;
+        [Header("Player attack flow")]
+        public bool attackAssist = true;
+        [Min(0)] public float assistRange = 3;
+        [Range(0, 1)] public float assistMaxTravel = .65f;
+        [Min(.5f)] public float assistStopDistance = 1.8f;
+        [Range(0, 45)] public float assistMaxTurn = 22;
+        [Min(0)] public float killContinuationWindow = .8f;
+        [Min(0)] public float parryFollowupWindow = .55f;
+        [Range(0, .15f)] public float dodgeAttackBuffer = .1f;
         public Health Health { get; private set; }
         public Posture Posture { get; private set; }
         public CombatAnimationController Animation { get; private set; }
@@ -51,11 +60,22 @@ namespace SoloLeveling.Combat
         public float AttackNormalizedTime { get; private set; }
         public float EffectiveAttackSpeed => weapon ? weapon.baseAttackSpeed * weapon.StrengthSpeed(Strength) * Mathf.Max(.05f, attackSpeedMultiplier) : 1;
         public bool IsAttacking => CurrentAttack != null;
+        public uint AttackSequence { get; private set; }
+        public uint LastCompletedAttackSequence { get; private set; }
+        public CharacterCombat AssistedTarget => assistTarget;
+        public float PlannedAssistTravel => assistTravel;
+        public float AssistTravelled { get; private set; }
+        public bool ParryFollowupReady => player && Time.time <= parryFollowupUntil;
+        public bool IsParryFollowup { get; private set; }
+        public bool HasAttackArmor => IsAttacking && CurrentAttack.uninterruptible && !Health.IsDead;
         public int ComboIndex { get; private set; } = -1;
         public bool IsAirAttack { get; private set; }
         public bool IsHeavyAttack { get; private set; }
         public bool HasBufferedAttack => bufferPending;
         public bool IsDodging { get; private set; }
+        public uint DodgeSequence { get; private set; }
+        public Vector3 DodgeWorldDirection => dodgeDirection;
+        public bool HasBufferedDodgeAttack => dodgeAttackPending;
         public DodgeDirection CurrentDodgeDirection { get; private set; }
         public float DodgeNormalizedTime => IsDodging ? Mathf.Clamp01((Time.time - dodgeStarted) / dodgeDuration) : 0;
         public bool IsDodgeInvulnerable => IsDodging && DodgeNormalizedTime >= dodgeInvulnerableStart && DodgeNormalizedTime <= dodgeInvulnerableEnd;
@@ -65,16 +85,21 @@ namespace SoloLeveling.Combat
         public bool DeflectReady => IsGuarding && Time.time <= deflectUntil;
         public float LastDeflectTime { get; private set; } = -100;
         public string LastResult { get; private set; } = "Ready";
-        public string State => Health.IsDead ? "Dead / respawning" : Posture.IsBroken ? "POSTURE BROKEN" : IsStaggered ? "Stagger" : IsDodging ? "Dodge " + CurrentDodgeDirection : IsAttacking ? CurrentAttack.animatorState : DeflectReady ? "Deflect window" : IsGuarding ? "Guard" : "Ready";
+        public string State => Health.IsDead ? "Dead / respawning" : HasAttackArmor ? "UNSTOPPABLE SLAM" : Posture.IsBroken ? "POSTURE BROKEN" : IsStaggered ? "Stagger" : IsDodging ? "Dodge " + CurrentDodgeDirection : IsAttacking ? CurrentAttack.animatorState : DeflectReady ? "Deflect window" : IsGuarding ? "Guard" : "Ready";
         public float MovementScale => !CanAct || IsDodging ? 0 : IsAttacking ? (Phase == AttackPhase.Recovery ? .28f : .08f) : IsGuarding ? .4f : 1;
         bool guardHeld;
         float deflectUntil = -100, nextDeflect = -100, guardReleased = -100;
         float staggerUntil, reactionUntil, respawnAt, bufferUntil;
         bool bufferedHeavy, bufferPending;
+        bool dodgeAttackPending, dodgeBufferedHeavy;
         bool playedSwingSound;
         float previousNormalized;
         CharacterController controller;
         BrainrotKnockback recoil;
+        PlayerController player;
+        CharacterCombat assistTarget, assistLock, parryTarget;
+        Vector3 assistDirection;
+        float assistTravel, assistProgress, killContinuationUntil = -100, parryFollowupUntil = -100;
         bool airAttackSpent;
         Vector3 dodgeDirection;
         float dodgeStarted, dodgeDuration, dodgeDistance, dodgePreviousTravel, nextDodge;
@@ -91,11 +116,12 @@ namespace SoloLeveling.Combat
             Feel = GetComponent<CombatFeelTarget>();
             controller = GetComponent<CharacterController>();
             recoil = GetComponent<BrainrotKnockback>();
+            player = GetComponent<PlayerController>();
             spawnPosition = transform.position; spawnRotation = transform.rotation;
             Health.Died += OnDeath; Posture.Broken += OnBroken; Posture.Recovered += OnRecovered;
         }
         void OnEnable() { if (!All.Contains(this)) All.Add(this); }
-        void OnDisable() { All.Remove(this); }
+        void OnDisable() { All.Remove(this); ClearPlayerFlow(); }
         void OnDestroy()
         {
             if (Health) Health.Died -= OnDeath;
@@ -123,12 +149,20 @@ namespace SoloLeveling.Combat
                 float travelDodge = 1 - (1 - tDodge) * (1 - tDodge);
                 controller.Move(dodgeDirection * ((travelDodge - dodgePreviousTravel) * dodgeDistance));
                 dodgePreviousTravel = travelDodge;
-                if (tDodge >= 1) { IsDodging = false; Animation.Resume(); }
+                if (tDodge >= 1)
+                {
+                    IsDodging = false; Animation.Resume();
+                    bool followup = dodgeAttackPending, heavy = dodgeBufferedHeavy;
+                    dodgeAttackPending = false;
+                    if (followup && player && player.isActiveAndEnabled && !player.UIInputBlocked && CanAct && !guardHeld)
+                        TryAttack(heavy, player.Airborne);
+                }
                 return;
             }
             if (!IsAttacking || !Animation.TryAttackTime(out float t)) return;
             AttackNormalizedTime = t;
             Phase = t < CurrentAttack.activeStart ? AttackPhase.Windup : t <= CurrentAttack.activeEnd ? AttackPhase.Active : AttackPhase.Recovery;
+            MoveAttackAssist(t);
             float travel = (Mathf.InverseLerp(CurrentAttack.activeStart, CurrentAttack.activeEnd, t) - Mathf.InverseLerp(CurrentAttack.activeStart, CurrentAttack.activeEnd, previousNormalized)) * CurrentAttack.forwardTravel;
             if (travel > 0 && controller && (!recoil || !recoil.IsActive)) controller.Move(transform.forward * travel);
             // Intersect the traversed normalized interval, including a whole active window skipped by a slow frame.
@@ -178,6 +212,7 @@ namespace SoloLeveling.Combat
         {
             if (!selected || !controller || !CanAct || IsAttacking || IsDodging) return false;
             bufferPending = false; guardHeld = false; deflectUntil = -100; reactionUntil = 0;
+            ClearPlayerFlow();
             hitDetection.EndSwing(); weapon = selected;
             ComboIndex = -1;
             Animation.animator.runtimeAnimatorController = controller;
@@ -192,12 +227,24 @@ namespace SoloLeveling.Combat
             guardHeld = held;
             if (!held) { guardReleased = Time.time; deflectUntil = -100; return; }
             bufferPending = false;
+            dodgeAttackPending = false;
             if (CanAct && !IsAttacking && !IsDodging && Time.time >= nextDeflect && Time.time - guardReleased >= deflectReleaseToRearm)
             { deflectUntil = Time.time + deflectWindow; nextDeflect = Time.time + deflectCooldown; }
         }
         public bool TryAttack(bool heavy, bool airborne = false)
         {
-            if (!CanAct || guardHeld || !weapon || IsDodging) return false;
+            if (!CanAct || guardHeld || !weapon) return false;
+            if (IsDodging)
+            {
+                // Only a fresh late press is remembered. It never shortens the dodge,
+                // extends invulnerability, or gives NPCs an automatic extra attack.
+                float remaining = dodgeDuration - (Time.time - dodgeStarted);
+                if (!dodgeAttackPending && player && player.isActiveAndEnabled && !player.UIInputBlocked
+                    && !airborne && remaining >= 0 && remaining <= dodgeAttackBuffer)
+                { dodgeAttackPending = true; dodgeBufferedHeavy = heavy; }
+                return false;
+            }
+            if (HasAttackArmor) return false;
             if (IsAttacking)
             {
                 if (!IsAirAttack && !airborne && AttackNormalizedTime >= CurrentAttack.comboInputFrom)
@@ -218,11 +265,19 @@ namespace SoloLeveling.Combat
             }
             return StartAttack(heavy ? weapon.heavy : weapon.light, heavy ? -1 : 0, heavy, false);
         }
+        public bool TryAttackVariant(int index)
+        {
+            if (!CanAct || guardHeld || !weapon || IsDodging || IsAttacking || index < 0 || index >= weapon.LightAttackCount) return false;
+            return StartAttack(weapon.LightAttack(index), index, false, false);
+        }
         bool StartAttack(AttackDefinition attack, int comboIndex, bool heavy, bool airborne)
         {
             if (attack == null || !attack.clip) return false;
             hitDetection.EndSwing();
             CurrentAttack = attack; ComboIndex = comboIndex; IsHeavyAttack = heavy; IsAirAttack = airborne;
+            IsParryFollowup = !heavy && !airborne && ParryFollowupReady;
+            unchecked { AttackSequence++; }
+            if (attack.uninterruptible) Feel?.ResetFeedbacks();
             bufferPending = false;
             deathblowTarget = airborne ? null : FindDeathblowTarget();
             if (deathblowTarget)
@@ -230,15 +285,18 @@ namespace SoloLeveling.Combat
                 Vector3 direction = deathblowTarget.transform.position - transform.position; direction.y = 0;
                 if (direction.sqrMagnitude > .001f) transform.rotation = Quaternion.LookRotation(direction);
             }
+            PrepareAttackAssist();
+            parryFollowupUntil = -100; parryTarget = null;
             previousNormalized = 0; AttackNormalizedTime = 0; Phase = AttackPhase.Windup; playedSwingSound = false;
             Posture.Pressure(); hitDetection.BeginSwing();
             Animation.StartAttack(CurrentAttack, EffectiveAttackSpeed);
             reactionUntil = 0;
             return true;
         }
-        public void ClearAttackBuffer() { bufferPending = false; }
+        public void ClearAttackBuffer() { bufferPending = false; ClearPlayerFlow(); }
         public bool TryDodge(Vector3 worldDirection)
         {
+            if (HasAttackArmor) return false;
             if (!CanAct || IsDodging || !weapon || weapon.dodge == null || !controller || !controller.isGrounded || Time.time < nextDodge) return false;
             if (IsAttacking && AttackNormalizedTime < CurrentAttack.comboAcceptFrom) return false;
             worldDirection.y = 0;
@@ -250,7 +308,9 @@ namespace SoloLeveling.Combat
             var settings = weapon.dodge;
             if (!Animation.StartDodge(direction, settings.Clip(direction), settings.duration)) return false;
             CancelAttack(); bufferPending = false; guardHeld = false; deflectUntil = -100; reactionUntil = 0;
+            ClearPlayerFlow();
             IsDodging = true; CurrentDodgeDirection = direction; dodgeDirection = worldDirection;
+            DodgeSequence++;
             dodgeStarted = Time.time; dodgeDuration = Mathf.Max(.15f, settings.duration); dodgeDistance = settings.distance;
             dodgeInvulnerableStart = settings.invulnerableStart; dodgeInvulnerableEnd = settings.invulnerableEnd;
             dodgePreviousTravel = 0; nextDodge = Time.time + Mathf.Max(settings.duration, settings.cooldown);
@@ -283,8 +343,14 @@ namespace SoloLeveling.Combat
                     float deflectDamage = weapon.deflectPostureDamage + attack.postureDamage * Mathf.Max(0, attacker.outgoingPostureMultiplier) * .25f;
                     attacker.Posture.Add(deflectDamage * (Stats ? Stats.DeflectPostureMultiplier : 1));
                     attacker.Interrupt(.3f, true);
-                    attacker.Feel?.Parried(point); Feel?.Parried(point);
-                    Animation.Reaction(true); reactionUntil = Time.time + .22f;
+                    if (!attacker.HasAttackArmor) attacker.Feel?.Parried(point);
+                    Feel?.Parried(point);
+                    Animation.Reaction(true);
+                    // Recover the ready pose sooner; the separate deflect clock, attack
+                    // playback speed and guard-release requirement remain unchanged.
+                    reactionUntil = Time.time + (player ? .1f : .22f);
+                    if (player)
+                    { parryFollowupUntil = Time.time + parryFollowupWindow; parryTarget = attacker; }
                     Posture.Pressure();
                     CombatFeedback.Emit(HitResult.Deflected, point, -incoming);
                     return HitResult.Deflected;
@@ -306,11 +372,12 @@ namespace SoloLeveling.Combat
             float damage = healthBefore - Health.Current;
             bool heavy = attacker.IsHeavyAttack || attack == attacker.weapon.heavy;
             if (damage > 0) Feel?.Hit(attacker, point, heavy, critical);
-            CombatFeedback.Damage(this, point, damage, critical, heavy, !wasBroken && Posture.IsBroken, attacker);
+            CombatFeedback.Damage(this, point, damage, critical, heavy, !wasBroken && Posture.IsBroken, attacker, attack.areaRadius > 0);
             return HitResult.Hit;
         }
         void ApplyHealthDamage(float amount, CharacterCombat source)
         {
+            if (amount > 0) dodgeAttackPending = false;
             // Died is synchronous. Keep attribution only for this damage call, including deathblows.
             damageSource = source;
             try { Health.Damage(amount); }
@@ -318,23 +385,39 @@ namespace SoloLeveling.Combat
         }
         public void Interrupt(float duration, bool guardReaction)
         {
-            if (Health.IsDead || Posture.IsBroken) return;
+            if (Health.IsDead || Posture.IsBroken || HasAttackArmor) return;
             CancelAttack(); IsDodging = false; bufferPending = false; staggerUntil = Time.time + duration;
+            ClearPlayerFlow();
             reactionUntil = Mathf.Max(staggerUntil, Time.time + .22f);
             Animation.Reaction(guardReaction);
         }
-        void EndAttack() { CancelAttack(); Animation.Resume(); }
-        void CancelAttack() { CurrentAttack = null; ComboIndex = -1; IsAirAttack = false; IsHeavyAttack = false; Phase = AttackPhase.None; deathblowTarget = null; hitDetection.EndSwing(); }
+        void EndAttack()
+        {
+            bool broken = Posture.IsBroken;
+            LastCompletedAttackSequence = AttackSequence;
+            CancelAttack();
+            if (broken) ShowPostureBreak(); else Animation.Resume();
+        }
+        void CancelAttack() { CurrentAttack = null; ComboIndex = -1; IsAirAttack = false; IsHeavyAttack = false; IsParryFollowup = false; Phase = AttackPhase.None; deathblowTarget = null; assistTarget = assistLock = null; assistTravel = 0; hitDetection.EndSwing(); }
         void OnBroken()
         {
+            if (Health.IsDead || HasAttackArmor) return;
+            ShowPostureBreak();
+        }
+        void ShowPostureBreak()
+        {
             CancelAttack(); IsDodging = false; bufferPending = false; guardHeld = false; deflectUntil = -100;
+            ClearPlayerFlow();
             Animation.Broken(); LastResult = "POSTURE BREAK"; CombatFeedback.PostureBreak(AimPoint);
             Feel?.Broken(AimPoint);
         }
-        void OnRecovered() { staggerUntil = 0; reactionUntil = 0; Animation.Resume(); }
+        void OnRecovered() { staggerUntil = 0; reactionUntil = 0; if (!HasAttackArmor) Animation.Resume(); }
         void OnDeath()
         {
+            if (damageSource && damageSource.player && damageSource.team != team)
+                damageSource.killContinuationUntil = Time.time + damageSource.killContinuationWindow;
             CancelAttack(); IsDodging = false; bufferPending = false; guardHeld = false; deflectUntil = -100;
+            ClearPlayerFlow();
             respawnAt = Time.time + respawnDelay; Animation.Die();
             Feel?.Defeated(AimPoint, damageSource); CombatFeedback.Defeated(AimPoint, damageSource);
             if (damageSource && damageSource.team != team && experienceReward > 0)
@@ -345,6 +428,7 @@ namespace SoloLeveling.Combat
             Feel?.ResetFeedbacks();
             GetComponent<BrainrotKnockback>()?.ResetRecoil();
             CancelAttack(); IsDodging = false; airAttackSpent = false; nextDodge = 0; bufferPending = false; guardHeld = false; deflectUntil = -100;
+            ClearPlayerFlow();
             var controller = GetComponent<CharacterController>();
             controller.enabled = false; transform.SetPositionAndRotation(spawnPosition, spawnRotation); controller.enabled = true;
             Health.Restore(); Posture.ResetPosture(); staggerUntil = 0; reactionUntil = 0; nextDeflect = -100; guardReleased = -100;
@@ -355,6 +439,89 @@ namespace SoloLeveling.Combat
         {
             Vector3 direction = point - transform.position; direction.y = 0;
             if (direction.sqrMagnitude > .001f) transform.rotation = Quaternion.RotateTowards(transform.rotation, Quaternion.LookRotation(direction), degreesPerSecond * Time.deltaTime);
+        }
+        void PrepareAttackAssist()
+        {
+            assistTarget = assistLock = null; assistTravel = assistProgress = 0; AssistTravelled = 0;
+            if (!attackAssist || !player || !player.isActiveAndEnabled || player.UIInputBlocked
+                || !controller || !controller.isGrounded || IsAirAttack || CurrentAttack.areaRadius > 0 || deathblowTarget) return;
+            Vector3 intent = player.AttackMovementIntent;
+            if (intent.sqrMagnitude > .01f && Vector3.Dot(intent.normalized, transform.forward) < .7f) return;
+            Vector3 heading = intent.sqrMagnitude > .01f ? intent.normalized : transform.forward;
+            assistLock = player.LockTarget;
+            CharacterCombat preferred = assistLock ? assistLock : IsParryFollowup ? parryTarget : null;
+            float cone = Time.time <= killContinuationUntil ? 50 : 38;
+            float best = float.MaxValue;
+            var lens = player.cameraRig ? player.cameraRig.GetComponent<Camera>() : null;
+            foreach (var target in All)
+            {
+                if (preferred && target != preferred) continue;
+                if (!target || !target.isActiveAndEnabled || target == this || target.team == team || target.Health.IsDead) continue;
+                Vector3 offset = target.transform.position - transform.position;
+                if (Mathf.Abs(offset.y) > .8f) continue;
+                offset.y = 0; float distance = offset.magnitude;
+                if (distance < .1f || distance > assistRange || Vector3.Angle(heading, offset) > cone
+                    || hitDetection.Obstructed(this, target)) continue;
+                if (lens && lens.isActiveAndEnabled)
+                {
+                    Vector3 screen = lens.WorldToViewportPoint(target.AimPoint);
+                    if (screen.z <= 0 || screen.x < 0 || screen.x > 1 || screen.y < 0 || screen.y > 1) continue;
+                }
+                float score = distance + Vector3.Angle(heading, offset) * .025f;
+                if (score < best) { best = score; assistTarget = target; }
+            }
+            if (!assistTarget) return;
+            Vector3 direction = assistTarget.transform.position - transform.position; direction.y = 0;
+            transform.rotation = Quaternion.RotateTowards(transform.rotation, Quaternion.LookRotation(direction), assistMaxTurn);
+            assistDirection = transform.forward;
+            float required = direction.magnitude - assistStopDistance - Mathf.Max(0, CurrentAttack.forwardTravel);
+            float distanceToMove = Mathf.Clamp(required, 0, assistMaxTravel);
+            if (distanceToMove > .001f && SafeAssistTravel(assistDirection, distanceToMove)) assistTravel = distanceToMove;
+        }
+        void MoveAttackAssist(float normalized)
+        {
+            if (assistTravel <= 0) return;
+            // A fixed windup impulse, never active-frame homing. Opposing input wins.
+            if (!assistTarget || assistTarget.Health.IsDead || !player || !player.isActiveAndEnabled || player.UIInputBlocked
+                || player.LockTarget != assistLock || !controller.isGrounded || (recoil && recoil.IsActive)
+                || (player.AttackMovementIntent.sqrMagnitude > .01f
+                    && Vector3.Dot(player.AttackMovementIntent.normalized, assistDirection) < .7f))
+            { assistTravel = 0; return; }
+            float progress = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(.25f, 1,
+                normalized / Mathf.Max(.01f, CurrentAttack.activeStart)));
+            float step = (progress - assistProgress) * assistTravel;
+            assistProgress = progress;
+            if (step <= .0001f) return;
+            if (!SafeAssistTravel(assistDirection, step)) { assistTravel = 0; return; }
+            Vector3 before = transform.position;
+            controller.Move(assistDirection * step);
+            float actual = Vector3.Distance(before, transform.position);
+            AssistTravelled += actual;
+            if (actual + .005f < step) assistTravel = 0;
+        }
+        bool SafeAssistTravel(Vector3 direction, float distance)
+        {
+            var bounds = controller.bounds;
+            float radius = Mathf.Max(.1f, Mathf.Min(bounds.extents.x, bounds.extents.z) * .9f);
+            Vector3 bottom = bounds.center - Vector3.up * Mathf.Max(0, bounds.extents.y - radius - .03f);
+            Vector3 top = bounds.center + Vector3.up * Mathf.Max(0, bounds.extents.y - radius);
+            if (Physics.CapsuleCast(bottom, top, radius, direction, distance,
+                hitDetection.environmentMask, QueryTriggerInteraction.Ignore)) return false;
+            float slope = Mathf.Cos(Mathf.Clamp(controller.slopeLimit, 0, 70) * Mathf.Deg2Rad);
+            for (int i = 1; i <= 3; i++)
+            {
+                Vector3 point = transform.position + direction * (distance * i / 3);
+                if (!Physics.Raycast(point + Vector3.up, Vector3.down, out var ground, 1.5f,
+                    hitDetection.environmentMask, QueryTriggerInteraction.Ignore) || ground.normal.y < slope
+                    || ground.point.y > transform.position.y + controller.stepOffset + .1f) return false;
+            }
+            return true;
+        }
+        void ClearPlayerFlow()
+        {
+            dodgeAttackPending = false;
+            assistTarget = assistLock = parryTarget = null; assistTravel = 0;
+            parryFollowupUntil = killContinuationUntil = -100; IsParryFollowup = false;
         }
         void OnValidate() { deflectCooldown = Mathf.Max(deflectCooldown, deflectWindow + .1f); }
     }

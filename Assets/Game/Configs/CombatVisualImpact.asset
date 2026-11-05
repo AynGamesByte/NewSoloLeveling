@@ -24,25 +24,30 @@ MonoBehaviour:
       faceCamera: 0
       minimumTier: 0
       onGround: 0
+      followBladeDuration: 0.065
+      followActorDuration: 0
       poolSize: 5
     - prefab: {fileID: 449101573863660076, guid: 68bc9619b24e1f147a40584e8de0d901, type: 3}
-      size: 0.4
+      size: 0.32
       delay: 0.035
       lifetime: 0.3
-      rotation: {x: 0, y: 0, z: 0}
-      offset: {x: 0, y: 0, z: -0.45}
-      faceCamera: 1
+      rotation: {x: 90, y: 0, z: 0}
+      offset: {x: 0, y: 0, z: 0}
+      faceCamera: 0
       minimumTier: 0.65
       onGround: 0
+      followBladeDuration: 0.035
+      followActorDuration: 0
       poolSize: 4
     kick: 0.025
     zoom: -1.3
     roll: 0.15
     duration: 0.16
+    shake: 0
   - kind: 1
     layers:
     - prefab: {fileID: 6461267542568768467, guid: 04376f551749ad34a966508a5a701189, type: 3}
-      size: 0.45
+      size: 0.36
       delay: 0
       lifetime: 0.3
       rotation: {x: 0, y: 0, z: 0}
@@ -50,6 +55,8 @@ MonoBehaviour:
       faceCamera: 1
       minimumTier: 0
       onGround: 0
+      followBladeDuration: 0
+      followActorDuration: 0
       poolSize: 8
     - prefab: {fileID: 8334498265213591404, guid: 78d06c34cde91f140becdbddeefcdb19, type: 3}
       size: 0.22
@@ -60,15 +67,18 @@ MonoBehaviour:
       faceCamera: 1
       minimumTier: 0.55
       onGround: 0
+      followBladeDuration: 0
+      followActorDuration: 0
       poolSize: 6
     kick: 0.1
     zoom: 3.2
     roll: 0.45
     duration: 0.24
+    shake: 0
   - kind: 2
     layers:
     - prefab: {fileID: 6461267542568768467, guid: 04376f551749ad34a966508a5a701189, type: 3}
-      size: 0.64
+      size: 0.54
       delay: 0
       lifetime: 0.3
       rotation: {x: 0, y: 0, z: 0}
@@ -76,6 +86,8 @@ MonoBehaviour:
       faceCamera: 1
       minimumTier: 0
       onGround: 0
+      followBladeDuration: 0
+      followActorDuration: 0
       poolSize: 8
     - prefab: {fileID: 1954965490202114714, guid: df5105077ee7a004088c6504a91679c6, type: 3}
       size: 0.42
@@ -86,6 +98,8 @@ MonoBehaviour:
       faceCamera: 1
       minimumTier: 0
       onGround: 0
+      followBladeDuration: 0
+      followActorDuration: 0
       poolSize: 4
     - prefab: {fileID: 3163790362412588362, guid: 11eb79de4a89c0d46922c4d5d6d072ee, type: 3}
       size: 0.28
@@ -96,11 +110,14 @@ MonoBehaviour:
       faceCamera: 0
       minimumTier: 0.9
       onGround: 1
+      followBladeDuration: 0
+      followActorDuration: 0
       poolSize: 4
     kick: 0.17
     zoom: 4.6
     roll: 0.9
     duration: 0.32
+    shake: 0
   - kind: 3
     layers:
     - prefab: {fileID: 3585078372613110910, guid: 1f8aea8d3e633524dbbbc4e5d0a67894, type: 3}
@@ -112,9 +129,11 @@ MonoBehaviour:
       faceCamera: 1
       minimumTier: 0
       onGround: 0
+      followBladeDuration: 0
+      followActorDuration: 0
       poolSize: 4
     - prefab: {fileID: 6461267542568768467, guid: 04376f551749ad34a966508a5a701189, type: 3}
-      size: 0.55
+      size: 0.4
       delay: 0.065
       lifetime: 0.3
       rotation: {x: 0, y: 0, z: 0}
@@ -122,6 +141,8 @@ MonoBehaviour:
       faceCamera: 1
       minimumTier: 0
       onGround: 0
+      followBladeDuration: 0
+      followActorDuration: 0
       poolSize: 8
     - prefab: {fileID: 8334498265213591404, guid: 78d06c34cde91f140becdbddeefcdb19, type: 3}
       size: 0.5
@@ -132,6 +153,8 @@ MonoBehaviour:
       faceCamera: 1
       minimumTier: 0
       onGround: 0
+      followBladeDuration: 0
+      followActorDuration: 0
       poolSize: 6
     - prefab: {fileID: 3163790362412588362, guid: 11eb79de4a89c0d46922c4d5d6d072ee, type: 3}
       size: 0.27
@@ -142,11 +165,14 @@ MonoBehaviour:
       faceCamera: 0
       minimumTier: 1.4
       onGround: 1
+      followBladeDuration: 0
+      followActorDuration: 0
       poolSize: 4
     kick: 0.21
     zoom: 5.8
     roll: 1.5
     duration: 0.36
+    shake: 0
   - kind: 4
     layers:
     - prefab: {fileID: 5946491265254287976, guid: d62a76e06ebb4b74091b91799ab813d7, type: 3}
@@ -158,6 +184,8 @@ MonoBehaviour:
       faceCamera: 1
       minimumTier: 0
       onGround: 0
+      followBladeDuration: 0
+      followActorDuration: 0
       poolSize: 3
     - prefab: {fileID: 8334498265213591404, guid: 78d06c34cde91f140becdbddeefcdb19, type: 3}
       size: 0.48
@@ -168,6 +196,8 @@ MonoBehaviour:
       faceCamera: 1
       minimumTier: 0
       onGround: 0
+      followBladeDuration: 0
+      followActorDuration: 0
       poolSize: 6
     - prefab: {fileID: 3163790362412588362, guid: 11eb79de4a89c0d46922c4d5d6d072ee, type: 3}
       size: 0.25
@@ -178,15 +208,18 @@ MonoBehaviour:
       faceCamera: 0
       minimumTier: 0.65
       onGround: 1
+      followBladeDuration: 0
+      followActorDuration: 0
       poolSize: 4
     kick: 0.18
     zoom: 4.8
     roll: -1.2
     duration: 0.34
+    shake: 0
   - kind: 5
     layers:
     - prefab: {fileID: 6461267542568768467, guid: 04376f551749ad34a966508a5a701189, type: 3}
-      size: 0.7
+      size: 0.55
       delay: 0
       lifetime: 0.3
       rotation: {x: 0, y: 0, z: 0}
@@ -194,6 +227,8 @@ MonoBehaviour:
       faceCamera: 1
       minimumTier: 0
       onGround: 0
+      followBladeDuration: 0
+      followActorDuration: 0
       poolSize: 8
     - prefab: {fileID: 1954965490202114714, guid: df5105077ee7a004088c6504a91679c6, type: 3}
       size: 0.8
@@ -204,6 +239,8 @@ MonoBehaviour:
       faceCamera: 1
       minimumTier: 0
       onGround: 0
+      followBladeDuration: 0
+      followActorDuration: 0
       poolSize: 4
     - prefab: {fileID: 8334498265213591404, guid: 78d06c34cde91f140becdbddeefcdb19, type: 3}
       size: 0.45
@@ -214,6 +251,8 @@ MonoBehaviour:
       faceCamera: 1
       minimumTier: 0
       onGround: 0
+      followBladeDuration: 0
+      followActorDuration: 0
       poolSize: 6
     - prefab: {fileID: 3163790362412588362, guid: 11eb79de4a89c0d46922c4d5d6d072ee, type: 3}
       size: 0.32
@@ -224,11 +263,14 @@ MonoBehaviour:
       faceCamera: 0
       minimumTier: 0.8
       onGround: 1
+      followBladeDuration: 0
+      followActorDuration: 0
       poolSize: 4
     kick: 0.24
     zoom: 6.5
     roll: 1.9
     duration: 0.43
+    shake: 0
   - kind: 6
     layers:
     - prefab: {fileID: 3163790362412588362, guid: 11eb79de4a89c0d46922c4d5d6d072ee, type: 3}
@@ -240,6 +282,8 @@ MonoBehaviour:
       faceCamera: 0
       minimumTier: 0
       onGround: 0
+      followBladeDuration: 0
+      followActorDuration: 0
       poolSize: 4
     - prefab: {fileID: 1954965490202114714, guid: df5105077ee7a004088c6504a91679c6, type: 3}
       size: 0.36
@@ -250,11 +294,207 @@ MonoBehaviour:
       faceCamera: 1
       minimumTier: 0
       onGround: 0
+      followBladeDuration: 0
+      followActorDuration: 0
+      poolSize: 4
+    - prefab: {fileID: 8584357823351143973, guid: ececee1c572996b4698f2e866778854d, type: 3}
+      size: 0.34
+      delay: 0.015
+      lifetime: 0.4
+      rotation: {x: 0, y: 0, z: 0}
+      offset: {x: 0, y: 0.25, z: -0.2}
+      faceCamera: 1
+      minimumTier: 0
+      onGround: 0
+      followBladeDuration: 0
+      followActorDuration: 0
+      poolSize: 4
+    - prefab: {fileID: 4886885137944468978, guid: a60b68b42c3566742b01ecf5211d9720, type: 3}
+      size: 0.5
+      delay: 0
+      lifetime: 0.95
+      rotation: {x: 0, y: 0, z: 0}
+      offset: {x: 0, y: 0.035, z: 0}
+      faceCamera: 0
+      minimumTier: 0.6
+      onGround: 1
+      followBladeDuration: 0
+      followActorDuration: 0
       poolSize: 4
     kick: 0
     zoom: 0
     roll: 0
     duration: 0.2
+    shake: 0
+  - kind: 7
+    layers:
+    - prefab: {fileID: 7821591546779831612, guid: da35e613615edc64387b618dd2f189ba, type: 3}
+      size: 0.25
+      delay: 0
+      lifetime: 0.35
+      rotation: {x: 0, y: 0, z: 0}
+      offset: {x: 0, y: 0, z: -0.45}
+      faceCamera: 1
+      minimumTier: 0
+      onGround: 0
+      followBladeDuration: 0
+      followActorDuration: 0
+      poolSize: 4
+    kick: 0.035
+    zoom: 0.8
+    roll: 0.2
+    duration: 0.18
+    shake: 0
+  - kind: 8
+    layers:
+    - prefab: {fileID: 3163790362412588362, guid: 11eb79de4a89c0d46922c4d5d6d072ee, type: 3}
+      size: 0.6
+      delay: 0
+      lifetime: 0.6
+      rotation: {x: 0, y: 0, z: 0}
+      offset: {x: 0, y: 0, z: 0}
+      faceCamera: 0
+      minimumTier: 0
+      onGround: 1
+      followBladeDuration: 0
+      followActorDuration: 0
+      poolSize: 4
+    - prefab: {fileID: 8584357823351143973, guid: ececee1c572996b4698f2e866778854d, type: 3}
+      size: 0.9
+      delay: 0.015
+      lifetime: 0.4
+      rotation: {x: 0, y: 0, z: 0}
+      offset: {x: 0, y: 0.25, z: -0.2}
+      faceCamera: 1
+      minimumTier: 0
+      onGround: 0
+      followBladeDuration: 0
+      followActorDuration: 0
+      poolSize: 4
+    - prefab: {fileID: 4886885137944468978, guid: a60b68b42c3566742b01ecf5211d9720, type: 3}
+      size: 1
+      delay: 0.03
+      lifetime: 0.95
+      rotation: {x: 0, y: 0, z: 0}
+      offset: {x: 0, y: 0.035, z: 0}
+      faceCamera: 0
+      minimumTier: 0
+      onGround: 1
+      followBladeDuration: 0
+      followActorDuration: 0
+      poolSize: 4
+    kick: 0.045
+    zoom: 1.4
+    roll: 0.2
+    duration: 0.32
+    shake: 0.035
+  - kind: 9
+    layers:
+    - prefab: {fileID: 6461267542568768467, guid: 04376f551749ad34a966508a5a701189, type: 3}
+      size: 0.52
+      delay: 0
+      lifetime: 0.3
+      rotation: {x: 0, y: 0, z: 0}
+      offset: {x: 0, y: 0, z: -0.45}
+      faceCamera: 1
+      minimumTier: 0
+      onGround: 0
+      followBladeDuration: 0
+      followActorDuration: 0
+      poolSize: 8
+    - prefab: {fileID: 8334498265213591404, guid: 78d06c34cde91f140becdbddeefcdb19, type: 3}
+      size: 0.32
+      delay: 0.035
+      lifetime: 0.3
+      rotation: {x: 0, y: 0, z: 0}
+      offset: {x: 0, y: 0, z: -0.45}
+      faceCamera: 1
+      minimumTier: 0
+      onGround: 0
+      followBladeDuration: 0
+      followActorDuration: 0
+      poolSize: 6
+    kick: 0.23
+    zoom: 6
+    roll: 1.2
+    duration: 0.4
+    shake: 0.12
+  - kind: 10
+    layers:
+    - prefab: {fileID: 7821591546779831612, guid: da35e613615edc64387b618dd2f189ba, type: 3}
+      size: 0.33
+      delay: 0
+      lifetime: 0.3
+      rotation: {x: 0, y: 0, z: 0}
+      offset: {x: 0, y: 0.05, z: 0}
+      faceCamera: 1
+      minimumTier: 0
+      onGround: 1
+      followBladeDuration: 0
+      followActorDuration: 0
+      poolSize: 4
+    kick: 0
+    zoom: 0
+    roll: 0
+    duration: 0.15
+    shake: 0
+  - kind: 11
+    layers:
+    - prefab: {fileID: 7821591546779831612, guid: da35e613615edc64387b618dd2f189ba, type: 3}
+      size: 0.42
+      delay: 0
+      lifetime: 0.35
+      rotation: {x: 0, y: 0, z: 0}
+      offset: {x: 0, y: 0.05, z: 0}
+      faceCamera: 1
+      minimumTier: 0
+      onGround: 1
+      followBladeDuration: 0
+      followActorDuration: 0
+      poolSize: 4
+    kick: 0
+    zoom: 0
+    roll: 0
+    duration: 0.15
+    shake: 0
+  - kind: 12
+    layers:
+    - prefab: {fileID: 8584357823351143973, guid: ececee1c572996b4698f2e866778854d, type: 3}
+      size: 0.45
+      delay: 0
+      lifetime: 0.4
+      rotation: {x: 0, y: 0, z: 0}
+      offset: {x: 0, y: 0.08, z: 0}
+      faceCamera: 1
+      minimumTier: 0
+      onGround: 1
+      followBladeDuration: 0
+      followActorDuration: 0
+      poolSize: 4
+    kick: 0
+    zoom: 0
+    roll: 0
+    duration: 0.15
+    shake: 0
+  - kind: 13
+    layers:
+    - prefab: {fileID: 8705205929378124952, guid: bed9597ec3d28474684238c6791e8519, type: 3}
+      size: 1
+      delay: 0
+      lifetime: 0.5
+      rotation: {x: 0, y: 0, z: 0}
+      offset: {x: 0, y: 0.8, z: 0}
+      faceCamera: 0
+      minimumTier: 0
+      onGround: 0
+      followBladeDuration: 0
+      followActorDuration: 0.35
+      poolSize: 2
+    kick: 0
+    zoom: 0
+    roll: 0
+    duration: 0.15
+    shake: 0
   tiers:
   - name: Awakening
     vfx: 0.95
@@ -272,6 +512,25 @@ MonoBehaviour:
     vfx: 2.9
     camera: 1.2
     reaction: 2.15
+  comboBeats:
+  - name: Snap
+    arc: 0.9
+    impact: 0.9
+    camera: 0.9
+    hitStop: 0.85
+    releaseDelay: 0
+  - name: Sweep
+    arc: 1
+    impact: 1
+    camera: 1
+    hitStop: 1
+    releaseDelay: 0
+  - name: Finish
+    arc: 1.16
+    impact: 1.18
+    camera: 1.12
+    hitStop: 1.45
+    releaseDelay: 0.018
   levelToSpectacle:
     serializedVersion: 2
     m_Curve:

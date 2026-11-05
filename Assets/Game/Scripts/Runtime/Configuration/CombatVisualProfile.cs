@@ -3,7 +3,8 @@ using UnityEngine;
 
 namespace SoloLeveling.Combat
 {
-    public enum CombatVisualEvent { Swing, Hit, HeavyHit, Parry, PostureBreak, Defeat, Landing }
+    public enum CombatVisualEvent { Swing, Hit, HeavyHit, Parry, PostureBreak, Defeat, Landing, WallImpact, SlamGround, SlamHit,
+        MoveStart, JumpTakeoff, PlayerLanding, DodgeBurst }
 
     [CreateAssetMenu(menuName = "Combat/Visual Impact Profile")]
     public sealed class CombatVisualProfile : ScriptableObject
@@ -20,6 +21,8 @@ namespace SoloLeveling.Combat
             public bool faceCamera;
             [Min(0)] public float minimumTier;
             public bool onGround;
+            [Range(0, .12f)] public float followBladeDuration;
+            [Range(0, .6f)] public float followActorDuration;
             [Range(1, 12)] public int poolSize = 4;
         }
 
@@ -32,6 +35,7 @@ namespace SoloLeveling.Combat
             [Range(-7, 7)] public float zoom = 2;
             [Range(-2.5f, 2.5f)] public float roll = .3f;
             [Range(.12f, .65f)] public float duration = .26f;
+            [Range(0, .14f)] public float shake;
         }
 
         [Serializable]
@@ -43,8 +47,21 @@ namespace SoloLeveling.Combat
             [Range(.5f, 2.2f)] public float reaction = 1;
         }
 
+        [Serializable]
+        public sealed class ComboBeat
+        {
+            public string name;
+            [Range(.6f, 1.4f)] public float arc = 1, impact = 1, camera = 1;
+            [Range(.5f, 1.7f)] public float hitStop = 1;
+            [Range(0, .04f)] public float releaseDelay;
+        }
+
         public Accent[] accents = Array.Empty<Accent>();
         public Tier[] tiers = { new Tier { name = "Awakened" } };
+        public ComboBeat[] comboBeats = {
+            new ComboBeat { name = "Snap", arc = .9f, impact = .9f, camera = .9f, hitStop = .85f },
+            new ComboBeat { name = "Sweep" },
+            new ComboBeat { name = "Finish", arc = 1.16f, impact = 1.18f, camera = 1.12f, hitStop = 1.45f, releaseDelay = .018f } };
         [Header("Optional progression binding; presentation units remain independent of levels")]
         public AnimationCurve levelToSpectacle = AnimationCurve.Linear(1, 0, 61, 3);
 

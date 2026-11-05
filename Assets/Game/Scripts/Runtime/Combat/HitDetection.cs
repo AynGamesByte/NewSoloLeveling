@@ -22,11 +22,20 @@ namespace SoloLeveling.Combat
         Vector3 previousBase, previousTip;
         Vector3 previousSecondaryBase, previousSecondaryTip;
         bool swinging;
+        Vector3 lastVisualMotion;
         // Presentation reads the previous sampled pose; contact sampling remains unchanged.
-        public Vector3 VisualBladeMotion => bladeTip ? bladeTip.position - previousTip : Vector3.zero;
+        public Vector3 VisualBladeMotion
+        {
+            get
+            {
+                Vector3 motion = bladeTip ? bladeTip.position - previousTip : Vector3.zero;
+                return motion.sqrMagnitude > .000001f ? motion : lastVisualMotion;
+            }
+        }
         public void BeginSwing()
         {
             hit.Clear(); swinging = true; previousBase = bladeBase.position; previousTip = bladeTip.position;
+            lastVisualMotion = Vector3.zero;
             if (trail) { trail.Clear(); trail.emitting = false; }
             if (secondaryBase && secondaryTip) { previousSecondaryBase = secondaryBase.position; previousSecondaryTip = secondaryTip.position; }
             if (secondaryTrail) { secondaryTrail.Clear(); secondaryTrail.emitting = false; }
@@ -37,6 +46,7 @@ namespace SoloLeveling.Combat
         {
             if (!swinging) return;
             Vector3 currentBase = bladeBase.position, currentTip = bladeTip.position;
+            lastVisualMotion = currentTip - previousTip;
             if (trail) trail.emitting = active;
             if (secondaryTrail) secondaryTrail.emitting = active;
             if (active)
@@ -83,7 +93,9 @@ namespace SoloLeveling.Combat
                 Vector3 segment = tip - start;
                 float along = segment.sqrMagnitude > .00001f ? Mathf.Clamp01(Vector3.Dot(overlaps[i].bounds.center - start, segment) / segment.sqrMagnitude) : 0;
                 Vector3 contact = overlaps[i].ClosestPoint(start + segment * along);
-                target.ReceiveHit(owner, owner.CurrentAttack, contact);
+                var previousFeedbackSource = CombatFeedback.BeginContact(owner);
+                try { target.ReceiveHit(owner, owner.CurrentAttack, contact); }
+                finally { CombatFeedback.EndContact(previousFeedbackSource); }
             }
         }
         void OnDrawGizmosSelected()

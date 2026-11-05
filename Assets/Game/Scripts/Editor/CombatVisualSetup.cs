@@ -13,7 +13,7 @@ using Object = UnityEngine.Object;
 namespace SoloLeveling.Combat.Editor
 {
     // Creates editable derivatives of purchased artwork. Never changes vendor files or audio.
-    public static class CombatVisualSetup
+    public static partial class CombatVisualSetup
     {
         const string Folder = "Assets/Game/Prefabs/Effects/AnimeImpact";
         const string Materials = "Assets/Game/Materials/Effects/AnimeImpact";
@@ -159,6 +159,132 @@ namespace SoloLeveling.Combat.Editor
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene);
             AssetDatabase.SaveAssets();
+            ApplyMotionPolish();
+        }
+
+        [MenuItem("Tools/Combat/Visual Impact/Apply Motion and Contact Polish")]
+        public static void ApplyMotionPolish()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+                throw new InvalidOperationException("Author visual variants in Edit Mode.");
+            var profile = AssetDatabase.LoadAssetAtPath<CombatVisualProfile>(ProfilePath);
+            if (!profile) throw new InvalidOperationException("Author the visual impact profile first.");
+            Undo.RecordObject(profile, "Polish attack motion and contact readability");
+            var dust = Adapt(Flipbook + "Dust/VFX_Dust_Omni_Directional_01_OS.prefab", "Landing Dust", 1.35f, null,
+                new Color(.8f, .7f, .48f, .7f));
+            var wallDust = Adapt(Flipbook + "Dust/VFX_Dust_Directional_Small_01_OS.prefab", "Wall Dust", 1.5f, null,
+                new Color(.8f, .72f, .55f, .7f));
+            foreach (var variant in new[] { dust, wallDust })
+            {
+                var root = PrefabUtility.LoadPrefabContents(AssetDatabase.GetAssetPath(variant));
+                try
+                {
+                    foreach (var system in root.GetComponentsInChildren<ParticleSystem>(true))
+                    { var main = system.main; main.startColor = new Color(1, 1, 1, .6f); }
+                    PrefabUtility.SaveAsPrefabAsset(root, AssetDatabase.GetAssetPath(variant));
+                }
+                finally { PrefabUtility.UnloadPrefabContents(root); }
+            }
+            var scuff = Adapt(Toolkit + "Toon Explosion.prefab", "Ground Scuff", 1, new[] { "Burnmark2" },
+                new Color(.2f, .23f, .15f, .7f));
+            var scuffRoot = PrefabUtility.LoadPrefabContents(AssetDatabase.GetAssetPath(scuff));
+            try
+            {
+                var system = scuffRoot.GetComponentsInChildren<ParticleSystem>(true).First(p => p.name == "Burnmark2");
+                var main = system.main; main.startLifetime = .85f; main.startColor = Color.white;
+                var material = system.GetComponent<ParticleSystemRenderer>().sharedMaterial;
+                foreach (var keyword in new[] { "COLORRAMP_ON", "COLORRAMPGRAD_ON", "GLOW_ON", "ADDITIVECONFIG_ON", "PREMULTIPLYCOLOR_ON" })
+                    material.DisableKeyword(keyword);
+                material.SetFloat("_SrcMode", (float)BlendMode.SrcAlpha);
+                material.SetFloat("_DstMode", (float)BlendMode.OneMinusSrcAlpha);
+                material.SetColor("_Color", new Color(.16f, .19f, .12f, .6f));
+                EditorUtility.SetDirty(material);
+                PrefabUtility.SaveAsPrefabAsset(scuffRoot, AssetDatabase.GetAssetPath(scuff));
+            }
+            finally { PrefabUtility.UnloadPrefabContents(scuffRoot); }
+            var swing = profile.Find(CombatVisualEvent.Swing);
+            if (swing != null)
+            {
+                foreach (var layer in swing.layers)
+                {
+                    if (!layer.prefab) continue;
+                    layer.followBladeDuration = layer.prefab.name == "Azure Slash" ? .065f : .035f;
+                    layer.faceCamera = false;
+                    layer.offset = Vector3.zero;
+                    if (layer.prefab.name == "Blade Echo")
+                    {
+                        layer.rotation = new Vector3(90, 0, 0);
+                        layer.size = .32f;
+                        var echo = PrefabUtility.LoadPrefabContents(AssetDatabase.GetAssetPath(layer.prefab));
+                        try
+                        {
+                            foreach (var renderer in echo.GetComponentsInChildren<ParticleSystemRenderer>(true))
+                                renderer.alignment = ParticleSystemRenderSpace.Local;
+                            PrefabUtility.SaveAsPrefabAsset(echo, AssetDatabase.GetAssetPath(layer.prefab));
+                        }
+                        finally { PrefabUtility.UnloadPrefabContents(echo); }
+                    }
+                }
+            }
+            foreach (var accent in profile.accents)
+                foreach (var layer in accent.layers)
+                    if (layer.prefab && layer.prefab.name == "Contact Flash")
+                        layer.size = accent.kind == CombatVisualEvent.Hit ? .36f : accent.kind == CombatVisualEvent.Parry ? .4f
+                            : accent.kind == CombatVisualEvent.Defeat ? .55f : .54f;
+            var landing = profile.Find(CombatVisualEvent.Landing);
+            if (landing != null)
+            {
+                var layers = landing.layers.Where(l => l.prefab != dust && l.prefab != scuff).ToList();
+                var puff = Layer(dust, .34f, .015f, .4f, true, 4); puff.offset = new Vector3(0, .25f, -.2f);
+                layers.Add(puff);
+                var mark = Layer(scuff, .5f, 0, .95f, false, 4, .6f, true);
+                mark.offset = new Vector3(0, .035f, 0);
+                layers.Add(mark);
+                landing.layers = layers.ToArray();
+            }
+            var accents = profile.accents.Where(a => a.kind != CombatVisualEvent.WallImpact).ToList();
+            accents.Add(Accent(CombatVisualEvent.WallImpact, .035f, .8f, .2f, .18f,
+                Layer(wallDust, .25f, 0, .35f, true, 4)));
+            profile.accents = accents.ToArray();
+            EditorUtility.SetDirty(profile);
+            AssetDatabase.SaveAssets();
+            ApplyEnemySlamFeedback();
+        }
+
+        [MenuItem("Tools/Combat/Visual Impact/Author Enemy Slam Feedback")]
+        public static void ApplyEnemySlamFeedback()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Author slam feedback in Edit Mode.");
+            var scene = SceneManager.GetActiveScene();
+            if (scene.path == "Assets/Game/Scenes/ForestTest.unity" && scene.isDirty)
+                throw new InvalidOperationException("Save the current ForestTest changes first.");
+            var profile = AssetDatabase.LoadAssetAtPath<CombatVisualProfile>(ProfilePath);
+            if (!profile) return;
+            GameObject Load(string name) => AssetDatabase.LoadAssetAtPath<GameObject>(Folder + "/" + name + ".prefab");
+            var ground = Accent(CombatVisualEvent.SlamGround, .045f, 1.4f, .2f, .32f,
+                Layer(Load("Landing Wave"), .6f, 0, .6f, false, 4, 0, true),
+                Layer(Load("Landing Dust"), .9f, .015f, .4f, true, 4),
+                Layer(Load("Ground Scuff"), 1, .03f, .95f, false, 4, 0, true));
+            ground.layers[1].offset = new Vector3(0, .25f, -.2f);
+            ground.layers[2].offset = new Vector3(0, .035f, 0);
+            ground.shake = .035f;
+            var contact = Accent(CombatVisualEvent.SlamHit, .23f, 6, 1.2f, .4f,
+                Layer(Load("Contact Flash"), .52f, 0, .3f, true, 8),
+                Layer(Load("Pressure Ring"), .32f, .035f, .3f, true, 6));
+            contact.shake = .12f;
+            Undo.RecordObject(profile, "Author enemy slam ground and damage accents");
+            profile.accents = profile.accents.Where(a => a.kind != CombatVisualEvent.SlamGround && a.kind != CombatVisualEvent.SlamHit)
+                .Concat(new[] { ground, contact }).ToArray();
+            EditorUtility.SetDirty(profile); AssetDatabase.SaveAssets();
+            if (scene.path != "Assets/Game/Scenes/ForestTest.unity") return;
+            var feedback = Object.FindFirstObjectByType<CombatFeedback>();
+            if (!feedback || !feedback.slamFeedback) return;
+            Undo.RecordObject(feedback.slamFeedback, "Use purchased slam ground layers");
+            foreach (var item in feedback.slamFeedback.FeedbacksList)
+                if (item is CombatFeelParticles) item.Active = false;
+            EditorUtility.SetDirty(feedback.slamFeedback);
+            PrefabUtility.RecordPrefabInstancePropertyModifications(feedback.slamFeedback);
+            EditorSceneManager.MarkSceneDirty(scene); EditorSceneManager.SaveScene(scene);
         }
 
         static void TuneBody(MMF_Player player, float compression)

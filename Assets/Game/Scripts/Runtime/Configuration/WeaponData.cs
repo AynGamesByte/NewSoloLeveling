@@ -20,6 +20,8 @@ namespace SoloLeveling.Combat
         [Min(0)] public float forwardTravel = .35f;
         [Tooltip("Zero uses weapon contact. Positive values hit a sphere at the actor's feet during the active window.")]
         [Min(0)] public float areaRadius;
+        [Tooltip("Damage still applies, but nonlethal hits/parries/posture breaks cannot cancel this attack.")]
+        public bool uninterruptible;
         public Color telegraphColor = new Color(1, .72f, .22f);
         public float Duration(float speed) => clip ? clip.length / Mathf.Max(.05f, speed * playbackSpeed) : 0;
     }

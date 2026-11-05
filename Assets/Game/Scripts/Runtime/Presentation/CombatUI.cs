@@ -38,7 +38,8 @@ namespace SoloLeveling.Combat
                 var brainrot = enemy.GetComponent<BrainrotEnemy>();
                 enemyNumbers.text = brainrot ? $"{enemy.Health.Current:0}/{enemy.Health.maximum:0} HP   /   {enemy.Posture.Current:0}/{enemy.Posture.maximum:0} POSTURE" :
                     $"{enemy.Health.Current:0} HP   /   {enemy.Posture.Current:0} POSTURE";
-                enemyStatus.text = enemy.Health.IsDead ? (enemy.autoRespawn ? "DEFEATED · RESPAWNING" : "DEFEATED") : enemy.Posture.IsBroken ?
+                enemyStatus.text = enemy.Health.IsDead ? (enemy.autoRespawn ? "DEFEATED · RESPAWNING" : "DEFEATED") : enemy.HasAttackArmor ?
+                    (enemy.Posture.IsBroken ? $"UNSTOPPABLE SLAM · DAMAGE ×{enemy.brokenDamageMultiplier:0.#}" : "UNSTOPPABLE SLAM") : enemy.Posture.IsBroken ?
                     (enemy.allowDeathblow ? "POSTURE BROKEN · DEATHBLOW AVAILABLE" : $"STUNNED · DAMAGE ×{enemy.brokenDamageMultiplier:0.#}") :
                     brainrot ? $"{brainrot.displayName} · LV {brainrot.level}" : "R15 · TRAINING SENTINEL";
                 enemyStatus.color = enemy.Posture.IsBroken ? new Color(1, .36f, .18f) : Color.white;
