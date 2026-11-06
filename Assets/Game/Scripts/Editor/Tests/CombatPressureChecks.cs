@@ -28,6 +28,7 @@ namespace SoloLeveling.Combat.Editor
             var spawner = Object.FindFirstObjectByType<BrainrotSpawner>(); var switcher = player.GetComponent<WeaponSwitcher>();
             var camera = input.cameraRig; var feedback = Object.FindFirstObjectByType<CombatFeedback>();
             bool inputBefore = input.enabled, spawnBefore = spawner.enabled;
+            bool baseModeBefore = input.BaseSpeedModeEnabled;
             bool cameraBefore = camera.enabled; Vector3 cameraPosition = camera.transform.position; Quaternion cameraRotation = camera.transform.rotation;
             var flags = BindingFlags.Instance | BindingFlags.NonPublic;
             var str = typeof(CharacterStats).GetField("strength", flags); var dex = typeof(CharacterStats).GetField("dexterity", flags);
@@ -172,6 +173,45 @@ namespace SoloLeveling.Combat.Editor
                     "Guard break allows normal HP punishment instead of an inherited instant deathblow");
                 Object.Destroy(actor.gameObject); actors.Remove(actor); resetPlayer(); yield return .15f;
 
+                // Longer freeflow approach against a player with capped movement speed.
+                dex.SetValue(player.Stats, 110);
+                if (input.BaseSpeedModeEnabled) input.ToggleBaseSpeedMode();
+                Check(input.EffectiveRunSpeed == 25, "Enemy approach is checked against the player's capped25m/s run speed");
+                actor = spawn(10, true, new Vector3(5, .04f, 35.3f)); actor.combatStyle = BrainrotCombatStyle.Bold;
+                actor.enabled = true; target = actor.Combat; beforeHP = player.Health.Current;
+                float farStart = Time.time, farUntil = Time.time + 3; bool approachCaptured = false;
+                while (player.Health.Current == beforeHP && Time.time < farUntil)
+                {
+                    if (!approachCaptured && actor.AdvanceTravelled > 2)
+                    { ScreenCapture.CaptureScreenshot("Captures/FreeflowPressure/Enemy_Long_Approach.png"); approachCaptured = true; }
+                    yield return null;
+                }
+                Check(player.Health.Current < beforeHP && actor.AdvanceTravelled > 2.5f
+                    && actor.AdvanceTravelled <= actor.maximumWindupAdvance + .03f && Time.time - farStart < 1.6f,
+                    "A6.3m opponent closes the gap during preparation and makes actual contact"
+                    + " (advance=" + actor.AdvanceTravelled + ", seconds=" + (Time.time - farStart) + ")");
+                Object.Destroy(actor.gameObject); actors.Remove(actor); resetPlayer(); yield return .15f;
+
+                actor = spawn(10, true, new Vector3(5, .04f, 33)); actor.combatStyle = BrainrotCombatStyle.Bold;
+                actor.enabled = true; target = actor.Combat; beforeHP = player.Health.Current;
+                float movingUntil = Time.time + 3;
+                while (!target.IsAttacking && Time.time < movingUntil) yield return null;
+                Check(target.IsAttacking, "The moving-target fixture starts an actual advancing attack");
+                float originalGap = Mathf.Max(0, Vector3.Distance(player.transform.position, actor.transform.position) - actor.MeleeDistance);
+                var move = typeof(PlayerController).GetMethod("Move", flags); Vector3 movementOrigin = player.transform.position;
+                float runUntil = Time.time + .075f;
+                while (Time.time < runUntil)
+                { move.Invoke(input, new object[] { Vector3.back, false }); yield return null; }
+                move.Invoke(input, new object[] { Vector3.zero, false });
+                float retreated = Vector3.Distance(player.transform.position, movementOrigin);
+                movingUntil = Time.time + 3;
+                while (player.Health.Current == beforeHP && Time.time < movingUntil) yield return null;
+                Check(retreated > 1.4f && player.Health.Current < beforeHP && actor.AdvanceTravelled > originalGap + .8f
+                    && actor.AdvanceTravelled <= actor.maximumWindupAdvance + .03f,
+                    "Early tracking reaches a target that moved at25m/s instead of stopping at its old position"
+                    + " (targetMove=" + retreated + ", advance=" + actor.AdvanceTravelled + ")");
+                Object.Destroy(actor.gameObject); actors.Remove(actor); resetPlayer(); dex.SetValue(player.Stats, 10); yield return .15f;
+
                 // An actual evasive response must beat the fixed late attack line.
                 actor = spawn(10, true, new Vector3(5, .04f, 32.5f)); actor.combatStyle = BrainrotCombatStyle.Bold;
                 actor.enabled = true; target = actor.Combat;
@@ -276,6 +316,7 @@ namespace SoloLeveling.Combat.Editor
                 if (wall) Object.Destroy(wall);
                 str.SetValue(player.Stats, oldStr); dex.SetValue(player.Stats, oldDex);
                 JsonUtility.FromJsonOverwrite(oldProgression, player.Progression); switcher.Select(oldWeapon);
+                if (input.BaseSpeedModeEnabled != baseModeBefore) input.ToggleBaseSpeedMode();
                 camera.transform.SetPositionAndRotation(cameraPosition, cameraRotation); camera.enabled = cameraBefore;
                 UnityEngine.Random.state = random; spawner.enabled = spawnBefore; input.enabled = inputBefore;
             }

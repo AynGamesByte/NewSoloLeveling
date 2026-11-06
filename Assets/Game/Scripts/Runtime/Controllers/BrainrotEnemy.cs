@@ -53,7 +53,8 @@ namespace SoloLeveling.Combat
         [Header("Freeflow pressure (staged rollout)")]
         public bool freeflowPressure;
         [Range(.4f, .85f)] public float AttackCommitFraction = .65f;
-        [Min(0)] public float maximumWindupAdvance = 1.5f;
+        [Tooltip("Maximum total approach during one windup. Early tracking may use the remaining budget; commitment locks direction.")]
+        [Min(0)] public float maximumWindupAdvance = 4.5f;
         [Min(.2f)] public float minimumContactSpacing = .55f;
         public bool PressureEnabled => freeflowPressure;
         public bool AttackHeadingLocked { get; private set; }
@@ -122,6 +123,7 @@ namespace SoloLeveling.Combat
         uint advanceSequence;
         Vector3 advanceHeading;
         float advanceDistance, advanceProgress;
+        bool advanceBlocked;
         float lastPressureContactAt = -100;
         uint pressureContactSequence;
 
@@ -548,31 +550,38 @@ namespace SoloLeveling.Combat
             if (advanceSequence != combat.AttackSequence)
             {
                 advanceSequence = combat.AttackSequence; advanceProgress = AdvanceTravelled = 0;
+                advanceBlocked = false;
                 AttackHeadingLocked = false;
                 Vector3 initial = target.transform.position - transform.position; initial.y = 0;
                 advanceHeading = initial.sqrMagnitude > .001f ? initial.normalized : transform.forward;
                 advanceDistance = Mathf.Min(EffectiveWindupAdvance, Mathf.Max(0, initial.magnitude - MeleeDistance));
-                if (advanceDistance > 0 && !SafeTravel(advanceHeading, advanceDistance)) advanceDistance = 0;
+                if (advanceDistance > 0 && !SafeTravel(advanceHeading, advanceDistance)) advanceBlocked = true;
             }
             if (windup < Mathf.Clamp(AttackCommitFraction, .4f, .85f))
             {
                 combat.Face(target.transform.position, turnSpeed);
                 advanceHeading = transform.forward;
+                // Follow early changes in distance instead of arriving at the
+                // player's old position. This never renews the per-swing budget.
+                Vector3 currentGap = target.transform.position - transform.position; currentGap.y = 0;
+                float required = Mathf.Max(0, currentGap.magnitude - MeleeDistance);
+                advanceDistance = Mathf.Min(EffectiveWindupAdvance, Mathf.Max(advanceDistance, AdvanceTravelled + required));
             }
             else if (!AttackHeadingLocked)
             {
                 advanceHeading = transform.forward; AttackHeadingLocked = true;
             }
-            if (windup >= 1 || advanceDistance <= 0 || (knockback && knockback.BlocksActions)) return Vector3.zero;
+            if (windup >= 1 || advanceBlocked || advanceDistance <= 0 || (knockback && knockback.BlocksActions)) return Vector3.zero;
             float progress = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(.1f, 1, windup));
-            float step = Mathf.Max(0, progress - advanceProgress) * advanceDistance;
+            float remainingFraction = Mathf.Clamp01((progress - advanceProgress) / Mathf.Max(.0001f, 1 - advanceProgress));
+            float step = remainingFraction * Mathf.Max(0, advanceDistance - AdvanceTravelled);
             advanceProgress = progress;
             // Close space along the locked attack line; the last portion never homes
             // sideways after a dodge. Keep the body's original engagement clearance.
             Vector3 toTarget = target.transform.position - transform.position; toTarget.y = 0;
             step = Mathf.Min(step, Mathf.Max(0, Vector3.Dot(toTarget, advanceHeading) - MeleeDistance));
             if (step <= .0001f) return Vector3.zero;
-            if (!SafeTravel(advanceHeading, step)) { advanceDistance = 0; return Vector3.zero; }
+            if (!SafeTravel(advanceHeading, step)) { advanceBlocked = true; return Vector3.zero; }
             IsAdvancing = true;
             return advanceHeading * (step / Time.deltaTime);
         }

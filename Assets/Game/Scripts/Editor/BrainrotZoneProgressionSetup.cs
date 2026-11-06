@@ -33,7 +33,7 @@ namespace SoloLeveling.Combat.Editor
         {
             enemy.freeflowPressure = true;
             enemy.AttackCommitFraction = enemy.combatStyle == BrainrotCombatStyle.Heavy ? .55f : .65f;
-            enemy.maximumWindupAdvance = 1.5f; enemy.minimumContactSpacing = .55f;
+            enemy.maximumWindupAdvance = 4.5f; enemy.minimumContactSpacing = .55f;
         }
 
         [MenuItem("Tools/Brainrots/Author Hybrid Forest Progression")]
