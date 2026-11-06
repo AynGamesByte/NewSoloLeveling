@@ -39,12 +39,12 @@ namespace SoloLeveling.Combat.Editor
                 Check(original.zones.Length == 3 && original.zones.Sum(z => z.population) == 24
                     && original.zones.SelectMany(z => z.spawnPoints).Distinct().Count() == 32,
                     "Forest doubles its planned population to24 while retaining32 authored points");
-                Check(original.zones.All(z => z.maximumGroupSize == 3 && z.spawnActivationDistance == 65)
+                Check(original.zones.All(z => z.maximumGroupSize == 1 && z.pairChance == 0 && z.tripleChance == 0 && z.spawnActivationDistance == 65)
                     && original.zones.Last().EmpoweredQuota == 4, "Groups and nearby activation retain the hybrid empowered proportion");
                 var authored = AssetDatabase.FindAssets("t:Prefab", new[] { BrainrotContentSetup.Prefabs })
                     .Select(g => AssetDatabase.LoadAssetAtPath<GameObject>(AssetDatabase.GUIDToAssetPath(g))).ToArray();
                 Check(authored.Length == 70 && authored.All(a => a.GetComponent<BrainrotEnemy>().attackDistance == 2.15f
-                    && a.GetComponent<BrainrotKnockback>().distance == .85f && a.GetComponent<BrainrotKnockback>().settleDuration == .08f),
+                    && a.GetComponent<BrainrotKnockback>().distance == 1.8f && a.GetComponent<BrainrotKnockback>().settleDuration == .16f),
                     "Seventy authored enemies use wider spacing and stronger bounded recoil");
 
                 fixture = new GameObject("Temporary nearby group checks");

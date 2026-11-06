@@ -122,7 +122,7 @@ namespace SoloLeveling.Combat
             velocity.y = 0;
             float speed = velocity.magnitude;
             float running = allowed && player.IsSprinting
-                ? Mathf.InverseLerp(player.EffectiveWalkSpeed, Mathf.Max(player.EffectiveWalkSpeed + .01f, player.EffectiveRunSpeed), speed) : 0;
+                ? Mathf.Clamp01(speed / Mathf.Max(.1f, player.EffectiveRunSpeed)) : 0;
             float targetFov = Mathf.Clamp(sprintFov, 0, 5) * running;
             float targetDistance = Mathf.Clamp(sprintDistance, 0, .5f) * running;
             // Input and actor translation remain immediate. Only the camera accents

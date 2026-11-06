@@ -8,6 +8,34 @@ namespace SoloLeveling.Combat.Editor
 {
     public static class BrainrotZoneProgressionSetup
     {
+        [MenuItem("Tools/Brainrots/Apply Validated Freeflow Pressure")]
+        public static void ApplyPressure()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+                throw new InvalidOperationException("Exit Play Mode before authoring the existing roster.");
+            var paths = AssetDatabase.FindAssets("t:Prefab", new[] { BrainrotContentSetup.Prefabs }).Select(AssetDatabase.GUIDToAssetPath).ToArray();
+            if (paths.Length != 70 || paths.Any(p => !AssetDatabase.LoadAssetAtPath<GameObject>(p).GetComponent<BrainrotEnemy>()))
+                throw new InvalidOperationException("Expected seventy existing brainrot prefabs.");
+            foreach (var path in paths)
+            {
+                var root = PrefabUtility.LoadPrefabContents(path);
+                try
+                {
+                    ConfigurePressure(root.GetComponent<BrainrotEnemy>());
+                    PrefabUtility.SaveAsPrefabAsset(root, path);
+                }
+                finally { PrefabUtility.UnloadPrefabContents(root); }
+            }
+            Debug.Log("Validated freeflow pressure applied to the existing four styles; HP, damage, models, scenes and spawn configuration preserved.");
+        }
+
+        public static void ConfigurePressure(BrainrotEnemy enemy)
+        {
+            enemy.freeflowPressure = true;
+            enemy.AttackCommitFraction = enemy.combatStyle == BrainrotCombatStyle.Heavy ? .55f : .65f;
+            enemy.maximumWindupAdvance = 1.5f; enemy.minimumContactSpacing = .55f;
+        }
+
         [MenuItem("Tools/Brainrots/Author Hybrid Forest Progression")]
         public static void Apply()
         {
@@ -27,7 +55,8 @@ namespace SoloLeveling.Combat.Editor
             var ui = UnityEngine.Object.FindFirstObjectByType<CombatUI>();
             Font font = ui && ui.enemyStatus ? ui.enemyStatus.font : Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             Undo.RecordObject(balance, "Tune hybrid zone balance");
-            balance.healthPerLevel = .8f; balance.quadraticHealthGrowth = 0; balance.damageGrowthPerLevel = .012f;
+            balance.baseHealth = BrainrotBalanceData.DefaultBaseHealth; balance.healthPerLevel = BrainrotBalanceData.DefaultHealthPerLevel;
+            balance.quadraticHealthGrowth = 0; balance.damageGrowthPerLevel = .012f;
             balance.empoweredHealthMultiplier = 2.1f; balance.empoweredDamageMultiplier = 1.15f;
             balance.empoweredPostureMultiplier = 1.1f; balance.empoweredExperienceMultiplier = 2.5f;
             EditorUtility.SetDirty(balance);
@@ -37,6 +66,7 @@ namespace SoloLeveling.Combat.Editor
                 try
                 {
                     var enemy = root.GetComponent<BrainrotEnemy>();
+                    ConfigurePressure(enemy);
                     if (!enemy.empoweredMarker)
                     {
                         var marker = new GameObject("Empowered Badge", typeof(RectTransform), typeof(Canvas), typeof(BrainrotEmpoweredBillboard));
@@ -118,8 +148,8 @@ namespace SoloLeveling.Combat.Editor
                     var enemy = root.GetComponent<BrainrotEnemy>();
                     var recoil = root.GetComponent<BrainrotKnockback>();
                     enemy.attackDistance = 2.15f; enemy.supportSpacing = .8f;
-                    recoil.distance = .85f; recoil.duration = .17f; recoil.maximumDistance = 1.65f;
-                    recoil.settleDuration = .08f;
+                    recoil.distance = 1.8f; recoil.duration = .21f; recoil.maximumDistance = 3.6f;
+                    recoil.settleDuration = .16f;
                     PrefabUtility.SaveAsPrefabAsset(root, path);
                 }
                 finally { PrefabUtility.UnloadPrefabContents(root); }
@@ -130,7 +160,7 @@ namespace SoloLeveling.Combat.Editor
 
         static void ConfigureCrowd(BrainrotSpawnZone zone)
         {
-            zone.maximumGroupSize = 3; zone.pairChance = .35f; zone.tripleChance = .15f;
+            zone.maximumGroupSize = 1; zone.pairChance = 0; zone.tripleChance = 0;
             zone.groupSpacing = 3; zone.spawnActivationDistance = 65;
         }
 

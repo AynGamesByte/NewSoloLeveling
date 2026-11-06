@@ -14,6 +14,8 @@ namespace SoloLeveling.Combat
         [Min(.02f)] public float bladeRadius = .16f;
         [Tooltip("Small world-space allowance around the weapon, including its shaft/hilt.")]
         [Min(0)] public float contactPadding = .04f;
+        [Tooltip("Extra horizontal length in the weapon's strike direction. Contact width and vertical span stay unchanged.")]
+        [Min(0)] public float tipExtension;
         public float ContactRadius => Mathf.Max(.02f, bladeRadius) + Mathf.Max(0, contactPadding);
         public LayerMask targetMask = 1 << 9;
         public LayerMask environmentMask = 1 << 10;
@@ -21,7 +23,7 @@ namespace SoloLeveling.Combat
         readonly Collider[] overlaps = new Collider[24];
         Vector3 previousBase, previousTip;
         Vector3 previousSecondaryBase, previousSecondaryTip;
-        bool swinging;
+        bool swinging, groundWaveSampled;
         Vector3 lastVisualMotion;
         CharacterCombat cachedOwner;
         void Awake() => cachedOwner = GetComponent<CharacterCombat>();
@@ -29,6 +31,30 @@ namespace SoloLeveling.Combat
         {
             float scale = owner ? owner.StrikeFootprintScale : 1;
             return new Vector3(start.x + (tip.x - start.x) * scale, tip.y, start.z + (tip.z - start.z) * scale);
+        }
+        struct ContactBox
+        {
+            public Vector3 center, half;
+            public Quaternion rotation;
+        }
+        public void ExtendedBox(Vector3 start, Vector3 tip, out Vector3 center, out Vector3 half, out Quaternion rotation)
+        {
+            Vector3 direction = transform.forward; direction.y = 0;
+            if (direction.sqrMagnitude < .00001f) direction = Vector3.forward;
+            direction.Normalize();
+            rotation = Quaternion.LookRotation(direction, Vector3.up);
+            Vector3 localSpan = Quaternion.Inverse(rotation) * (tip - start);
+            float extra = Mathf.Max(0, tipExtension), radius = ContactRadius;
+            // Keep the old contact bounds across and above the strike; extrude
+            // only their forward extent, including reverse grips and fists.
+            center = (start + tip) * .5f + direction * (extra * .5f);
+            half = new Vector3(Mathf.Abs(localSpan.x) * .5f + radius, Mathf.Abs(localSpan.y) * .5f + radius,
+                Mathf.Abs(localSpan.z) * .5f + radius + extra * .5f);
+        }
+        ContactBox Box(Vector3 start, Vector3 tip)
+        {
+            ExtendedBox(start, tip, out var center, out var half, out var rotation);
+            return new ContactBox { center = center, half = half, rotation = rotation };
         }
         // Presentation reads the previous sampled pose; contact sampling remains unchanged.
         public Vector3 VisualBladeMotion
@@ -41,10 +67,11 @@ namespace SoloLeveling.Combat
         }
         public void BeginSwing()
         {
-            hit.Clear(); swinging = true; previousBase = bladeBase.position; previousTip = GroundedTip(cachedOwner, previousBase, bladeTip.position);
+            hit.Clear(); swinging = true; groundWaveSampled = false; previousBase = bladeBase.position;
+            previousTip = GroundedTip(cachedOwner, previousBase, bladeTip.position);
             lastVisualMotion = Vector3.zero;
             if (trail) { trail.Clear(); trail.emitting = false; }
-            if (secondaryBase && secondaryTip) { previousSecondaryBase = secondaryBase.position; previousSecondaryTip = secondaryTip.position; }
+            if (secondaryBase && secondaryTip) { previousSecondaryBase = secondaryBase.position; previousSecondaryTip = GroundedTip(cachedOwner, previousSecondaryBase, secondaryTip.position); }
             if (secondaryTrail) { secondaryTrail.Clear(); secondaryTrail.emitting = false; }
         }
         public void EndSwing() { swinging = false; if (trail) trail.emitting = false; if (secondaryTrail) secondaryTrail.emitting = false; }
@@ -53,6 +80,7 @@ namespace SoloLeveling.Combat
         {
             if (!swinging) return;
             Vector3 currentBase = bladeBase.position, currentTip = GroundedTip(owner, bladeBase.position, bladeTip.position);
+            Vector3 currentSecondaryTip = secondaryBase && secondaryTip ? GroundedTip(owner, secondaryBase.position, secondaryTip.position) : Vector3.zero;
             lastVisualMotion = currentTip - previousTip;
             if (trail) trail.emitting = active;
             if (secondaryTrail) secondaryTrail.emitting = active;
@@ -60,9 +88,13 @@ namespace SoloLeveling.Combat
             {
                 if (owner.CurrentAttack.areaRadius > 0)
                 {
-                    Vector3 center = owner.transform.position + Vector3.up * .5f;
-                    Resolve(owner, Physics.OverlapSphereNonAlloc(center, owner.CurrentAreaRadius, overlaps, targetMask,
-                        QueryTriggerInteraction.Ignore), center, center);
+                    if (owner.CurrentAttack.groundWaveHeight <= 0 || !groundWaveSampled)
+                    {
+                        groundWaveSampled = true;
+                        Vector3 center = owner.transform.position + Vector3.up * .5f;
+                        Resolve(owner, Physics.OverlapSphereNonAlloc(center, owner.CurrentAreaRadius, overlaps, targetMask,
+                            QueryTriggerInteraction.Ignore), center, center);
+                    }
                 }
                 else
                 {
@@ -71,35 +103,67 @@ namespace SoloLeveling.Combat
                     Sweep(owner, Vector3.Lerp(previousBase, currentBase, sweepFrom), Vector3.Lerp(previousTip, currentTip, sweepFrom),
                         Vector3.Lerp(previousBase, currentBase, sweepTo), Vector3.Lerp(previousTip, currentTip, sweepTo));
                     if (secondaryBase && secondaryTip)
-                        Sweep(owner, Vector3.Lerp(previousSecondaryBase, secondaryBase.position, sweepFrom), Vector3.Lerp(previousSecondaryTip, secondaryTip.position, sweepFrom),
-                            Vector3.Lerp(previousSecondaryBase, secondaryBase.position, sweepTo), Vector3.Lerp(previousSecondaryTip, secondaryTip.position, sweepTo));
+                        Sweep(owner, Vector3.Lerp(previousSecondaryBase, secondaryBase.position, sweepFrom), Vector3.Lerp(previousSecondaryTip, currentSecondaryTip, sweepFrom),
+                            Vector3.Lerp(previousSecondaryBase, secondaryBase.position, sweepTo), Vector3.Lerp(previousSecondaryTip, currentSecondaryTip, sweepTo));
                 }
             }
             previousBase = currentBase; previousTip = currentTip;
-            if (secondaryBase && secondaryTip) { previousSecondaryBase = secondaryBase.position; previousSecondaryTip = secondaryTip.position; }
+            if (secondaryBase && secondaryTip) { previousSecondaryBase = secondaryBase.position; previousSecondaryTip = currentSecondaryTip; }
         }
         void Sweep(CharacterCombat owner, Vector3 fromBase, Vector3 fromTip, Vector3 toBase, Vector3 toTip)
         {
             float radius = ContactRadius;
-            int samples = Mathf.Clamp(Mathf.CeilToInt(Mathf.Max(Vector3.Distance(fromBase, toBase), Vector3.Distance(fromTip, toTip)) / (radius * .65f)), 1, 48);
+            float travel = Mathf.Max(Vector3.Distance(fromBase, toBase), Vector3.Distance(fromTip, toTip));
+            if (tipExtension > 0)
+            {
+                var from = Box(fromBase, fromTip); var to = Box(toBase, toTip);
+                Vector3 fromAxis = from.rotation * Vector3.forward * from.half.z, toAxis = to.rotation * Vector3.forward * to.half.z;
+                travel = Mathf.Max(travel, Mathf.Max(Vector3.Distance(from.center + fromAxis, to.center + toAxis),
+                    Vector3.Distance(from.center - fromAxis, to.center - toAxis)));
+            }
+            int samples = Mathf.Clamp(Mathf.CeilToInt(travel / (radius * .65f)), 1, 48);
             for (int i = 0; i <= samples && owner.IsAttacking; i++)
             {
                 float t = i / (float)samples;
                 Vector3 start = Vector3.Lerp(fromBase, toBase, t);
                 Vector3 tip = Vector3.Lerp(fromTip, toTip, t);
-                Resolve(owner, Physics.OverlapCapsuleNonAlloc(start, tip, radius, overlaps, targetMask, QueryTriggerInteraction.Ignore), start, tip);
+                if (tipExtension > 0)
+                {
+                    var box = Box(start, tip);
+                    Resolve(owner, Physics.OverlapBoxNonAlloc(box.center, box.half, overlaps, box.rotation, targetMask,
+                        QueryTriggerInteraction.Ignore), start, tip, box);
+                }
+                else Resolve(owner, Physics.OverlapCapsuleNonAlloc(start, tip, radius, overlaps, targetMask, QueryTriggerInteraction.Ignore), start, tip);
             }
         }
-        void Resolve(CharacterCombat owner, int count, Vector3 start, Vector3 tip)
+        void Resolve(CharacterCombat owner, int count, Vector3 start, Vector3 tip, ContactBox? extended = null)
         {
             for (int i = 0; i < count && owner.IsAttacking; i++)
             {
                 var target = overlaps[i].GetComponentInParent<CharacterCombat>();
                 if (!target || target == owner || target.team == owner.team || target.Health.IsDead || hit.Contains(target) || Obstructed(owner, target)) continue;
-                hit.Add(target);
+                if (owner.CurrentAttack.groundWaveHeight > 0 && owner.CurrentAttack.areaRadius > 0)
+                {
+                    Vector3 planar = target.transform.position - owner.transform.position; planar.y = 0;
+                    // The visible boundary is authoritative, and the shock is one instant
+                    // at landing: clearing it once must not cause a delayed hit on descent.
+                    if (planar.sqrMagnitude > owner.CurrentAreaRadius * owner.CurrentAreaRadius ||
+                        overlaps[i].bounds.min.y > owner.transform.position.y + owner.CurrentAttack.groundWaveHeight) continue;
+                }
                 Vector3 segment = tip - start;
                 float along = segment.sqrMagnitude > .00001f ? Mathf.Clamp01(Vector3.Dot(overlaps[i].bounds.center - start, segment) / segment.sqrMagnitude) : 0;
-                Vector3 contact = overlaps[i].ClosestPoint(start + segment * along);
+                Vector3 point = start + segment * along;
+                if (extended.HasValue)
+                {
+                    var box = extended.Value;
+                    Vector3 local = Quaternion.Inverse(box.rotation) * (overlaps[i].bounds.center - box.center);
+                    local = new Vector3(Mathf.Clamp(local.x, -box.half.x, box.half.x), Mathf.Clamp(local.y, -box.half.y, box.half.y),
+                        Mathf.Clamp(local.z, -box.half.z, box.half.z));
+                    point = box.center + box.rotation * local;
+                }
+                Vector3 contact = overlaps[i].ClosestPoint(point);
+                if (extended.HasValue && Physics.Linecast(start, contact, environmentMask, QueryTriggerInteraction.Ignore)) continue;
+                hit.Add(target);
                 var previousFeedbackSource = CombatFeedback.BeginContact(owner);
                 try { target.ReceiveHit(owner, owner.CurrentAttack, contact); }
                 finally { CombatFeedback.EndContact(previousFeedbackSource); }
@@ -114,9 +178,16 @@ namespace SoloLeveling.Combat
         void DrawContact(Transform start, Transform end)
         {
             if (!start || !end) return;
+            Gizmos.color = new Color(1, .6f, .1f, .8f);
             Gizmos.DrawLine(start.position, end.position);
             Gizmos.DrawWireSphere(start.position, ContactRadius);
             Gizmos.DrawWireSphere(end.position, ContactRadius);
+            if (tipExtension <= 0) return;
+            Gizmos.color = new Color(.1f, .65f, 1, .9f);
+            ExtendedBox(start.position, end.position, out var center, out var half, out var rotation);
+            Matrix4x4 before = Gizmos.matrix;
+            Gizmos.matrix = Matrix4x4.TRS(center, rotation, Vector3.one);
+            Gizmos.DrawWireCube(Vector3.zero, half * 2); Gizmos.matrix = before;
         }
     }
 }

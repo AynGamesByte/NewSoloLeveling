@@ -8,19 +8,17 @@ namespace SoloLeveling.Combat
     public sealed class PlayerController : MonoBehaviour
     {
         public CameraController cameraRig;
-        public float walkSpeed = 3.2f;
         public float runSpeed = 7.2f;
         [Min(0)] public float maximumRunSpeed = 25;
-        public float EffectiveRunSpeed => Mathf.Lerp(Mathf.Max(0, runSpeed), Mathf.Max(runSpeed, maximumRunSpeed),
+        public float ProgressedRunSpeed => Mathf.Lerp(Mathf.Max(0, runSpeed), Mathf.Max(runSpeed, maximumRunSpeed),
             combat && combat.Stats ? combat.Stats.ActionSpeedProgress : 0);
-        public float EffectiveWalkSpeed => Mathf.Max(0, walkSpeed) * Mathf.Lerp(1, 1.5f,
-            combat && combat.Stats ? combat.Stats.ActionSpeedProgress : 0);
+        public float EffectiveRunSpeed => baseSpeedMode ? Mathf.Max(0, runSpeed) : ProgressedRunSpeed;
         [Header("Movement through an attack")]
         [Range(0, 1)] public float attackMovementFraction = .35f;
         [Min(0)] public float maximumAttackMoveSpeed = 3.8f;
-        [Tooltip("Run is the default movement mode. H toggles walking without changing attack modifiers.")]
-        [SerializeField] bool runMode = true;
-        public bool RunModeEnabled => runMode;
+        [Tooltip("T caps movement at base run speed. Attack, dodge and jump speed upgrades are preserved.")]
+        [SerializeField] bool baseSpeedMode;
+        public bool BaseSpeedModeEnabled => baseSpeedMode;
         [Tooltip("Legacy serialized tuning; horizontal input now responds immediately.")]
         public float acceleration = 26;
         [Tooltip("Legacy serialized tuning; releasing movement now stops immediately.")]
@@ -87,7 +85,7 @@ namespace SoloLeveling.Combat
             }
             ValidateLock();
             if (keyboard.tabKey.wasPressedThisFrame) ToggleLock();
-            if (keyboard.hKey.wasPressedThisFrame) ToggleMovementMode();
+            if (keyboard.tKey.wasPressedThisFrame) ToggleBaseSpeedMode();
             bool shift = keyboard.leftShiftKey.isPressed || keyboard.rightShiftKey.isPressed;
             combat.SetGuard(mouse.rightButton.isPressed && !combat.Health.IsDead);
             if (keyboard.rKey.wasPressedThisFrame)
@@ -99,11 +97,11 @@ namespace SoloLeveling.Combat
             Vector3 direction = forward * input.y + right * input.x;
             if (keyboard.leftAltKey.wasPressedThisFrame) combat.TryDodge(direction);
             if (keyboard.spaceKey.wasPressedThisFrame) RequestJump();
-            Move(direction, runMode && !combat.IsGuarding);
+            Move(direction, !combat.IsGuarding);
             if (mouse.leftButton.wasPressedThisFrame) combat.TryAttack(shift, Airborne);
         }
         public void RequestJump() { if (combat.CanAct && !combat.IsAttacking && !combat.IsDodging) jumpRequested = Time.time; }
-        public void ToggleMovementMode() => runMode = !runMode;
+        public void ToggleBaseSpeedMode() => baseSpeedMode = !baseSpeedMode;
         public void SetUIInputBlocked(bool blocked)
         {
             uiInputBlocked = blocked;
@@ -128,7 +126,7 @@ namespace SoloLeveling.Combat
                 jumpRequested = -100; lastGrounded = -100; airborneSinceGround = true;
                 JumpSequence++; Jumped?.Invoke();
             }
-            float baseSpeed = sprint ? EffectiveRunSpeed : EffectiveWalkSpeed;
+            float baseSpeed = combat.IsGuarding ? Mathf.Min(EffectiveRunSpeed, Mathf.Max(0, runSpeed)) : EffectiveRunSpeed;
             float moveSpeed = baseSpeed * combat.MovementScale;
             if (combat.IsAttacking && combat.CanAct) moveSpeed = AttackMoveSpeed(baseSpeed);
             else followingAttack = false;
@@ -152,10 +150,10 @@ namespace SoloLeveling.Combat
                 verticalVelocity = -2;
             }
             ValidateLock();
-            if (combat.CanAct && !combat.IsDodging)
+            if (combat.CanAct && !combat.IsDodging && !combat.IsGuarding)
             {
                 if (sprint && !combat.IsAttacking && direction.sqrMagnitude > .01f) transform.rotation = Quaternion.LookRotation(direction);
-                else if (LockTarget) combat.Face(LockTarget.transform.position, combat.IsAttacking ? 140 : turnSpeed);
+                else if (LockTarget && !combat.IsAttacking) combat.Face(LockTarget.transform.position, turnSpeed);
                 else if (!combat.IsAttacking && direction.sqrMagnitude > .01f) transform.rotation = Quaternion.LookRotation(direction);
             }
         }
@@ -173,7 +171,7 @@ namespace SoloLeveling.Combat
             if (combat.IsHeavyAttack) cruise *= .7f;
             float t = combat.AttackNormalizedTime;
             if (t < attack.activeStart)
-                return Mathf.SmoothStep(attackEntrySpeed, cruise, Mathf.InverseLerp(0, Mathf.Max(.01f, attack.activeStart), t));
+                return Mathf.SmoothStep(Mathf.Min(attackEntrySpeed, baseSpeed), cruise, Mathf.InverseLerp(0, Mathf.Max(.01f, attack.activeStart), t));
             // Combo branches retain combat pace; only the final recovery returns to full running.
             return Mathf.SmoothStep(cruise, baseSpeed, Mathf.InverseLerp(Mathf.Max(attack.activeEnd, attack.comboAcceptFrom), .985f, t));
         }
@@ -194,7 +192,7 @@ namespace SoloLeveling.Combat
             if (moving && !wasMoving) { MovementStartSequence++; MovementStarted?.Invoke(); }
             wasMoving = moving;
             combat.Animation.Locomotion(ActualPlanarVelocity.magnitude / Mathf.Max(.1f, EffectiveRunSpeed), Grounded && verticalVelocity <= 0,
-                combat.IsGuarding, combat.Stats ? combat.Stats.LocomotionSpeedMultiplier : 1, jumpTimeScale);
+                combat.IsGuarding, !baseSpeedMode && combat.Stats ? combat.Stats.LocomotionSpeedMultiplier : 1, jumpTimeScale);
         }
         void ValidateLock()
         {
@@ -212,6 +210,89 @@ namespace SoloLeveling.Combat
                 float distance = Vector3.Distance(transform.position, target.transform.position);
                 if (distance < nearest && !combat.hitDetection.Obstructed(combat, target)) { nearest = distance; LockTarget = target; }
             }
+        }
+        public CharacterCombat SelectAttackTarget(float range, CharacterCombat preferred = null)
+        {
+            if (!combat || !combat.hitDetection || range <= 0) return null;
+            float rangeSquared = range * range;
+            if (ValidAttackTarget(LockTarget, rangeSquared)) return LockTarget;
+            if (ValidAttackTarget(preferred, rangeSquared)) return preferred;
+            var lens = cameraRig ? cameraRig.GetComponent<Camera>() : null;
+            Vector3 heading = AttackMovementIntent;
+            heading.y = 0;
+            bool directed = heading.sqrMagnitude > .01f;
+            if (!directed) heading = cameraRig ? cameraRig.LookRotation * Vector3.forward : transform.forward;
+            heading.y = 0;
+            if (heading.sqrMagnitude < .00001f) heading = transform.forward;
+            heading.Normalize();
+            CharacterCombat selected = null;
+            float best = float.MaxValue;
+            foreach (var target in CharacterCombat.All)
+            {
+                if (!ValidAttackTarget(target, rangeSquared)) continue;
+                Vector3 offset = target.transform.position - transform.position; offset.y = 0;
+                float distance = offset.magnitude;
+                float alignment = distance > .001f ? Vector3.Dot(heading, offset / distance) : 1;
+                bool visible = alignment > 0;
+                float screenDistance = (1 - alignment) * .5f;
+                if (lens && lens.isActiveAndEnabled)
+                {
+                    Vector3 screen = lens.WorldToViewportPoint(target.AimPoint);
+                    visible = screen.z > 0 && screen.x >= 0 && screen.x <= 1 && screen.y >= 0 && screen.y <= 1;
+                    screenDistance = Mathf.Min(2, new Vector2(screen.x - .5f, screen.y - .5f).magnitude * 2);
+                }
+                // Far, unseen opponents need deliberate directional input. Nearby
+                // opponents remain selectable all around the player in a crowd.
+                if (!visible && distance > Mathf.Min(range, 3.25f) && !(directed && alignment > .5f)) continue;
+                float score = distance / range * .6f + (1 - alignment) * (directed ? 3 : .45f)
+                    + screenDistance * (directed ? .65f : 1.8f) + (visible ? 0 : 2.2f);
+                if (score < best) { best = score; selected = target; }
+            }
+            return selected;
+        }
+        bool ValidAttackTarget(CharacterCombat target, float rangeSquared)
+        {
+            if (!target || !target.isActiveAndEnabled || target == combat || target.team == combat.team
+                || !target.Health || target.Health.IsDead) return false;
+            Vector3 offset = target.transform.position - transform.position;
+            if (Mathf.Abs(offset.y) > 1.5f) return false;
+            offset.y = 0;
+            return offset.sqrMagnitude <= rangeSquared && !combat.hitDetection.Obstructed(combat, target);
+        }
+        public CharacterCombat SelectGuardThreat(float range)
+        {
+            if (!combat || !combat.hitDetection || range <= 0) return null;
+            CharacterCombat selected = null;
+            float best = float.MaxValue;
+            foreach (var target in CharacterCombat.All)
+            {
+                if (!ValidAttackTarget(target, range * range) || !target.IsAttacking
+                    || (!target.CanAct && !target.HasAttackArmor) || target.Phase == AttackPhase.Recovery) continue;
+                var attack = target.CurrentAttack;
+                if (target.AttackNormalizedTime > attack.activeEnd) continue;
+                var brainrot = target.GetComponent<BrainrotEnemy>();
+                var legacy = target.GetComponent<EnemyAI>();
+                if ((brainrot && brainrot.Target && brainrot.Target != combat)
+                    || (legacy && legacy.target && legacy.target != combat)) continue;
+                Vector3 incoming = transform.position - target.transform.position; incoming.y = 0;
+                float distance = incoming.magnitude;
+                if (attack.areaRadius > 0)
+                {
+                    if (distance > target.CurrentAreaRadius) continue;
+                }
+                else
+                {
+                    if (distance > .001f && Vector3.Dot(target.transform.forward, incoming / distance) < .15f) continue;
+                    float reach = brainrot ? brainrot.MeleeDistance + .35f : legacy ? legacy.attackDistance + .6f : 2.5f;
+                    float remainingTravel = Mathf.Max(0, attack.forwardTravel) * (1 - Mathf.InverseLerp(attack.activeStart,
+                        attack.activeEnd, target.AttackNormalizedTime));
+                    if (distance > reach + remainingTravel) continue;
+                }
+                float contactTime = Mathf.Max(0, attack.activeStart - target.AttackNormalizedTime) * attack.Duration(target.EffectiveAttackSpeed);
+                float score = contactTime + distance * .002f;
+                if (score < best) { best = score; selected = target; }
+            }
+            return selected;
         }
         public void ResetMotion()
         {

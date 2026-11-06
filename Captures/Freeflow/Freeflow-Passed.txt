@@ -1,0 +1,58 @@
+CombatTest: actual Play Mode checks
+PASS: Scene has editable7m selection,3m approach and10 percent held-guard chip
+PASS: Player prefab retains the freeflow tuning
+PASS: A centered visible enemy wins over a closer screen-edge enemy
+PASS: Unchanged intent produces deterministic target selection
+PASS: A valid explicit lock takes priority over automatic selection
+PASS: A valid parry-followup target takes priority without requiring lock
+PASS: An out-of-range preferred target falls back to another valid enemy
+PASS: Deliberate lateral movement selects the opponent in that direction
+PASS: Automatic selection cannot target through an environmental wall
+PASS: Enemies on another vertical floor are excluded
+PASS: A close opponent behind the player is available without manual lock
+PASS: Dead opponents are excluded immediately
+PASS: Select freeflow weapon 0
+PASS: Weapon 0 starts a normal swing with bounded approach to a6m target
+PASS: Weapon 0 reaches6m via real movement and active contact within unchanged hit volume
+PASS: Select freeflow weapon 1
+PASS: Weapon 1 starts a normal swing with bounded approach to a6m target
+PASS: Weapon 1 reaches6m via real movement and active contact within unchanged hit volume
+PASS: Select freeflow weapon 2
+PASS: Weapon 2 starts a normal swing with bounded approach to a6m target
+PASS: Weapon 2 reaches6m via real movement and active contact within unchanged hit volume
+PASS: Select freeflow weapon 3
+PASS: Weapon 3 starts a normal swing with bounded approach to a6m target
+PASS: Weapon 3 reaches6m via real movement and active contact within unchanged hit volume
+PASS: Select freeflow weapon 4
+PASS: Weapon 4 starts a normal swing with bounded approach to a6m target
+PASS: Weapon 4 reaches6m via real movement and active contact within unchanged hit volume
+PASS: Select freeflow weapon 5
+PASS: Weapon 5 starts a normal swing with bounded approach to a6m target
+PASS: Weapon 5 reaches6m via real movement and active contact within unchanged hit volume
+PASS: Select freeflow weapon 6
+PASS: Weapon 6 starts a normal swing with bounded approach to a6m target
+PASS: Weapon 6 reaches6m via real movement and active contact within unchanged hit volume
+PASS: Select freeflow weapon 7
+PASS: Weapon 7 starts a normal swing with bounded approach to a6m target
+PASS: Weapon 7 reaches6m via real movement and active contact within unchanged hit volume
+PASS: An attack turns sharply toward a close side opponent without moving the camera
+PASS: A buffered combo automatically switches from a dead opponent to the next visible target
+PASS: Opposing input cancels the automatic approach immediately
+PASS: UI blocking prevents automatic targeting and approach
+PASS: An incoming rear attack is recognized during its windup
+PASS: Guard-cancel fixture begins an actual player attack
+PASS: A fresh block cancels immediately and turns the body toward the rear attacker without spinning the camera
+PASS: A timed rear parry deflects and takes zero HP damage
+PASS: Held guard blocks a side strike with10 percent chip and posture pressure without tracking the source (result=Blocked, HP=2/2, posture=0/8, turn=0)
+PASS: Holding block never rearms the parry window
+PASS: Rapid release and repress preserves the anti-spam rearm requirement
+PASS: A strike arriving during the fresh parry window turns to its actual source at contact
+PASS: An enemy attacking a different actor cannot steal defensive facing
+PASS: The same incoming attack is eligible when it targets the player
+PASS: An ordinary attack facing away is not an incoming threat
+PASS: An out-of-reach ordinary swing does not turn the player
+PASS: NPC guard remains directional and does not inherit the player's360 degree protection
+PASS: A real LMB press acquires a target without TAB
+PASS: A real RMB press turns toward the incoming rear attack
+RESULT: PASS
+All checks passed.

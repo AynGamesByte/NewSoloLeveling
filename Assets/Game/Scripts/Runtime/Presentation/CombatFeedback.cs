@@ -16,6 +16,12 @@ namespace SoloLeveling.Combat
         public ParticleSystem slamWave;
         [Range(0, 1)] public float cameraImpactScale = 1;
         [Range(0, 1)] public float hitStopScale = 1;
+        [Header("Enemy ground impact camera")]
+        [Range(0, 1)] public float slamOutsideCameraRatio = .45f;
+        [Min(1)] public float slamCameraFalloffDistance = 12;
+        public int SlamCameraCount { get; private set; }
+        public float LastSlamCameraStrength { get; private set; }
+        public bool LastSlamCameraInside { get; private set; }
         [Header("Crowd impact rhythm")]
         [Tooltip("Maximum real-time hit-stop window for one player swing, including stronger follow-up contacts.")]
         [Range(.02f, .12f)] public float swingHitStopBudget = .075f;
@@ -45,6 +51,8 @@ namespace SoloLeveling.Combat
         float feedbackStopDeadline = float.PositiveInfinity;
         CharacterCombat contactSource, swingSource;
         uint accentSequence;
+        CharacterCombat lastSlamSource;
+        uint lastSlamSequence;
         int swingPriority;
         float swingStopDeadline;
         PlayerController locomotionPlayer;
@@ -55,6 +63,8 @@ namespace SoloLeveling.Combat
         uint avoidedDodge;
         public int DodgeAvoidanceCount { get; private set; }
         public int ThreatCueCount { get; private set; }
+        public int RedirectedThreatCueCount { get; private set; }
+        public Vector3 LastThreatCuePoint { get; private set; }
         public int GroundCutCount { get; private set; }
 
         public static void DodgeAvoided(CharacterCombat defender, Vector3 point, CharacterCombat attacker)
@@ -86,9 +96,28 @@ namespace SoloLeveling.Combat
             if (lens)
             {
                 Vector3 screen = lens.WorldToViewportPoint(point);
-                if (screen.z <= 0 || screen.x < -.1f || screen.x > 1.1f || screen.y < -.1f || screen.y > 1.1f) return;
+                if (screen.z <= 0 || screen.x < -.1f || screen.x > 1.1f || screen.y < -.1f || screen.y > 1.1f)
+                {
+                    var enemy = source.GetComponent<BrainrotEnemy>();
+                    var defender = player.GetComponent<CharacterCombat>();
+                    if (!enemy || !enemy.freeflowPressure || enemy.Target != defender
+                        || source.hitDetection.Obstructed(source, defender)) return;
+                    // The same pooled world glint is placed by the visible shoulder.
+                    // This warns about a rear/flank attack without rotating the camera
+                    // or adding a runtime HUD. The side still follows the actual source.
+                    Vector3 incoming = source.transform.position - player.transform.position;
+                    float side = Vector3.Dot(lens.transform.right, incoming) < 0 ? -1 : 1;
+                    Vector3 anchor = lens.WorldToViewportPoint(defender.AimPoint);
+                    if (anchor.z <= lens.nearClipPlane) return;
+                    Vector3 viewport = new Vector3(Mathf.Clamp(anchor.x + side * .14f, .12f, .88f),
+                        Mathf.Clamp(anchor.y + .1f, .18f, .78f), Mathf.Max(lens.nearClipPlane + .5f, anchor.z - .25f));
+                    point = lens.ViewportToWorldPoint(viewport);
+                    direction = incoming.sqrMagnitude > .001f ? incoming.normalized : direction;
+                    instance.RedirectedThreatCueCount++;
+                }
             }
             instance.ThreatCueCount++;
+            instance.LastThreatCuePoint = point;
             float scale = instance.visualProfile ? instance.visualProfile.Evaluate(instance.CurrentSpectacleTier).x : 1;
             instance.Visual(CombatVisualEvent.ThreatCue, point, direction, false, Mathf.Clamp(strength, .7f, 1.3f) / Mathf.Max(.1f, scale));
         }
@@ -267,9 +296,13 @@ namespace SoloLeveling.Combat
             bool finisher = beat != null && attacker.weapon.LightAttackCount > 1
                 && attacker.ComboIndex == attacker.weapon.LightAttackCount - 1;
             bool mainAccent = instance.ClaimSwingAccent(attacker, critical || heavy || finisher ? 2 : 1, out float stopDeadline);
+            // The landing already supplied the radial camera response, including for
+            // jump evasions. HP contact keeps its VFX and hit-stop without a second kick.
+            bool landingOwnsCamera = areaImpact && attacker && instance.lastSlamSource == attacker
+                && instance.lastSlamSequence == attacker.AttackSequence;
             instance.Visual(areaImpact ? CombatVisualEvent.SlamHit : critical || heavy || finisher ? CombatVisualEvent.HeavyHit : CombatVisualEvent.Hit, point,
                 areaImpact ? Vector3.down : StrikeDirection(attacker, attacker ? target.transform.position - attacker.transform.position : target.transform.forward),
-                camera: mainAccent, size: (beat?.impact ?? 1) * (weapon?.impact ?? 1), cameraScale: (beat?.camera ?? 1) * (weapon?.camera ?? 1),
+                camera: mainAccent && !landingOwnsCamera, size: (beat?.impact ?? 1) * (weapon?.impact ?? 1), cameraScale: (beat?.camera ?? 1) * (weapon?.camera ?? 1),
                 releaseDelay: (beat?.releaseDelay ?? 0) + (weapon?.releaseDelay ?? 0));
             var feedback = critical ? instance.criticalFeedback : heavy ? instance.heavyHitFeedback : instance.hitFeedback;
             if (!PlayFeel(feedback, point, (areaImpact ? 1.4f : beat?.hitStop ?? 1) * (weapon?.hitStop ?? 1), mainAccent, stopDeadline))
@@ -285,14 +318,47 @@ namespace SoloLeveling.Combat
                 camera: mainAccent, cinematicFocus: point + launch.normalized * 1.2f);
             PlayFeel(instance.deathFeedback, point, impact: mainAccent, stopDeadline: stopDeadline);
         }
-        public static void Slam(Vector3 point, float radius)
+        public static void Slam(Vector3 point, float radius, CharacterCombat source = null)
         {
             if (!instance) return;
+            if (source)
+            {
+                if (instance.lastSlamSource == source && instance.lastSlamSequence == source.AttackSequence) return;
+                instance.lastSlamSource = source; instance.lastSlamSequence = source.AttackSequence;
+            }
             float scale = instance.visualProfile ? instance.visualProfile.Evaluate(instance.CurrentSpectacleTier).x : 1;
             // The ground shockwave follows the actual AoE radius, independently of player spectacle.
-            instance.Visual(CombatVisualEvent.SlamGround, point, Vector3.down, size: radius / (3 * Mathf.Max(.1f, scale)));
+            instance.Visual(CombatVisualEvent.SlamGround, point, Vector3.down, camera: false, size: radius / (3 * Mathf.Max(.1f, scale)));
             if (instance.slamWave) { var main = instance.slamWave.main; main.startSize = radius * 2; }
-            if (!PlayFeel(instance.slamFeedback, point + Vector3.up * .08f)) instance.Burst(point, new Color(.65f, .5f, .25f), 24);
+            instance.SlamCamera(point, radius);
+            // A landing is felt even without damage, but a successful jump never freezes time.
+            if (!PlayFeel(instance.slamFeedback, point + Vector3.up * .08f, impact: false)) instance.Burst(point, new Color(.65f, .5f, .25f), 24);
+        }
+        void SlamCamera(Vector3 point, float radius)
+        {
+            LastSlamCameraStrength = 0; LastSlamCameraInside = false;
+            if (!cameraRig || !cameraRig.isActiveAndEnabled || !cameraRig.player
+                || float.IsNaN(radius) || float.IsInfinity(radius) || radius <= 0) return;
+            Vector3 radial = cameraRig.player.transform.position - point; radial.y = 0;
+            float distance = radial.magnitude;
+            if (float.IsNaN(distance) || float.IsInfinity(distance)) return;
+            bool inside = distance <= radius;
+            float influence = inside ? 1 : Mathf.Clamp01(slamOutsideCameraRatio) *
+                (1 - Mathf.SmoothStep(0, 1, Mathf.InverseLerp(radius, radius + Mathf.Max(1, slamCameraFalloffDistance), distance)));
+            float intensity = influence * Mathf.Clamp01(cameraImpactScale);
+            LastSlamCameraInside = inside; LastSlamCameraStrength = intensity;
+            if (intensity <= .0001f) return;
+            // Enemy impact strength must not depend on how far the player has levelled.
+            // Reuse the authored heavy contact preset and the camera's bounded envelope.
+            var accent = visualProfile ? visualProfile.Find(CombatVisualEvent.SlamHit) : null;
+            float side = Vector3.Dot(radial, cameraRig.LookRotation * Vector3.right) < 0 ? -1 : 1;
+            cameraRig.Impact(Vector3.down + radial.normalized * .2f,
+                (accent != null ? accent.kick : .23f) * intensity,
+                (accent != null ? accent.zoom : 6) * intensity,
+                (accent != null ? accent.roll : 1.2f) * side * intensity,
+                accent != null ? accent.duration : .4f);
+            cameraRig.Shake((accent != null ? accent.shake : .12f) * intensity);
+            SlamCameraCount++;
         }
         public static void Emit(HitResult result, Vector3 point, Vector3 direction = default)
         {

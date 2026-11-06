@@ -58,7 +58,7 @@ namespace SoloLeveling.Combat
             {
                 Vector3 away = transform.position - attacker.transform.position; away.y = 0;
                 if (away.sqrMagnitude < .0001f) away = attacker.transform.forward;
-                knockback.Kick(away, heavy || critical ? 1.5f : 1);
+                knockback.Kick(away, (heavy || critical ? 1.5f : 1) * combat.LastHitDisplacementScale, combat.LastHitStopsMovement);
             }
             if (Time.unscaledTime < protectVisualUntil) return;
             Play(critical || heavy ? criticalFeedback : hitFeedback, point);

@@ -28,14 +28,14 @@ namespace SoloLeveling.Combat.Editor
             var input = Object.FindFirstObjectByType<PlayerController>(); var player = input.GetComponent<CharacterCombat>();
             var camera = input.cameraRig; var lens = camera.GetComponent<Camera>();
             var spawner = Object.FindFirstObjectByType<BrainrotSpawner>();
-            bool inputBefore = input.enabled, spawnBefore = spawner.enabled, runBefore = input.RunModeEnabled;
+            bool inputBefore = input.enabled, spawnBefore = spawner.enabled, baseBefore = input.BaseSpeedModeEnabled;
             spawner.enabled = false;
             foreach (var ai in Object.FindObjectsByType<BrainrotEnemy>(FindObjectsSortMode.None)) Object.Destroy(ai.gameObject);
             originalKeyboard = Keyboard.current; originalMouse = Mouse.current;
             testKeyboard = InputSystem.AddDevice<Keyboard>("CameraEaseKeyboard"); testMouse = InputSystem.AddDevice<Mouse>("CameraEaseMouse");
             InputSystem.QueueStateEvent(testKeyboard, new KeyboardState()); InputSystem.QueueStateEvent(testMouse, new MouseState());
             input.enabled = true; drivingInput = true;
-            if (!input.RunModeEnabled) input.ToggleMovementMode();
+            if (input.BaseSpeedModeEnabled) input.ToggleBaseSpeedMode();
             try
             {
                 player.Respawn(); Place(player, new Vector3(5, .04f, 29), Quaternion.identity); yield return .4f;
@@ -91,7 +91,7 @@ namespace SoloLeveling.Combat.Editor
                 testKeyboard = null; testMouse = null;
                 if (originalKeyboard != null && originalKeyboard.added) originalKeyboard.MakeCurrent();
                 if (originalMouse != null && originalMouse.added) originalMouse.MakeCurrent();
-                if (input.RunModeEnabled != runBefore) input.ToggleMovementMode();
+                if (input.BaseSpeedModeEnabled != baseBefore) input.ToggleBaseSpeedMode();
                 player.Respawn(); input.enabled = inputBefore; spawner.enabled = spawnBefore;
             }
             yield return .2f;

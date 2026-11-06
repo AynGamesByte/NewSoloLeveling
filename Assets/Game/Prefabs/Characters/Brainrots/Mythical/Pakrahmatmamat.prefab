@@ -1525,6 +1525,10 @@ MonoBehaviour:
   guardReaction: {fileID: 0}
   hitReaction: {fileID: 0}
   visual: {fileID: 4250313867440318492}
+  playerWindupSpeed: 1.5
+  playerHeavyWindupSpeed: 1.2
+  playerAttackBlend: 0.045
+  playerLocomotionBlend: 0.06
   playerAttackAccents: 1
   torsoCoil: 16
   torsoLean: 7
@@ -1555,6 +1559,7 @@ MonoBehaviour:
   secondaryTrail: {fileID: 0}
   bladeRadius: 0.25
   contactPadding: 0.04
+  tipExtension: 0
   targetMask:
     serializedVersion: 2
     m_Bits: 512
@@ -1581,6 +1586,7 @@ MonoBehaviour:
   deflectWindow: 0.18
   deflectCooldown: 0.48
   deflectReleaseToRearm: 0.18
+  playerBlockChipFraction: 0.1
   inputBuffer: 0.3
   deathblowRange: 2.35
   autoRespawn: 0
@@ -1648,7 +1654,11 @@ MonoBehaviour:
   slamCooldown: 5.5
   aerialChance: 0.18
   combatStyle: 0
-  seriesChance: 0.28
+  freeflowPressure: 1
+  AttackCommitFraction: 0.65
+  maximumWindupAdvance: 1.5
+  minimumContactSpacing: 0.55
+  seriesChance: 0.65
   seriesGap: {x: 0.1, y: 0.18}
   seriesRecovery: {x: 0.55, y: 0.85}
   coordinateGroup: 1
@@ -1724,10 +1734,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f84dd2c9e4b7a2c45bfdd9913241c10e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SoloLeveling.Combat.BrainrotKnockback
-  distance: 0.85
-  duration: 0.17
-  settleDuration: 0.08
-  maximumDistance: 1.65
+  distance: 1.8
+  duration: 0.21
+  settleDuration: 0.16
+  maximumDistance: 3.6
   maxGroundDrop: 0.5
   environmentMask:
     serializedVersion: 2

@@ -113,7 +113,8 @@ namespace SoloLeveling.Combat.Editor
                 input.enabled = false; TacticPositions(player, enemy, -2.7f); input.enabled = true; Cursor.lockState = CursorLockMode.None;
                 yield return .15f;
                 player.TryAttack(false);
-                Check(!player.AssistedTarget && player.PlannedAssistTravel == 0, "Assist never acquires a target behind the player");
+                Check(player.AssistedTarget == enemy && player.PlannedAssistTravel <= player.assistMaxTravel,
+                    "Freeflow can acquire a nearby rear opponent without manual lock");
                 while (player.IsAttacking) yield return null;
 
                 input.enabled = false; TacticPositions(player, enemy, 2.7f); input.enabled = true; Cursor.lockState = CursorLockMode.None;
@@ -130,7 +131,8 @@ namespace SoloLeveling.Combat.Editor
                 typeof(PlayerController).GetMethod("Move", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)
                     .Invoke(input, new object[] { Vector3.right, false });
                 player.TryAttack(false);
-                Check(player.PlannedAssistTravel == 0, "Lateral movement intent takes precedence over approach assistance");
+                Check(player.AssistedTarget == enemy && player.PlannedAssistTravel <= player.assistMaxTravel,
+                    "Lateral input permits a bounded approach when only one nearby opponent is available");
                 while (player.IsAttacking) yield return null;
                 input.SetUIInputBlocked(true); player.TryAttack(false);
                 Check(player.PlannedAssistTravel == 0, "UI input blocking prevents approach assistance");

@@ -1,0 +1,44 @@
+CombatTest: actual Play Mode checks
+MEASURE: pressure=False level=10 playerDamage=5,540001 firstDamage=1,225404 enemyCompleted=1 killed=True inputs=1574
+MEASURE: pressure=True level=10 playerDamage=5,540001 firstDamage=0,9799242 enemyCompleted=1 killed=True inputs=1441
+PASS: LMB-only duel atlevel10 allows a readable enemy counter before the normal-HP enemy dies
+MEASURE: pressure=True level=11 playerDamage=11,2 firstDamage=0,9791875 enemyCompleted=2 killed=True inputs=1637
+PASS: LMB-only duel atlevel11 allows a readable enemy counter before the normal-HP enemy dies
+PASS: Early-windup probe begins a real enemy attack
+PASS: The first early light hit damages, interrupts and physically staggers
+PASS: An enemy can prepare again after the initial impact
+PASS: A repeated light hit keeps visible impact but cannot refresh the action lock or cancel preparation
+PASS: Committed-light probe starts
+PASS: Late preparation continues through ordinary damage without physical displacement
+PASS: A heavy strike still interrupts commitment and restores strong physical recoil
+PASS: Actual final light-combo variant begins
+PASS: A combo finisher can interrupt a committed enemy
+PASS: A timed parry interrupts commitment, prevents HP damage and opens the existing continuation
+PASS: The player can immediately return to an attacking continuation
+PASS: A posture break overrides ordinary commitment
+PASS: Existing uninterruptible AoE remains separate from ordinary commitment
+PASS: The ordinary evasive archetype does not gain commitment armor
+PASS: The ordinary evasive archetype remains easy to interrupt and fling
+PASS: A much stronger player can still overwhelm starter enemies
+PASS: A held heavy block leaks normal chip and takes stronger posture pressure
+PASS: Two blocked slams break a baseline guard instead of enabling permanent safety
+PASS: A brainrot can punish the broken guard with its actual normal attack
+PASS: Guard break allows normal HP punishment instead of an inherited instant deathblow
+PASS: A readable windup lunge reaches its fixed-heading phase
+PASS: The player can evade a committed lunge with the existing dodge
+PASS: Windup closes the real gap, then stops homing so a dodge avoids damage (turn=0, advance=1,103413)
+MEASURE: group onsets=10 minimumGap=0,5685616 maxAttackers=2 HP=120->99,50199
+PASS: Three enemies alternate real active attacks with a fair defense interval and at most two pressure slots
+PASS: Holding guard against a group does not prevent all HP damage
+PASS: An offscreen rear attack places its purchased warning by the visible shoulder
+PASS: An authored silhouette represents existing archetypeBold
+PASS: ArchetypeBold uses an actual advancing attack to threaten an idle player
+PASS: An authored silhouette represents existing archetypeAgile
+PASS: ArchetypeAgile uses an actual advancing attack to threaten an idle player
+PASS: An authored silhouette represents existing archetypeHeavy
+PASS: ArchetypeHeavy uses an actual advancing attack to threaten an idle player
+PASS: An authored silhouette represents existing archetypeAerial
+PASS: ArchetypeAerial uses an actual advancing attack to threaten an idle player
+PASS: An environmental wall prevents the pressure approach and damage
+RESULT: PASS
+All checks passed.

@@ -99,7 +99,7 @@ namespace SoloLeveling.Combat.Editor
             ResetMoveset(p, e, 10); switcher.Select(0); yield return .15f;
             // A full pole can legitimately hit with its rear end. Keep these negative
             // probes outside the actual weapon's reach; shaft contacts are tested separately.
-            Place(e, new Vector3(0, .04f, -3.6f), Quaternion.identity); p.TryAttack(false);
+            Place(e, new Vector3(0, .04f, -3.6f - detection.tipExtension), Quaternion.identity); p.TryAttack(false);
             while (p.IsAttacking) yield return null;
             Check(Mathf.Approximately(e.Health.Current, e.Health.maximum), "Player's strike misses a rear target outside the full weapon's reach");
             ResetMoveset(p, e, 1.7f); yield return .15f;

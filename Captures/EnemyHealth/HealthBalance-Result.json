@@ -1,0 +1,42 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"success\":true,\"message\":\"Code executed successfully.\",\"data\":{\"result\":{\"strength\":10.0,\"weapon\":\"PlayerTrident\",\"baseHitDamage\":18.0,\"rows\":[{\"level\":10,\"previousHP\":49.2,\"health\":98.4,\"ordinaryHitsToKill\":6,\"postureBreakIncluded\":true},{\"level\":11,\"previousHP\":50.0,\"health\":100.0,\"ordinaryHitsToKill\":6,\"postureBreakIncluded\":true}],\"pass\":true},\"compiler\":\"codedom\"}}"
+      }
+    ],
+    "structuredContent": {
+      "success": true,
+      "message": "Code executed successfully.",
+      "data": {
+        "result": {
+          "strength": 10.0,
+          "weapon": "PlayerTrident",
+          "baseHitDamage": 18.0,
+          "rows": [
+            {
+              "level": 10,
+              "previousHP": 49.2,
+              "health": 98.4,
+              "ordinaryHitsToKill": 6,
+              "postureBreakIncluded": true
+            },
+            {
+              "level": 11,
+              "previousHP": 50.0,
+              "health": 100.0,
+              "ordinaryHitsToKill": 6,
+              "postureBreakIncluded": true
+            }
+          ],
+          "pass": true
+        },
+        "compiler": "codedom"
+      }
+    },
+    "isError": false
+  }
+}

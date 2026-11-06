@@ -291,6 +291,7 @@ namespace SoloLeveling.Combat.Editor
                 combat.autoRespawn = false; combat.allowDeathblow = false; combat.brokenDamageMultiplier = balance.brokenDamageMultiplier;
                 combat.experienceReward = balance.ExperienceAt(1);
                 var enemy = root.AddComponent<BrainrotEnemy>(); enemy.displayName = source.name; enemy.balance = balance;
+                BrainrotZoneProgressionSetup.ConfigurePressure(enemy);
                 var telegraph = root.AddComponent<BrainrotTelegraph>(); telegraph.combat = combat;
                 telegraph.dangerArea = Area(root.transform, "Danger Ring", ring, dangerMaterial, .075f);
                 telegraph.progressArea = Area(root.transform, "Danger Fill", disk, dangerMaterial, .065f);

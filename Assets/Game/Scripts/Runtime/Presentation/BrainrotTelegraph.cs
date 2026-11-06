@@ -14,7 +14,9 @@ namespace SoloLeveling.Combat
         static readonly int BaseColor = Shader.PropertyToID("_BaseColor");
         MaterialPropertyBlock colors;
         bool wasVisible;
-        uint cueSequence;
+        uint cueSequence, pressureSequence;
+        bool preparationCue, commitmentCue;
+        float preparationCueAt;
         CharacterController capsule;
         BrainrotEnemy enemy;
 
@@ -26,19 +28,30 @@ namespace SoloLeveling.Combat
 
         void LateUpdate()
         {
-            if (combat && combat.IsAttacking && !combat.Health.IsDead && cueSequence != combat.AttackSequence)
+            if (combat && combat.IsAttacking && !combat.Health.IsDead)
             {
                 var attack = combat.CurrentAttack;
                 float remaining = (attack.activeStart - combat.AttackNormalizedTime) * attack.Duration(combat.EffectiveAttackSpeed);
-                if (remaining >= 0 && remaining <= (combat.IsHeavyAttack ? .25f : .18f))
+                if (enemy && enemy.freeflowPressure)
                 {
-                    cueSequence = combat.AttackSequence;
-                    float side = enemy && enemy.LastAttackVariant == 1 ? 1 : enemy && enemy.LastAttackVariant == 2 ? -1 : 0;
-                    Vector3 point = combat.transform.position + Vector3.up * (capsule ? Mathf.Min(1.6f, capsule.height * .65f) : 1.1f)
-                        + combat.transform.right * (side * .5f) + combat.transform.forward * .4f;
-                    CombatFeedback.ThreatCue(combat, point, combat.transform.forward, combat.IsHeavyAttack ? 1.25f : 1);
+                    if (pressureSequence != combat.AttackSequence)
+                    {
+                        pressureSequence = combat.AttackSequence;
+                        preparationCue = commitmentCue = false;
+                    }
+                    // The small first glint announces the windup. A separate stronger
+                    // beat identifies commitment without suggesting an unblockable hit.
+                    if (!preparationCue && remaining >= 0)
+                    { preparationCue = true; preparationCueAt = Time.time; ShowCue(.8f); }
+                    bool committed = combat.IsOrdinaryHitCommitted || combat.HasAttackArmor
+                        && remaining >= 0 && remaining <= .3f;
+                    if (!commitmentCue && committed && Time.time - preparationCueAt >= .06f)
+                    { commitmentCue = true; ShowCue(1.3f); }
                 }
+                else if (cueSequence != combat.AttackSequence && remaining >= 0 && remaining <= (combat.IsHeavyAttack ? .3f : .24f))
+                { cueSequence = combat.AttackSequence; ShowCue(combat.IsHeavyAttack ? 1.4f : 1.15f); }
             }
+            else { preparationCue = commitmentCue = false; pressureSequence = 0; }
             bool active = combat && !combat.Health.IsDead && combat.IsAttacking &&
                 combat.CurrentAttack.areaRadius > 0 && combat.Animation.TryAttackTime(out _);
             float time = 0;
@@ -55,18 +68,32 @@ namespace SoloLeveling.Combat
             }
             if (!active) return;
             float radius = combat.CurrentAreaRadius;
-            float progress = Mathf.Clamp01(time / Mathf.Max(.01f, combat.CurrentAttack.activeStart));
+            float windupEnd = Mathf.Max(.01f, combat.CurrentAttack.activeStart);
+            float progress = Mathf.Clamp01(time / windupEnd);
             dangerArea.localScale = Vector3.one * radius;
-            progressArea.localScale = Vector3.one * (radius * Mathf.Lerp(.05f, 1, progress));
-            Color color = Color.Lerp(new Color(1, .5f, .07f, .38f), new Color(1, .08f, .025f, .7f), progress);
-            float release = Mathf.InverseLerp(combat.CurrentAttack.activeStart - .12f, combat.CurrentAttack.activeStart, time);
-            color.a = Mathf.Lerp(color.a, .78f + .08f * Mathf.Sin(Time.time * 28), release);
+            // The outside boundary never grows. The inner countdown reaches it just
+            // before impact and holds, matching the enemy's suspended preparation.
+            float countdown = Mathf.SmoothStep(0, 1, Mathf.Clamp01(progress / .94f));
+            progressArea.localScale = Vector3.one * (radius * Mathf.Lerp(.05f, 1, countdown));
+            float release = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(.78f, 1, progress));
+            Color color = Color.Lerp(new Color(1, .6f, .08f, .7f), new Color(1, .16f, .025f, .9f), progress);
+            color = Color.Lerp(color, new Color(1, .86f, .36f, .98f), release * .65f);
             float fade = 1 - Mathf.InverseLerp(combat.CurrentAttack.activeStart, combat.CurrentAttack.activeEnd, time);
             color.a *= fade;
             colors.SetColor(BaseColor, color);
             dangerRenderer.SetPropertyBlock(colors);
-            colors.SetColor(BaseColor, new Color(1, .2f, .035f, (.16f + progress * .25f) * fade * fade));
+            // Keep the large disc transparent enough to see feet and jump clearance.
+            colors.SetColor(BaseColor, new Color(1, .3f, .04f, (.08f + progress * .14f) * fade * fade));
             progressRenderer.SetPropertyBlock(colors);
+        }
+
+        void ShowCue(float strength)
+        {
+            float side = enemy && enemy.LastAttackVariant == 1 ? 1 : enemy && enemy.LastAttackVariant == 2 ? -1 : 0;
+            Vector3 point = combat.transform.position + Vector3.up * (capsule ? Mathf.Min(1.6f, capsule.height * .65f) : 1.1f)
+                + combat.transform.right * (side * .65f) + combat.transform.forward * .4f;
+            Vector3 direction = (combat.transform.forward + combat.transform.right * (side * .65f)).normalized;
+            CombatFeedback.ThreatCue(combat, point, direction, strength);
         }
 
         void OnDisable()
@@ -74,6 +101,8 @@ namespace SoloLeveling.Combat
             if (dangerArea) dangerArea.gameObject.SetActive(false);
             if (progressArea) progressArea.gameObject.SetActive(false);
             wasVisible = false;
+            cueSequence = pressureSequence = 0;
+            preparationCue = commitmentCue = false;
         }
     }
 }

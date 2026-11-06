@@ -1,0 +1,25 @@
+CombatTest: actual Play Mode checks
+PASS: Default mode still runs at the progressed25m/s
+PASS: A real T press immediately limits movement to base running7.2m/s
+PASS: Base running preserves attack, dodge and jump speed upgrades
+PASS: Base running uses the base run animation cadence
+PASS: Holding T does not repeatedly toggle the mode
+PASS: H no longer switches the player into walking
+PASS: A second T press restores progressed running
+PASS: The speed toggle introduces no stopping inertia
+PASS: Blocked UI input cannot toggle movement mode
+PASS: Running attack starts before a mid-windup mode change
+PASS: T also caps retained attack-entry movement immediately
+PASS: Immediate guard cancellation is preserved
+PASS: Respawn preserves the selected base running preference
+PASS: Seventy authored enemy presets have the stronger bounded recoil
+PASS: Actual nonlethal damage starts physical recoil
+PASS: Normal hit visibly pushes about1.8m and holds chase briefly (actual=1,796688)
+PASS: Stronger recoil preserves the ongoing fight
+PASS: Heavy nonlethal hit pushes about2.7m (actual=2,699818)
+PASS: The larger push cannot pass through a wall
+PASS: Ground probes stop the larger push before an unsupported ledge
+PASS: Armored AoE starts after recoil reset
+PASS: The stronger push still respects uninterruptible AoE armor
+RESULT: PASS
+All checks passed.

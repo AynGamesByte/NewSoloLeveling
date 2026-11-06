@@ -134,7 +134,7 @@ namespace SoloLeveling.Combat.Editor
                 var telegraph = enemy.GetComponent<BrainrotTelegraph>();
                 Check(enemy.TryAttack(true), "Spinning lift-and-slam attack starts");
                 while (enemy.IsAttacking && enemy.AttackNormalizedTime < .4f) yield return null;
-                Check(telegraph.dangerArea.gameObject.activeSelf && Mathf.Approximately(telegraph.dangerArea.localScale.x, enemy.weapon.heavy.areaRadius),
+                Check(telegraph.dangerArea.gameObject.activeSelf && Mathf.Approximately(telegraph.dangerArea.localScale.x, enemy.CurrentAreaRadius),
                     "Slam shows the full danger radius before impact");
                 Check(enemy.transform.Find("Visual/Motion").localPosition.y > 2 && player.Health.Current == hp,
                     "Slam lifts the model while the grounded root and windup stay harmless");
@@ -147,7 +147,7 @@ namespace SoloLeveling.Combat.Editor
                     "Slam deals one AoE hit at landing");
                 Check(!telegraph.dangerArea.gameObject.activeSelf, "Danger area disappears after the attack");
 
-                Reset(player, enemy, 4.2f); yield return .15f;
+                Reset(player, enemy, brainrot.balance.SlamRadiusAt(brainrot.level) + 1.2f); yield return .15f;
                 hp = player.Health.Current; enemy.TryAttack(true);
                 while (enemy.IsAttacking) yield return null;
                 Check(player.Health.Current == hp, "Player outside the marked radius takes no slam damage");
@@ -155,7 +155,7 @@ namespace SoloLeveling.Combat.Editor
                 Reset(player, enemy, 2.6f); yield return .15f;
                 hp = player.Health.Current; enemy.TryAttack(true);
                 while (enemy.IsAttacking && enemy.AttackNormalizedTime < .6f) yield return null;
-                Place(player, new Vector3(0,.04f,-2), Quaternion.identity);
+                Place(player, enemy.transform.position - Vector3.forward * (enemy.CurrentAreaRadius + 1), Quaternion.identity);
                 while (enemy.IsAttacking) yield return null;
                 Check(player.Health.Current == hp, "Leaving the danger area during windup avoids the slam");
 

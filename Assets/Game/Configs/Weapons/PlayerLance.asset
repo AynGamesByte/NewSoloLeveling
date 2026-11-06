@@ -31,6 +31,7 @@ MonoBehaviour:
     postureDamage: 24
     forwardTravel: 0.35
     areaRadius: 0
+    groundWaveHeight: 0
     uninterruptible: 0
     telegraphColor: {r: 1, g: 0.72, b: 0.22, a: 1}
   lightCombo:
@@ -45,6 +46,7 @@ MonoBehaviour:
     postureDamage: 24
     forwardTravel: 0.35
     areaRadius: 0
+    groundWaveHeight: 0
     uninterruptible: 0
     telegraphColor: {r: 1, g: 0.72, b: 0.22, a: 1}
   - clip: {fileID: 7400000, guid: 2b0dc1d4e8deee34781242f8ab91c307, type: 2}
@@ -58,6 +60,7 @@ MonoBehaviour:
     postureDamage: 24
     forwardTravel: 0.35
     areaRadius: 0
+    groundWaveHeight: 0
     uninterruptible: 0
     telegraphColor: {r: 1, g: 0.72, b: 0.22, a: 1}
   - clip: {fileID: 7400000, guid: 49bf7c8b657f8454d86fe6acbcf40ee3, type: 2}
@@ -71,6 +74,7 @@ MonoBehaviour:
     postureDamage: 24
     forwardTravel: 0.35
     areaRadius: 0
+    groundWaveHeight: 0
     uninterruptible: 0
     telegraphColor: {r: 1, g: 0.72, b: 0.22, a: 1}
   - clip: {fileID: 7400000, guid: 7bbd1fe86308ec84da84f2e0b8b34be4, type: 2}
@@ -84,6 +88,7 @@ MonoBehaviour:
     postureDamage: 24
     forwardTravel: 0.35
     areaRadius: 0
+    groundWaveHeight: 0
     uninterruptible: 0
     telegraphColor: {r: 1, g: 0.72, b: 0.22, a: 1}
   heavy:
@@ -98,6 +103,7 @@ MonoBehaviour:
     postureDamage: 38
     forwardTravel: 0.9
     areaRadius: 0
+    groundWaveHeight: 0
     uninterruptible: 0
     telegraphColor: {r: 1, g: 0.72, b: 0.22, a: 1}
   airLight:
@@ -112,6 +118,7 @@ MonoBehaviour:
     postureDamage: 24
     forwardTravel: 0.15
     areaRadius: 0
+    groundWaveHeight: 0
     uninterruptible: 0
     telegraphColor: {r: 1, g: 0.72, b: 0.22, a: 1}
   airHeavy:
@@ -126,6 +133,7 @@ MonoBehaviour:
     postureDamage: 38
     forwardTravel: 0.15
     areaRadius: 0
+    groundWaveHeight: 0
     uninterruptible: 0
     telegraphColor: {r: 1, g: 0.72, b: 0.22, a: 1}
   dodge:
@@ -134,7 +142,7 @@ MonoBehaviour:
     left: {fileID: 7400000, guid: a5954357cfb10904fbb98ece18bff4b5, type: 2}
     right: {fileID: 7400000, guid: 4e05dc74ee6cb2e43a2b05cc685d6e4a, type: 2}
     duration: 0.42
-    distance: 3.4
+    distance: 5.1
     cooldown: 0.62
     invulnerableStart: 0.08
     invulnerableEnd: 0.64

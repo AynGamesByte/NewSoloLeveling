@@ -86,6 +86,7 @@ namespace SoloLeveling.Combat.Editor
             EditorUtility.SetDirty(weapon);
             EditorUtility.SetDirty(controller);
             AssetDatabase.SaveAssets();
+            AuthorReadableAttacks();
             ApplyAiTuning();
             Debug.Log("Brainrot shared controller now has current/right/left/aerial attacks, dodge states and an armored spin/hang/slam.");
         }
@@ -139,7 +140,7 @@ namespace SoloLeveling.Combat.Editor
                 {
                     var enemy = root.GetComponent<BrainrotEnemy>();
                     enemy.combatStyle = StyleForName(root.name);
-                    enemy.seriesChance = .28f;
+                    enemy.seriesChance = .65f;
                     enemy.seriesGap = new Vector2(.1f, .18f);
                     enemy.seriesRecovery = new Vector2(.55f, .85f);
                     enemy.coordinateGroup = true;
@@ -151,6 +152,100 @@ namespace SoloLeveling.Combat.Editor
                 finally { PrefabUtility.UnloadPrefabContents(root); }
             }
             Debug.Log("Authored short series, coordinated pressure and editable combat styles on " + paths.Length + " brainrots.");
+        }
+
+        [MenuItem("Tools/Brainrots/Author Readable Attack Poses")]
+        public static void AuthorReadableAttacks()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+                throw new InvalidOperationException("Author brainrot attack poses in Edit Mode.");
+            var weapon = AssetDatabase.LoadAssetAtPath<WeaponData>(BrainrotContentSetup.Configs + "/BrainrotAttacks.asset");
+            if (!weapon || weapon.LightAttackCount < 4)
+                throw new InvalidOperationException("Expected the existing four brainrot light variants and slam.");
+            var attacks = new[] { weapon.light, weapon.LightAttack(1), weapon.LightAttack(2), weapon.LightAttack(3), weapon.heavy };
+            if (attacks.Any(a => a == null || !a.clip || a.clip.length <= 0 || a.activeStart <= 0 || a.activeEnd >= 1
+                    || a.activeEnd <= a.activeStart || !AssetDatabase.GetAssetPath(a.clip).StartsWith(BrainrotContentSetup.Clips + "/", StringComparison.Ordinal))
+                || attacks.Select(a => a.clip).Distinct().Count() != attacks.Length)
+                throw new InvalidOperationException("Expected five distinct existing game-owned attack clips with valid contact windows.");
+
+            // Keep contact poses and the combat definitions in place. Most exaggeration
+            // happens in the held preparation and follow-through, not in the blade hitbox.
+            var light = attacks[0];
+            MotionClip("LightAttack", light.clip.length,
+                Retimed(light, .4f, .52f, new[] { 0f, .1f, .22f, .34f, .38f, .4f, .48f, .52f, .62f, .76f, 1f }),
+                new[] { 0f, -.12f, -.18f, -.18f, -.1f, .08f, .05f, .035f, -.04f, .025f, 0f },
+                new[] { 0f, -.18f, -.32f, -.32f, -.26f, .35f, .43f, .31f, .2f, .025f, 0f },
+                new[] { 0f, -30f, -48f, -48f, -34f, 32f, 36f, 26f, 18f, -3f, 0f },
+                new float[11], new[] { 0f, -2f, -3f, -3f, -1f, 0f, 0f, 0f, 0f, 0f, 0f },
+                new[] { 1f, .86f, .78f, .78f, .93f, 1f, 1f, 1f, .9f, 1.05f, 1f }, destination: light.clip);
+            ReadableSideAttack(attacks[1], 1);
+            ReadableSideAttack(attacks[2], -1);
+            var air = attacks[3];
+            MotionClip("AirAttack", air.clip.length,
+                Retimed(air, .64f, .71f, new[] { 0f, .1f, .22f, .36f, .52f, .57f, .6f, .64f, .68f, .71f, .78f, .86f, 1f }),
+                new[] { 0f, -.2f, .7f, 1.45f, 1.45f, 1.45f, 1.1f, .48f, .02f, -.04f, -.08f, .1f, 0f },
+                new[] { 0f, -.12f, -.16f, -.1f, -.1f, -.02f, .2f, .45f, .7f, .6f, .3f, .03f, 0f },
+                new[] { 0f, -26f, -36f, -22f, -22f, -5f, 20f, 46f, 52f, 35f, 20f, 4f, 0f },
+                new float[13], new[] { 0f, -7f, -12f, -6f, -6f, -2f, 2f, 3f, 2f, 0f, 0f, 0f, 0f },
+                new[] { 1f, .72f, 1.24f, 1.08f, 1.08f, 1.1f, 1.15f, 1.12f, .75f, .82f, .9f, 1.08f, 1f }, destination: air.clip);
+            var slam = attacks[4];
+            MotionClip("HeavyAttack", slam.clip.length,
+                Retimed(slam, .7f, .74f, new[] { 0f, .08f, .16f, .3f, .4f, .54f, .6f, .65f, .685f, .7f, .74f, .84f, 1f }),
+                new[] { 0f, -.22f, .72f, 1.7f, 1.8f, 1.8f, 1.8f, 1.25f, .25f, -.22f, -.16f, .1f, 0f },
+                new float[13],
+                new[] { 0f, -25f, -15f, 0f, 8f, 8f, 22f, 45f, -35f, -82f, -76f, -20f, 0f },
+                new[] { 0f, 0f, 80f, 620f, 720f, 720f, 720f, 720f, 720f, 720f, 720f, 720f, 720f },
+                new[] { 0f, -4f, 0f, 4f, 0f, 0f, 3f, 0f, 0f, 0f, 0f, 0f, 0f },
+                new[] { 1f, .7f, 1.22f, 1.12f, 1.03f, 1.03f, 1.13f, 1.18f, .98f, .65f, .78f, 1.1f, 1f },
+                destination: slam.clip, linearYaw: true);
+            foreach (var attack in attacks) AssetDatabase.SaveAssetIfDirty(attack.clip);
+            Debug.Log("Updated five existing brainrot attack clips: held anticipation, opposing side silhouettes, suspended air/slam and fast release. Contact windows and clip GUIDs preserved.");
+        }
+
+        static float[] Retimed(AttackDefinition attack, float start, float end, float[] times)
+            => times.Select(t => t <= start ? Mathf.Lerp(0, attack.activeStart, t / start)
+                : t <= end ? Mathf.Lerp(attack.activeStart, attack.activeEnd, Mathf.InverseLerp(start, end, t))
+                : Mathf.Lerp(attack.activeEnd, 1, Mathf.InverseLerp(end, 1, t))).ToArray();
+
+        static void ReadableSideAttack(AttackDefinition attack, float side)
+        {
+            // Preserve the proven damaging trajectory exactly. Larger preparation
+            // curves otherwise change ClampedAuto tangents inside the active window.
+            float duration = attack.clip.length;
+            SideAttack(attack.animatorState, side, duration);
+            var bindings = AnimationUtility.GetCurveBindings(attack.clip);
+            var contactCurves = bindings.Select(b => AnimationUtility.GetEditorCurve(attack.clip, b)).ToArray();
+            MotionClip(attack.animatorState, duration,
+                Retimed(attack, .42f, .57f, new[] { 0f, .1f, .22f, .34f, .38f, .42f, .49f, .57f, .65f, .8f, 1f }),
+                new[] { 0f, -.1f, -.16f, -.16f, -.08f, .08f, .05f, .005f, -.04f, .025f, 0f },
+                new[] { 0f, -.15f, -.3f, -.3f, -.25f, .1f, .38f, .335f, .22f, .025f, 0f },
+                new[] { 0f, -26f, -42f, -42f, -30f, 18f, 34f, 23f, 14f, -3f, 0f },
+                new[] { 0f, -22f, -68f, -68f, -52f, -18f, 34f, 42f, 48f, 8f, 0f }.Select(v => v * side).ToArray(),
+                new[] { 0f, -9f, -22f, -22f, -13f, -4f, 13f, 10f, 14f, 2f, 0f }.Select(v => v * side).ToArray(),
+                new[] { 1f, .86f, .8f, .8f, .94f, 1.08f, 1.04f, .985f, .9f, 1.04f, 1f },
+                new[] { 0f, -.12f, -.3f, -.3f, -.2f, .15f, .24f, .09f, .08f, .015f, 0f }.Select(v => v * side).ToArray(), destination: attack.clip);
+            float start = attack.activeStart * duration, end = attack.activeEnd * duration;
+            for (int i = 0; i < bindings.Length; i++)
+            {
+                var expressive = AnimationUtility.GetEditorCurve(attack.clip, bindings[i]);
+                var original = contactCurves[i];
+                var keys = expressive.keys.Where(k => k.time < start - .00001f || k.time > end + .00001f).ToList();
+                keys.AddRange(original.keys.Where(k => k.time > start + .00001f && k.time < end - .00001f));
+                foreach (float time in new[] { start, end })
+                {
+                    const float epsilon = .0001f;
+                    float slope = (original.Evaluate(time + epsilon) - original.Evaluate(time - epsilon)) / (2 * epsilon);
+                    keys.Add(new Keyframe(time, original.Evaluate(time), slope, slope));
+                }
+                var merged = new AnimationCurve(keys.OrderBy(k => k.time).ToArray());
+                for (int key = 0; key < merged.length; key++)
+                {
+                    AnimationUtility.SetKeyLeftTangentMode(merged, key, AnimationUtility.TangentMode.Free);
+                    AnimationUtility.SetKeyRightTangentMode(merged, key, AnimationUtility.TangentMode.Free);
+                }
+                AnimationUtility.SetEditorCurve(attack.clip, bindings[i], merged);
+            }
+            EditorUtility.SetDirty(attack.clip);
         }
 
         static BrainrotCombatStyle StyleForName(string name)

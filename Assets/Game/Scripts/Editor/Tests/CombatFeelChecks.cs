@@ -116,7 +116,7 @@ namespace SoloLeveling.Combat.Editor
                 Check(Quaternion.Angle(controlBasis, camera.LookRotation) < .01f,
                     "Visual camera impulse leaves the movement/orbit basis unchanged");
                 Check(body.impactPivot.localScale.y < .98f && body.impactPivot.localScale.x > 1, "Native Feel compresses the body and conserves volume");
-                yield return .3f;
+                yield return .45f;
                 float travel = Vector3.Dot(enemy.transform.position-before,Vector3.forward);
                 Check(travel > knockback.distance * .8f && travel <= knockback.distance + .05f && !knockback.IsActive,
                     "Ordinary damage pushes the enemy its authored recoil distance and stops (actual="+travel+", active="+knockback.IsActive+")");
@@ -210,7 +210,7 @@ namespace SoloLeveling.Combat.Editor
 
                 Reset(player,enemy); yield return .15f;
                 int slams=global.slamFeedback.PlayCount;
-                Place(player,new Vector3(0,.04f,-4),Quaternion.identity);
+                Place(player,enemy.transform.position-Vector3.forward*(actorObject.GetComponent<BrainrotEnemy>().balance.SlamRadiusAt(actorObject.GetComponent<BrainrotEnemy>().level)+2),Quaternion.identity);
                 float hp=player.Health.Current; enemy.TryAttack(true);
                 while(enemy.IsAttacking) yield return null;
                 Check(global.slamFeedback.PlayCount==slams+1 && player.Health.Current==hp,

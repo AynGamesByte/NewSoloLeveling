@@ -20,6 +20,8 @@ namespace SoloLeveling.Combat
         [Min(0)] public float forwardTravel = .35f;
         [Tooltip("Zero uses weapon contact. Positive values hit a sphere at the actor's feet during the active window.")]
         [Min(0)] public float areaRadius;
+        [Tooltip("Positive height makes this AoE a single ground pulse. Feet above this height can jump over it. Zero preserves a three-dimensional AoE.")]
+        [Min(0)] public float groundWaveHeight;
         [Tooltip("Damage still applies, but nonlethal hits/parries/posture breaks cannot cancel this attack.")]
         public bool uninterruptible;
         public Color telegraphColor = new Color(1, .72f, .22f);

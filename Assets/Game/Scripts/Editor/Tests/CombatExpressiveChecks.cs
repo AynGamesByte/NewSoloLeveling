@@ -90,7 +90,7 @@ namespace SoloLeveling.Combat.Editor
             var input = Object.FindFirstObjectByType<PlayerController>(); var player = input.GetComponent<CharacterCombat>();
             var switcher = player.GetComponent<WeaponSwitcher>(); var feedback = Object.FindFirstObjectByType<CombatFeedback>();
             var spawner = Object.FindFirstObjectByType<BrainrotSpawner>();
-            bool inputBefore = input.enabled, spawnBefore = spawner.enabled, runBefore = input.RunModeEnabled;
+            bool inputBefore = input.enabled, spawnBefore = spawner.enabled, baseBefore = input.BaseSpeedModeEnabled;
             int weaponBefore = switcher.CurrentIndex; float maximum = player.Health.maximum;
             GameObject actor = null;
             spawner.enabled = false;
@@ -103,18 +103,18 @@ namespace SoloLeveling.Combat.Editor
             try
             {
                 yield return .25f;
-                Check(input.RunModeEnabled, "Run is the default movement mode");
+                Check(!input.BaseSpeedModeEnabled, "Progressed run is the default movement mode");
                 InputSystem.QueueStateEvent(testKeyboard, new KeyboardState(Key.W)); yield return .2f;
                 Check(input.ActualPlanarVelocity.magnitude > input.runSpeed * .9f, "W alone moves at full run speed without Shift");
-                InputSystem.QueueStateEvent(testKeyboard, new KeyboardState(Key.W, Key.H)); yield return .08f;
-                Check(!input.RunModeEnabled && Mathf.Abs(input.ActualPlanarVelocity.magnitude - input.walkSpeed) < .1f,
-                    "A fresh H press switches to optional walking");
+                InputSystem.QueueStateEvent(testKeyboard, new KeyboardState(Key.W, Key.T)); yield return .08f;
+                Check(input.BaseSpeedModeEnabled && Mathf.Abs(input.ActualPlanarVelocity.magnitude - input.runSpeed) < .1f,
+                    "A fresh T press switches to base running");
                 yield return .1f;
-                Check(!input.RunModeEnabled, "Holding H does not repeatedly toggle movement mode");
+                Check(input.BaseSpeedModeEnabled, "Holding T does not repeatedly toggle movement mode");
                 InputSystem.QueueStateEvent(testKeyboard, new KeyboardState(Key.W)); yield return .05f;
-                InputSystem.QueueStateEvent(testKeyboard, new KeyboardState(Key.W, Key.H)); yield return .08f;
-                Check(input.RunModeEnabled && input.ActualPlanarVelocity.magnitude > input.runSpeed * .9f,
-                    "A second fresh H press restores running");
+                InputSystem.QueueStateEvent(testKeyboard, new KeyboardState(Key.W, Key.T)); yield return .08f;
+                Check(!input.BaseSpeedModeEnabled && input.ActualPlanarVelocity.magnitude > input.runSpeed * .9f,
+                    "A second fresh T press restores progressed running");
                 InputSystem.QueueStateEvent(testKeyboard, new KeyboardState()); yield return .08f;
                 Check(input.ActualPlanarVelocity.sqrMagnitude < .001f, "Default run still stops without inertia");
 
@@ -220,7 +220,7 @@ namespace SoloLeveling.Combat.Editor
                 if (originalMouse != null && originalMouse.added) originalMouse.MakeCurrent();
                 player.SetGuard(false); player.Respawn(); switcher.Select(weaponBefore);
                 player.Health.SetMaximum(maximum); player.Health.Restore();
-                if (input.RunModeEnabled != runBefore) input.ToggleMovementMode();
+                if (input.BaseSpeedModeEnabled != baseBefore) input.ToggleBaseSpeedMode();
                 input.enabled = inputBefore; spawner.enabled = spawnBefore;
             }
             yield return .2f;

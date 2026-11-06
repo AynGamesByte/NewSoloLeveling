@@ -10,6 +10,129 @@ namespace SoloLeveling.Combat.Editor
 {
     public static partial class CombatPlayModeChecks
     {
+        [MenuItem("Tools/Combat/Check Dexterity Dodge Distance")]
+        public static void RunDodgeDistance()
+        {
+            var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+            if (EditorApplication.isPlaying || scene.isDirty || scene.path != "Assets/Game/Scenes/ForestTest.unity")
+                throw new InvalidOperationException("Open saved ForestTest in Edit Mode.");
+            SessionState.SetBool("CombatPrototype.DodgeDistance", true); SessionState.SetBool(Pending, true);
+            EditorApplication.EnterPlaymode();
+        }
+
+        static IEnumerator DodgeDistanceChecks()
+        {
+            System.IO.Directory.CreateDirectory("Captures/DodgeDistance");
+            var input = Object.FindFirstObjectByType<PlayerController>(); var player = input.GetComponent<CharacterCombat>();
+            var scheduler = Object.FindFirstObjectByType<BrainrotSpawner>(); var switcher = player.GetComponent<WeaponSwitcher>();
+            var flags = BindingFlags.Instance | BindingFlags.NonPublic;
+            var dexterity = typeof(CharacterStats).GetField("dexterity", flags);
+            int dexBefore = player.Stats.Dexterity, weaponBefore = switcher.CurrentIndex;
+            bool inputBefore = input.enabled, spawnBefore = scheduler.enabled, baseBefore = input.BaseSpeedModeEnabled;
+            float maxDistanceBefore = player.Stats.Config.maximumDodgeDistanceMultiplier;
+            GameObject wall = null;
+            input.enabled = scheduler.enabled = false;
+            foreach (var actor in Object.FindObjectsByType<BrainrotEnemy>(FindObjectsInactive.Include, FindObjectsSortMode.None)) Object.Destroy(actor.gameObject);
+            player.Respawn(); yield return .15f;
+            try
+            {
+                Check(switcher.weapons.Length == 8 && switcher.weapons.All(w => Mathf.Abs(w.weapon.dodge.distance - 5.1f) < .001f),
+                    "All eight player dodge bases are5.1m, exactly1.5x the previous3.4m");
+                var npcWeapon = AssetDatabase.LoadAssetAtPath<WeaponData>("Assets/Game/Configs/Brainrots/BrainrotAttacks.asset");
+                Check(npcWeapon.dodge.distance == 1.4f, "NPC dodge distance remains its authored1.4m");
+                Check(player.Stats.Config.maximumDodgeDistanceMultiplier == 2, "Editable Dexterity dodge-distance cap is2x");
+                switcher.Select(0);
+                float radius = player.GetComponent<CharacterController>().radius;
+                float[] actualDistance = new float[4], actualTime = new float[4];
+                int[] dex = { 10, 60, 110, int.MaxValue };
+                for (int tier = 0; tier < dex.Length; tier++)
+                {
+                    dexterity.SetValue(player.Stats, dex[tier]); player.Respawn();
+                    Place(player, new Vector3(5, .04f, 29), Quaternion.identity); yield return null;
+                    player.GetComponent<CharacterController>().Move(Vector3.down * .15f);
+                    float expected = tier == 0 ? 5.1f : tier == 1 ? 7.65f : 10.2f;
+                    Check(Mathf.Abs(player.EffectiveDodgeDistance - expected) < .001f, "DEX" + dex[tier] + " resolves dodge distance" + expected);
+                    Vector3 before = player.transform.position; float started = Time.time;
+                    Check(player.TryDodge(Vector3.forward), "Actual dodge starts atDEX" + dex[tier]);
+                    bool captured = false;
+                    while (player.IsDodging)
+                    {
+                        if (tier == 2 && !captured && player.DodgeNormalizedTime > .25f)
+                        { ScreenCapture.CaptureScreenshot("Captures/DodgeDistance/Maximum_Dash.png"); captured = true; }
+                        yield return null;
+                    }
+                    actualDistance[tier] = Vector3.Dot(player.transform.position - before, Vector3.forward);
+                    actualTime[tier] = Time.time - started;
+                    Check(Mathf.Abs(actualDistance[tier] - expected) < .1f,
+                        "MeasuredDEX" + dex[tier] + " travels" + actualDistance[tier] + "m within0.1m of" + expected);
+                }
+                Check(actualTime[2] < actualTime[0] * .85f && Mathf.Abs(actualDistance[2] - actualDistance[0] * 2) < .1f,
+                    "Maximum Dexterity keeps the existing faster timing while doubling the new base distance");
+                dexterity.SetValue(player.Stats, 0);
+                Check(player.Stats.DodgeDistanceMultiplier == 1, "Dexterity below the starting attribute cannot shrink base dodge distance");
+                dexterity.SetValue(player.Stats, 110); player.Stats.Config.maximumDodgeDistanceMultiplier = 99;
+                Check(player.Stats.DodgeDistanceMultiplier == 2, "Runtime also enforces2x even for an out-of-range config value");
+                player.Stats.Config.maximumDodgeDistanceMultiplier = maxDistanceBefore;
+                float distance = player.EffectiveDodgeDistance;
+                input.ToggleBaseSpeedMode();
+                Check(player.EffectiveDodgeDistance == distance, "T base-running mode does not reduce the upgraded dodge distance");
+                input.ToggleBaseSpeedMode();
+
+                var directions = new[] { Vector3.forward, Vector3.back, Vector3.left, Vector3.right };
+                foreach (var direction in directions)
+                {
+                    player.Respawn(); Place(player, new Vector3(5, .04f, 29), Quaternion.identity); yield return null;
+                    player.GetComponent<CharacterController>().Move(Vector3.down * .15f);
+                    Vector3 before = player.transform.position; Check(player.TryDodge(direction), "Directional maximum dodge starts" + direction);
+                    while (player.IsDodging) yield return null;
+                    Check(Mathf.Abs(Vector3.Dot(player.transform.position - before, direction) - 10.2f) < .1f,
+                        "Maximum distance is preserved in direction" + direction);
+                }
+                for (int weapon = 0; weapon < switcher.weapons.Length; weapon++)
+                {
+                    player.Respawn(); Check(switcher.Select(weapon), "Select distance-test weapon" + weapon);
+                    Place(player, new Vector3(5, .04f, 29), Quaternion.identity); yield return null;
+                    player.GetComponent<CharacterController>().Move(Vector3.down * .15f);
+                    float invulnerableStart = player.weapon.dodge.invulnerableStart, invulnerableEnd = player.weapon.dodge.invulnerableEnd;
+                    Vector3 before = player.transform.position; Check(player.TryDodge(Vector3.forward), "Weapon dodge starts" + weapon);
+                    bool windowMatches = true;
+                    while (player.IsDodging)
+                    {
+                        float t = player.DodgeNormalizedTime;
+                        windowMatches &= player.IsDodgeInvulnerable == (t >= invulnerableStart && t <= invulnerableEnd);
+                        yield return null;
+                    }
+                    Check(Mathf.Abs(player.transform.position.z - before.z - 10.2f) < .1f && windowMatches,
+                        "Weapon" + weapon + " travels10.2m with its original normalized invulnerability window");
+                }
+
+                // Distance is captured once, so a mid-dash stat change affects only the next dash.
+                player.Respawn(); Place(player, new Vector3(5, .04f, 29), Quaternion.identity); yield return null;
+                player.GetComponent<CharacterController>().Move(Vector3.down * .15f);
+                dexterity.SetValue(player.Stats, 10); Vector3 origin = player.transform.position;
+                Check(player.TryDodge(Vector3.forward), "Mid-dash stat-change fixture starts"); dexterity.SetValue(player.Stats, 110);
+                while (player.IsDodging) yield return null;
+                Check(Mathf.Abs(player.transform.position.z - origin.z - 5.1f) < .1f, "An in-progress dodge keeps its captured distance");
+
+                wall = GameObject.CreatePrimitive(PrimitiveType.Cube); wall.layer = 10;
+                wall.transform.position = new Vector3(5, 1.5f, 32); wall.transform.localScale = new Vector3(5, 3, .4f);
+                player.Respawn(); Place(player, new Vector3(5, .04f, 29), Quaternion.identity); yield return null;
+                player.GetComponent<CharacterController>().Move(Vector3.down * .15f);
+                Check(player.TryDodge(Vector3.forward), "Maximum-distance collision probe starts");
+                while (player.IsDodging) yield return null;
+                Check(player.transform.position.z < 32 - .2f - radius + .05f && player.transform.position.z > 30,
+                    "The longer faster dodge still stops at a wall instead of tunneling through it");
+            }
+            finally
+            {
+                if (wall) Object.Destroy(wall);
+                player.Stats.Config.maximumDodgeDistanceMultiplier = maxDistanceBefore;
+                dexterity.SetValue(player.Stats, dexBefore); player.Respawn(); switcher.Select(weaponBefore);
+                if (input.BaseSpeedModeEnabled != baseBefore) input.ToggleBaseSpeedMode();
+                input.enabled = inputBefore; scheduler.enabled = spawnBefore;
+            }
+        }
+
         [MenuItem("Tools/Combat/Check Dexterity Action Speed")]
         public static void RunActionSpeed()
         {
@@ -103,8 +226,8 @@ namespace SoloLeveling.Combat.Editor
                 }
                 Check(airTimes[1] < airTimes[0] * .9f && Mathf.Abs(heights[1] - heights[0]) < .2f,
                     "Dexterity shortens jump time while keeping the same height");
-                Check(dodgeTimes[1] < dodgeTimes[0] * .8f && Mathf.Abs(dodgeTravel[1] - dodgeTravel[0]) < .12f,
-                    "Dexterity shortens dodge duration while keeping its distance");
+                Check(dodgeTimes[1] < dodgeTimes[0] * .8f && Mathf.Abs(dodgeTravel[1] - dodgeTravel[0] * 2) < .12f,
+                    "Dexterity shortens dodge duration while doubling its upgraded base distance");
 
                 var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(BrainrotContentSetup.Prefabs + "/Common/Pipi Kiwi.prefab");
                 target = Object.Instantiate(prefab).GetComponent<BrainrotEnemy>(); target.enabled = false;

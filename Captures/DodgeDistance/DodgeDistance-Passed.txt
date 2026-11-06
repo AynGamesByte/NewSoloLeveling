@@ -1,0 +1,58 @@
+CombatTest: actual Play Mode checks
+PASS: All eight player dodge bases are5.1m, exactly1.5x the previous3.4m
+PASS: NPC dodge distance remains its authored1.4m
+PASS: Editable Dexterity dodge-distance cap is2x
+PASS: DEX10 resolves dodge distance5,1
+PASS: Actual dodge starts atDEX10
+PASS: MeasuredDEX10 travels5,099998m within0.1m of5,1
+PASS: DEX60 resolves dodge distance7,65
+PASS: Actual dodge starts atDEX60
+PASS: MeasuredDEX60 travels7,649998m within0.1m of7,65
+PASS: DEX110 resolves dodge distance10,2
+PASS: Actual dodge starts atDEX110
+PASS: MeasuredDEX110 travels10,2m within0.1m of10,2
+PASS: DEX2147483647 resolves dodge distance10,2
+PASS: Actual dodge starts atDEX2147483647
+PASS: MeasuredDEX2147483647 travels10,2m within0.1m of10,2
+PASS: Maximum Dexterity keeps the existing faster timing while doubling the new base distance
+PASS: Dexterity below the starting attribute cannot shrink base dodge distance
+PASS: Runtime also enforces2x even for an out-of-range config value
+PASS: T base-running mode does not reduce the upgraded dodge distance
+PASS: Directional maximum dodge starts(0.00, 0.00, 1.00)
+PASS: Maximum distance is preserved in direction(0.00, 0.00, 1.00)
+PASS: Directional maximum dodge starts(0.00, 0.00, -1.00)
+PASS: Maximum distance is preserved in direction(0.00, 0.00, -1.00)
+PASS: Directional maximum dodge starts(-1.00, 0.00, 0.00)
+PASS: Maximum distance is preserved in direction(-1.00, 0.00, 0.00)
+PASS: Directional maximum dodge starts(1.00, 0.00, 0.00)
+PASS: Maximum distance is preserved in direction(1.00, 0.00, 0.00)
+PASS: Select distance-test weapon0
+PASS: Weapon dodge starts0
+PASS: Weapon0 travels10.2m with its original normalized invulnerability window
+PASS: Select distance-test weapon1
+PASS: Weapon dodge starts1
+PASS: Weapon1 travels10.2m with its original normalized invulnerability window
+PASS: Select distance-test weapon2
+PASS: Weapon dodge starts2
+PASS: Weapon2 travels10.2m with its original normalized invulnerability window
+PASS: Select distance-test weapon3
+PASS: Weapon dodge starts3
+PASS: Weapon3 travels10.2m with its original normalized invulnerability window
+PASS: Select distance-test weapon4
+PASS: Weapon dodge starts4
+PASS: Weapon4 travels10.2m with its original normalized invulnerability window
+PASS: Select distance-test weapon5
+PASS: Weapon dodge starts5
+PASS: Weapon5 travels10.2m with its original normalized invulnerability window
+PASS: Select distance-test weapon6
+PASS: Weapon dodge starts6
+PASS: Weapon6 travels10.2m with its original normalized invulnerability window
+PASS: Select distance-test weapon7
+PASS: Weapon dodge starts7
+PASS: Weapon7 travels10.2m with its original normalized invulnerability window
+PASS: Mid-dash stat-change fixture starts
+PASS: An in-progress dodge keeps its captured distance
+PASS: Maximum-distance collision probe starts
+PASS: The longer faster dodge still stops at a wall instead of tunneling through it
+RESULT: PASS
+All checks passed.

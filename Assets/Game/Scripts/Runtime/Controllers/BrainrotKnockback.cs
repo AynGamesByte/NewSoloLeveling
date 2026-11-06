@@ -7,22 +7,24 @@ namespace SoloLeveling.Combat
     [RequireComponent(typeof(CharacterController), typeof(Health))]
     public sealed class BrainrotKnockback : MonoBehaviour
     {
-        [Min(0)] public float distance = .85f;
-        [Min(.01f)] public float duration = .17f;
+        [Min(0)] public float distance = 1.8f;
+        [Min(.01f)] public float duration = .21f;
         [Tooltip("Short hold after the push so chasing does not immediately erase the impact.")]
-        [Min(0)] public float settleDuration = .08f;
-        [Min(0)] public float maximumDistance = 1.65f;
+        [Min(0)] public float settleDuration = .16f;
+        [Min(0)] public float maximumDistance = 3.6f;
         [Min(0)] public float maxGroundDrop = .5f;
         public LayerMask environmentMask = 1 << 10;
 
         public bool IsActive => active && isActiveAndEnabled && controller && controller.enabled && health && !health.IsDead
             && (!combat || !combat.HasAttackArmor);
+        public bool BlocksActions => IsActive && Time.time < actionsBlockedUntil;
 
         CharacterController controller;
         Health health;
         CharacterCombat combat;
         Vector3 direction, observedPosition;
         float travelDistance, appliedDistance, elapsed;
+        float actionsBlockedUntil;
         bool active;
 
         void Awake()
@@ -38,7 +40,7 @@ namespace SoloLeveling.Combat
         void OnDestroy() { if (health) health.Died -= ResetRecoil; }
 
         // Called only after confirmed positive, unguarded damage by the combat feedback bridge.
-        public void Kick(Vector3 awayFromAttacker, float intensity = 1)
+        public void Kick(Vector3 awayFromAttacker, float intensity = 1, bool stopActions = true)
         {
             if (!isActiveAndEnabled || !controller || !controller.enabled || !health || health.IsDead ||
                 (combat && combat.HasAttackArmor) ||
@@ -54,6 +56,9 @@ namespace SoloLeveling.Combat
             appliedDistance = elapsed = 0;
             observedPosition = transform.position;
             active = true;
+            // Small repeated visual pushes may refresh movement, but never the
+            // independent action lock created by the first meaningful impact.
+            if (stopActions) actionsBlockedUntil = Time.time + Mathf.Max(.01f, duration) + Mathf.Max(0, settleDuration);
         }
 
         void LateUpdate()
@@ -67,8 +72,14 @@ namespace SoloLeveling.Combat
             float step = Mathf.Max(0, travelDistance * eased - appliedDistance);
             // Hit-stop can make a frame's delta smaller than the controller's movement
             // threshold. Accumulate that travel instead of mistaking a skipped Move for a wall.
-            if (step < Mathf.Max(.0001f, controller.minMoveDistance) && t < 1)
-            { observedPosition = transform.position; return; }
+            if (step < Mathf.Max(.0001f, controller.minMoveDistance))
+            {
+                if (t < 1) { observedPosition = transform.position; return; }
+                // The final sub-threshold remainder is not a wall. Finish the
+                // travel but retain the settle hold instead of resuming chase early.
+                appliedDistance = travelDistance;
+                step = 0;
+            }
             if (step > 0)
             {
                 if (!SupportedAhead(step)) { ResetRecoil(); return; }
@@ -89,11 +100,15 @@ namespace SoloLeveling.Combat
         {
             float feet = controller.bounds.min.y;
             float rise = controller.stepOffset + .1f;
-            Vector3 origin = transform.position + direction * (step + controller.radius * .65f);
-            origin.y = feet + rise;
-            return Physics.Raycast(origin, Vector3.down, out var ground, rise + Mathf.Max(0, maxGroundDrop),
-                environmentMask, QueryTriggerInteraction.Ignore) &&
-                ground.normal.y >= Mathf.Cos(controller.slopeLimit * Mathf.Deg2Rad);
+            for (int i = 1; i <= 3; i++)
+            {
+                Vector3 origin = transform.position + direction * (step * i / 3 + controller.radius * .65f);
+                origin.y = feet + rise;
+                if (!Physics.Raycast(origin, Vector3.down, out var ground, rise + Mathf.Max(0, maxGroundDrop),
+                    environmentMask, QueryTriggerInteraction.Ignore) ||
+                    ground.normal.y < Mathf.Cos(controller.slopeLimit * Mathf.Deg2Rad)) return false;
+            }
+            return true;
         }
 
         bool Teleported() => active && (transform.position - observedPosition).sqrMagnitude >
@@ -103,6 +118,7 @@ namespace SoloLeveling.Combat
         public void ResetRecoil()
         {
             active = false;
+            actionsBlockedUntil = 0;
             travelDistance = appliedDistance = elapsed = 0;
             observedPosition = transform.position;
         }

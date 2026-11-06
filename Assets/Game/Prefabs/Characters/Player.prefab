@@ -758,6 +758,7 @@ MonoBehaviour:
   secondaryTrail: {fileID: 0}
   bladeRadius: 0.24058
   contactPadding: 0.04
+  tipExtension: 2.5
   targetMask:
     serializedVersion: 2
     m_Bits: 512
@@ -784,6 +785,7 @@ MonoBehaviour:
   deflectWindow: 0.18
   deflectCooldown: 0.48
   deflectReleaseToRearm: 0.18
+  playerBlockChipFraction: 0.1
   inputBuffer: 0.3
   deathblowRange: 2.35
   autoRespawn: 1
@@ -795,10 +797,10 @@ MonoBehaviour:
   brokenDamageMultiplier: 1
   normalHitStaggerDuration: 0.26
   attackAssist: 1
-  assistRange: 3
-  assistMaxTravel: 0.65
+  assistRange: 7
+  assistMaxTravel: 3
   assistStopDistance: 1.8
-  assistMaxTurn: 22
+  assistMaxTurn: 180
   killContinuationWindow: 0.8
   parryFollowupWindow: 0.55
   dodgeAttackBuffer: 0.1
@@ -815,12 +817,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SoloLeveling.Combat.PlayerController
   cameraRig: {fileID: 0}
-  walkSpeed: 3.2
   runSpeed: 7.2
   maximumRunSpeed: 25
   attackMovementFraction: 0.35
   maximumAttackMoveSpeed: 3.8
-  runMode: 1
+  baseSpeedMode: 0
   acceleration: 26
   braking: 32
   turnSpeed: 820

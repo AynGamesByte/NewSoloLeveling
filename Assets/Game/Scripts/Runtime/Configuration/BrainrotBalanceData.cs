@@ -5,10 +5,18 @@ namespace SoloLeveling.Combat
     [CreateAssetMenu(menuName = "Combat/Brainrot Balance", fileName = "BrainrotBalance")]
     public sealed class BrainrotBalanceData : ScriptableObject
     {
+        public const float DefaultBaseHealth = 84;
+        public const float DefaultHealthPerLevel = 1.6f;
         public const float MaximumVisualSize = 2;
+        [Header("Ground slam radius by level")]
+        [Min(.1f)] public float baseSlamRadius = 5;
+        [Min(.1f)] public float maximumSlamRadius = 8;
+        [Min(2)] public int maximumSlamRadiusLevel = 100;
+        public float SlamRadiusAt(int level) => Mathf.Lerp(Mathf.Max(.1f, baseSlamRadius),
+            Mathf.Max(baseSlamRadius, maximumSlamRadius), Mathf.InverseLerp(1, Mathf.Max(2, maximumSlamRadiusLevel), Mathf.Max(1, level)));
         [Header("Level 1, then growth per additional level")]
-        [Min(1)] public float baseHealth = 42;
-        [Min(0)] public float healthPerLevel = .8f;
+        [Min(1)] public float baseHealth = DefaultBaseHealth;
+        [Min(0)] public float healthPerLevel = DefaultHealthPerLevel;
         [Min(0)] public float quadraticHealthGrowth;
         [Min(1)] public float basePosture = 70;
         [Min(0)] public float posturePerLevel = 1.5f;

@@ -10,9 +10,9 @@ namespace SoloLeveling.Combat
         public Transform[] spawnPoints;
         [Min(0)] public int population = 12;
         [Header("Local encounters")]
-        [Range(1, 3)] public int maximumGroupSize = 3;
-        [Range(0, 1)] public float pairChance = .35f;
-        [Range(0, 1)] public float tripleChance = .15f;
+        [Range(1, 3)] public int maximumGroupSize = 1;
+        [Range(0, 1)] public float pairChance;
+        [Range(0, 1)] public float tripleChance;
         [Min(.5f)] public float groupSpacing = 3;
         [Tooltip("Only instantiate encounters near the player. Zero disables distance gating.")]
         [Min(0)] public float spawnActivationDistance = 65;

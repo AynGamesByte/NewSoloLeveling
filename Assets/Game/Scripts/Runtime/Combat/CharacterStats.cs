@@ -48,6 +48,8 @@ namespace SoloLeveling.Combat
             : CharacterProgressionData.DefaultMaximumAttackSpeedMultiplier);
         public float DodgeSpeedMultiplier => ActionSpeed(progressionData ? progressionData.maximumDodgeSpeedMultiplier
             : CharacterProgressionData.DefaultMaximumDodgeSpeedMultiplier);
+        public float DodgeDistanceMultiplier => Mathf.Lerp(1, Mathf.Clamp(progressionData ? progressionData.maximumDodgeDistanceMultiplier
+            : CharacterProgressionData.DefaultMaximumDodgeDistanceMultiplier, 1, 2), ActionSpeedProgress);
         public float JumpSpeedMultiplier => ActionSpeed(progressionData ? progressionData.maximumJumpSpeedMultiplier
             : CharacterProgressionData.DefaultMaximumJumpSpeedMultiplier);
         public float LocomotionSpeedMultiplier => ActionSpeed(progressionData ? progressionData.maximumLocomotionSpeedMultiplier

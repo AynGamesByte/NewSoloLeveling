@@ -189,6 +189,7 @@ namespace SoloLeveling.Combat.Editor
             if (!data)
             {
                 data = ScriptableObject.CreateInstance<WeaponData>();
+                if (!enemy) data.dodge.distance = PlayerSpeedSetup.PlayerDodgeBaseDistance;
                 data.light = new AttackDefinition { clip = clip("LightAttack"), animatorState = "LightAttack", playbackSpeed = enemy ? .75f : 1.05f, activeStart = .25f, activeEnd = .52f, comboAcceptFrom = .77f, healthDamage = enemy ? 15 : 18, postureDamage = 24, forwardTravel = .25f };
                 data.heavy = new AttackDefinition { clip = clip("HeavyAttack"), animatorState = "HeavyAttack", playbackSpeed = enemy ? 1.3f : 1.8f, activeStart = .755f, activeEnd = .83f, comboAcceptFrom = .88f, healthDamage = enemy ? 24 : 30, postureDamage = 36, forwardTravel = .65f, telegraphColor = new Color(1, .35f, .12f) };
                 AssetDatabase.CreateAsset(data, path);
@@ -308,7 +309,7 @@ namespace SoloLeveling.Combat.Editor
             ui.playerPosture = Bar("Player posture", Vector2.zero, new Vector2(205, 91), new Vector2(350, 12), new Color(1, .69f, .22f));
             ui.playerNumbers = Label("Player numbers", "", Vector2.zero, new Vector2(205, 64), new Vector2(350, 25), 12);
             ui.debug = Label("Combat telemetry", "", new Vector2(1, 0), new Vector2(-190, 102), new Vector2(330, 115), 14);
-            Label("Controls", "WASD run  ·  H walk/run  ·  SPACE jump\nLMB combo  ·  SHIFT+LMB heavy  ·  RMB block/parry\nL ALT dodge  ·  TAB lock  ·  ESC cursor  ·  R reset", new Vector2(1, 1), new Vector2(-218, -80), new Vector2(395, 105), 13);
+            Label("Controls", "WASD run  ·  T base speed  ·  SPACE jump\nLMB combo  ·  SHIFT+LMB heavy  ·  RMB block/parry\nL ALT dodge  ·  TAB lock  ·  ESC cursor  ·  R reset", new Vector2(1, 1), new Vector2(-218, -80), new Vector2(395, 105), 13);
             ui.notice = Label("Combat notice", "", new Vector2(.5f, .73f), Vector2.zero, new Vector2(750, 65), 31, TextAnchor.MiddleCenter);
             ui.prompt = Label("Context prompt", "", new Vector2(.5f, .19f), Vector2.zero, new Vector2(600, 45), 21, TextAnchor.MiddleCenter);
             ui.lockMarker = Label("Lock marker", "", new Vector2(.5f, .5f), Vector2.zero, new Vector2(60, 60), 34, TextAnchor.MiddleCenter);

@@ -110,6 +110,7 @@ namespace SoloLeveling.Combat.Editor
                 string weaponPath = "Assets/Game/Configs/Weapons/Player" + name + ".asset";
                 bool newWeapon = !AssetDatabase.LoadAssetAtPath<WeaponData>(weaponPath);
                 loadout.weapon = LoadOrCreate<WeaponData>(weaponPath);
+                if (newWeapon) loadout.weapon.dodge.distance = PlayerSpeedSetup.PlayerDodgeBaseDistance;
                 loadout.weapon.light.clip = clips["LightAttack"]; loadout.weapon.heavy.clip = clips["HeavyAttack"];
                 if (i != 0 && newWeapon)
                 {
@@ -210,6 +211,8 @@ namespace SoloLeveling.Combat.Editor
             if (!switcher) switcher = player.gameObject.AddComponent<WeaponSwitcher>();
             var animation = player.GetComponent<CombatAnimationController>();
             var detection = player.GetComponent<HitDetection>();
+            detection.tipExtension = 2.5f;
+            PlayerSpeedSetup.ConfigureFreeflow(player.GetComponent<CharacterCombat>());
             switcher.weapons = loadouts;
             switcher.rightHand = animation.animator.GetComponentsInChildren<Transform>(true).Single(t => t.name == "RightHand");
             switcher.leftHand = animation.animator.GetComponentsInChildren<Transform>(true).Single(t => t.name == "LeftHand");

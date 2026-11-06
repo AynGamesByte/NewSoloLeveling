@@ -50,7 +50,17 @@ namespace SoloLeveling.Combat
         [Range(0, 1)] public float aerialChance = .18f;
         [Header("Combat rhythm")]
         public BrainrotCombatStyle combatStyle;
-        [Range(0, 1)] public float seriesChance = .28f;
+        [Header("Freeflow pressure (staged rollout)")]
+        public bool freeflowPressure;
+        [Range(.4f, .85f)] public float AttackCommitFraction = .65f;
+        [Min(0)] public float maximumWindupAdvance = 1.5f;
+        [Min(.2f)] public float minimumContactSpacing = .55f;
+        public bool PressureEnabled => freeflowPressure;
+        public bool AttackHeadingLocked { get; private set; }
+        public bool IsAdvancing { get; private set; }
+        public float AdvanceTravelled { get; private set; }
+        public float LastPressureContactAt => lastPressureContactAt;
+        [Range(0, 1)] public float seriesChance = .65f;
         public Vector2 seriesGap = new Vector2(.1f, .18f);
         public Vector2 seriesRecovery = new Vector2(.55f, .85f);
         [Header("Group pressure")]
@@ -82,7 +92,8 @@ namespace SoloLeveling.Combat
         public int SeriesStep { get; private set; }
         public bool WaitingForPressureSlot { get; private set; }
         public float SeriesRecoveryUntil { get; private set; }
-        public float EffectiveSeriesChance => Mathf.Clamp01(seriesChance * (combatStyle == BrainrotCombatStyle.Bold ? 1.4f : combatStyle == BrainrotCombatStyle.Heavy ? .5f : .8f));
+        public float EffectiveSeriesChance => Mathf.Clamp01(seriesChance * (combatStyle == BrainrotCombatStyle.Bold ? 1.15f
+            : combatStyle == BrainrotCombatStyle.Heavy ? .8f : combatStyle == BrainrotCombatStyle.Aerial ? .95f : 1));
         public float EffectiveSlamChance => Mathf.Clamp01(slamChance * (combatStyle == BrainrotCombatStyle.Heavy ? 1.4f : combatStyle == BrainrotCombatStyle.Aerial ? .55f : 1));
         public float EffectiveAerialChance => Mathf.Clamp01(aerialChance * (combatStyle == BrainrotCombatStyle.Aerial ? 1.8f : combatStyle == BrainrotCombatStyle.Heavy ? .4f : 1));
         public float EffectiveReactiveDodgeChance => Mathf.Clamp01(reactiveDodgeChance * (combatStyle == BrainrotCombatStyle.Agile ? 1.4f : combatStyle == BrainrotCombatStyle.Heavy ? .6f : 1));
@@ -108,6 +119,11 @@ namespace SoloLeveling.Combat
         float seriesReadyAt, seriesExpiresAt, nextSupportCheck;
         float separationUntil, separationRemaining;
         Vector3 supportMotion;
+        uint advanceSequence;
+        Vector3 advanceHeading;
+        float advanceDistance, advanceProgress;
+        float lastPressureContactAt = -100;
+        uint pressureContactSequence;
 
         void Awake()
         {
@@ -266,7 +282,8 @@ namespace SoloLeveling.Combat
             float healthBonus = isEmpowered ? balance ? Mathf.Max(1, balance.empoweredHealthMultiplier) : 2.1f : 1;
             float damageBonus = isEmpowered ? balance ? Mathf.Max(1, balance.empoweredDamageMultiplier) : 1.15f : 1;
             float postureBonus = isEmpowered ? balance ? Mathf.Max(1, balance.empoweredPostureMultiplier) : 1.1f : 1;
-            health.SetMaximum((balance ? balance.HealthAt(level) : 42 + extra * .8f) * healthBonus);
+            health.SetMaximum((balance ? balance.HealthAt(level)
+                : BrainrotBalanceData.DefaultBaseHealth + extra * BrainrotBalanceData.DefaultHealthPerLevel) * healthBonus);
             posture.SetMaximum((balance ? balance.PostureAt(level) : 70 + extra * 1.5f) * postureBonus);
             posture.brokenDuration = balance ? Mathf.Clamp(balance.brokenDuration, 1, 3) : 2;
             combat.outgoingDamageMultiplier = (balance ? balance.DamageAt(level) : 1 + extra * .012f) * damageBonus;
@@ -308,6 +325,7 @@ namespace SoloLeveling.Combat
             if (health.IsDead) { State = BrainrotState.Dead; return; }
             if (!controller.enabled) return;
             ValidateTarget();
+            ObservePressureContact();
             ObserveAttackThreat();
             if (wasAttacking && !combat.IsAttacking) AttackFinished();
             wasAttacking = combat.IsAttacking;
@@ -320,12 +338,12 @@ namespace SoloLeveling.Combat
             else if (combat.IsStaggered)
             {
                 State = BrainrotState.Stagger;
-                nextAttack = Mathf.Max(nextAttack, Time.time + .18f);
+                nextAttack = Mathf.Max(nextAttack, Time.time + (freeflowPressure ? .1f : .18f));
                 ClearPendingActions();
             }
             else if (combat.IsAttacking)
                 State = combat.Phase == AttackPhase.Recovery ? BrainrotState.Recovery : BrainrotState.Attack;
-            else if (knockback && knockback.IsActive) State = BrainrotState.Recovery;
+            else if (knockback && knockback.BlocksActions) State = BrainrotState.Recovery;
             else
             {
                 DecideTarget();
@@ -334,16 +352,39 @@ namespace SoloLeveling.Combat
                 else motion = TickWander();
             }
 
-            if (knockback && knockback.IsActive) motion = Vector3.zero;
+            if (freeflowPressure && combat.IsAttacking && !combat.HasAttackArmor && combat.CanAct)
+                motion = WindupAdvance();
+            else if (!combat.IsAttacking) { AttackHeadingLocked = IsAdvancing = false; advanceDistance = 0; }
+            if (knockback && knockback.BlocksActions) { motion = Vector3.zero; IsAdvancing = false; }
             if (controller.isGrounded && verticalVelocity < 0) verticalVelocity = -2;
             verticalVelocity = Mathf.Max(-35, verticalVelocity - 25 * Time.deltaTime);
             Vector3 before = transform.position;
             controller.Move((motion + Vector3.up * verticalVelocity) * Time.deltaTime);
             Vector3 actual = transform.position - before; actual.y = 0;
+            if (IsAdvancing) AdvanceTravelled += Mathf.Max(0, Vector3.Dot(actual, advanceHeading));
             float actualSpeed = Time.deltaTime > 0 ? actual.magnitude / Time.deltaTime : 0;
             float animationSpeed = motion.sqrMagnitude < .001f || actualSpeed < .05f ? 0
                 : State == BrainrotState.Chase ? 1 : .45f;
             combat.Animation.Locomotion(animationSpeed, controller.isGrounded, false);
+        }
+
+        void LateUpdate() => ObservePressureContact();
+
+        internal void NotifyPressureContact()
+        {
+            if (!freeflowPressure || !combat || pressureContactSequence == combat.AttackSequence) return;
+            pressureContactSequence = combat.AttackSequence;
+            lastPressureContactAt = Time.time;
+        }
+
+        void ObservePressureContact()
+        {
+            if (!combat || !combat.IsAttacking || pressureContactSequence == combat.AttackSequence
+                || combat.AttackNormalizedTime < combat.CurrentAttack.activeStart) return;
+            // Reserve the defensive response interval even after this active window
+            // has ended. Sampling is once per swing, including a skipped active frame.
+            pressureContactSequence = combat.AttackSequence;
+            lastPressureContactAt = Time.time;
         }
 
         void DecideTarget()
@@ -396,7 +437,7 @@ namespace SoloLeveling.Combat
                 }
                 else
                 {
-                    if (Time.time < seriesReadyAt) return Vector3.zero;
+                    if (Time.time < seriesReadyAt || !CanSpaceContact(combat.weapon.LightAttack(queuedSeries))) return Vector3.zero;
                     int followup = queuedSeries;
                     queuedSeries = -1;
                     if (combat.TryAttackVariant(followup)) StartedAttack(followup, true);
@@ -411,7 +452,8 @@ namespace SoloLeveling.Combat
                     && !combat.hitDetection.Obstructed(combat, target)
                     && SafeTravel(transform.forward, combat.weapon.LightAttack(variant).forwardTravel);
                 queuedAerial = -1; aerialTarget = null;
-                if (valid && combat.TryAttackVariant(variant)) { StartedAttack(variant); return Vector3.zero; }
+                if (valid && CanSpaceContact(combat.weapon.LightAttack(variant)) && combat.TryAttackVariant(variant))
+                { StartedAttack(variant); return Vector3.zero; }
             }
             if (TryReactiveDodge()) return Vector3.zero;
             if (TryRecoverySeparation(delta, out Vector3 separation)) return separation;
@@ -420,7 +462,12 @@ namespace SoloLeveling.Combat
             // The final clamped approach may be below CharacterController.minMoveDistance.
             // A small arrival tolerance prevents waiting forever just outside the boundary.
             float engagementDistance = MeleeDistance + .02f;
-            if (delta.sqrMagnitude > engagementDistance * engagementDistance)
+            bool withinMelee = delta.sqrMagnitude <= engagementDistance * engagementDistance;
+            float advanceReach = MeleeDistance + EffectiveWindupAdvance;
+            bool advanceAttack = freeflowPressure && pressureAllowed && Time.time >= nextAttack
+                && delta.sqrMagnitude <= advanceReach * advanceReach && ApproachVisible(delta.magnitude)
+                && SafeTravel(delta, Mathf.Max(.05f, delta.magnitude - MeleeDistance));
+            if (!withinMelee && !advanceAttack)
             {
                 float supportRange = MeleeDistance + supportSpacing + .4f;
                 if (!pressureAllowed && delta.sqrMagnitude <= supportRange * supportRange)
@@ -433,14 +480,14 @@ namespace SoloLeveling.Combat
             State = BrainrotState.Recovery;
             if (Time.time >= nextAttack && pressureAllowed && !combat.hitDetection.Obstructed(combat, target))
             {
-                bool slam = lastAttackVariant != -2 && Time.time >= nextSlam
+                bool slam = withinMelee && lastAttackVariant != -2 && Time.time >= nextSlam
                     && !OtherSlamActive() && Random.value < EffectiveSlamChance;
-                if (slam && combat.TryAttack(true))
+                if (slam && CanSpaceContact(combat.weapon.heavy) && combat.TryAttack(true))
                 {
                     StartedAttack(-2);
                     nextSlam = Time.time + slamCooldown;
                 }
-                else if (combat.weapon.LightAttackCount > 3 && lastAttackVariant != 3 && Random.value < EffectiveAerialChance
+                else if (withinMelee && combat.weapon.LightAttackCount > 3 && lastAttackVariant != 3 && Random.value < EffectiveAerialChance
                     && Time.time >= nextReactiveDodge && TrySafeDodge(-transform.forward))
                 {
                     queuedAerial = 3; aerialTarget = target;
@@ -451,7 +498,7 @@ namespace SoloLeveling.Combat
                     bool excludeLast = normalCount > 1 && lastAttackVariant >= 0 && lastAttackVariant < normalCount;
                     int variant = Random.Range(0, normalCount - (excludeLast ? 1 : 0));
                     if (excludeLast && variant >= lastAttackVariant) variant++;
-                    if (combat.TryAttackVariant(variant))
+                    if (CanSpaceContact(combat.weapon.LightAttack(variant)) && combat.TryAttackVariant(variant))
                     {
                         StartedAttack(variant);
                         if (normalCount > 1 && Random.value < EffectiveSeriesChance)
@@ -470,6 +517,8 @@ namespace SoloLeveling.Combat
         void StartedAttack(int variant, bool seriesFollowup = false)
         {
             separationUntil = separationRemaining = 0;
+            AttackHeadingLocked = IsAdvancing = false;
+            AdvanceTravelled = 0;
             lastAttackVariant = variant; wasAttacking = true;
             startedSequence = combat.AttackSequence;
             SeriesStep = seriesFollowup ? 2 : 0;
@@ -477,9 +526,85 @@ namespace SoloLeveling.Combat
             dodgeReactionPending = false; State = BrainrotState.Attack;
         }
 
+        float EffectiveWindupAdvance => Mathf.Max(0, maximumWindupAdvance)
+            * (combatStyle == BrainrotCombatStyle.Bold ? 1 : combatStyle == BrainrotCombatStyle.Heavy ? .7f : .85f);
+
+        bool ApproachVisible(float distance)
+        {
+            if (distance <= MeleeDistance + .35f) return true;
+            var input = target ? target.GetComponent<PlayerController>() : null;
+            var lens = input && input.cameraRig ? input.cameraRig.GetComponent<Camera>() : null;
+            if (!lens || !lens.isActiveAndEnabled) return false;
+            Vector3 viewport = lens.WorldToViewportPoint(combat.AimPoint);
+            return viewport.z > 0 && viewport.x >= .02f && viewport.x <= .98f && viewport.y >= .02f && viewport.y <= .98f;
+        }
+
+        Vector3 WindupAdvance()
+        {
+            IsAdvancing = false;
+            if (!target || combat.CurrentAttack.areaRadius > 0 || Time.deltaTime <= 0) return Vector3.zero;
+            var attack = combat.CurrentAttack;
+            float windup = combat.AttackNormalizedTime / Mathf.Max(.01f, attack.activeStart);
+            if (advanceSequence != combat.AttackSequence)
+            {
+                advanceSequence = combat.AttackSequence; advanceProgress = AdvanceTravelled = 0;
+                AttackHeadingLocked = false;
+                Vector3 initial = target.transform.position - transform.position; initial.y = 0;
+                advanceHeading = initial.sqrMagnitude > .001f ? initial.normalized : transform.forward;
+                advanceDistance = Mathf.Min(EffectiveWindupAdvance, Mathf.Max(0, initial.magnitude - MeleeDistance));
+                if (advanceDistance > 0 && !SafeTravel(advanceHeading, advanceDistance)) advanceDistance = 0;
+            }
+            if (windup < Mathf.Clamp(AttackCommitFraction, .4f, .85f))
+            {
+                combat.Face(target.transform.position, turnSpeed);
+                advanceHeading = transform.forward;
+            }
+            else if (!AttackHeadingLocked)
+            {
+                advanceHeading = transform.forward; AttackHeadingLocked = true;
+            }
+            if (windup >= 1 || advanceDistance <= 0 || (knockback && knockback.BlocksActions)) return Vector3.zero;
+            float progress = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(.1f, 1, windup));
+            float step = Mathf.Max(0, progress - advanceProgress) * advanceDistance;
+            advanceProgress = progress;
+            // Close space along the locked attack line; the last portion never homes
+            // sideways after a dodge. Keep the body's original engagement clearance.
+            Vector3 toTarget = target.transform.position - transform.position; toTarget.y = 0;
+            step = Mathf.Min(step, Mathf.Max(0, Vector3.Dot(toTarget, advanceHeading) - MeleeDistance));
+            if (step <= .0001f) return Vector3.zero;
+            if (!SafeTravel(advanceHeading, step)) { advanceDistance = 0; return Vector3.zero; }
+            IsAdvancing = true;
+            return advanceHeading * (step / Time.deltaTime);
+        }
+
+        bool CanSpaceContact(AttackDefinition candidate)
+        {
+            if (!freeflowPressure || !coordinateGroup || candidate == null) return true;
+            float predicted = candidate.activeStart * candidate.Duration(combat.EffectiveAttackSpeed);
+            for (int i = 0; i < enabledEnemies.Count; i++)
+            {
+                var other = enabledEnemies[i];
+                if (!other || other == this || other.target != target || other.health.IsDead) continue;
+                if (Time.time + predicted - other.lastPressureContactAt < Mathf.Max(.2f, minimumContactSpacing)) return false;
+                if (!other.combat.IsAttacking) continue;
+                var attack = other.combat.CurrentAttack;
+                if (other.combat.AttackNormalizedTime > attack.activeEnd) continue;
+                float otherPredicted = Mathf.Max(0, attack.activeStart - other.combat.AttackNormalizedTime)
+                    * attack.Duration(other.combat.EffectiveAttackSpeed);
+                if (Mathf.Abs(predicted - otherPredicted) < Mathf.Max(.2f, minimumContactSpacing)) return false;
+            }
+            return true;
+        }
+
         void AttackFinished()
         {
             bool completed = combat.LastCompletedAttackSequence == startedSequence;
+            if (freeflowPressure && !completed)
+            {
+                queuedSeries = -1; queuedAerial = -1; SeriesStep = 0;
+                SeriesRecoveryUntil = 0; nextAttack = Time.time + .12f;
+                return;
+            }
             if (queuedSeries >= 0 && completed && combat.CanAct && target)
             {
                 seriesReadyAt = Time.time + Random.Range(seriesGap.x, seriesGap.y);
@@ -525,6 +650,7 @@ namespace SoloLeveling.Combat
         bool CanTakePressureSlot()
         {
             if (Time.time < nextAttack) return false;
+            if (!CanSpaceContact(combat.weapon.light)) return false;
             int occupied = 0, earlier = 0;
             int limit = Mathf.Clamp(maxConcurrentAttackers, 1, 2);
             for (int i = 0; i < enabledEnemies.Count; i++)
@@ -532,8 +658,10 @@ namespace SoloLeveling.Combat
                 var other = enabledEnemies[i];
                 if (other == this || !other || !other.isActiveAndEnabled || other.target != target || other.health.IsDead) continue;
                 if (other.OccupiesPressureSlot) { occupied++; continue; }
-                float range = other.MeleeDistance + other.supportSpacing + .4f;
+                float range = other.MeleeDistance + Mathf.Max(other.supportSpacing + .4f,
+                    other.freeflowPressure ? other.EffectiveWindupAdvance : 0);
                 if (!other.coordinateGroup || !other.combat.CanAct || other.combat.IsDodging || other.returning
+                    || other.knockback && other.knockback.BlocksActions
                     || Time.time < other.nextAttack
                     || HorizontalDistanceSquared(other.transform.position, target.transform.position) > range * range
                     || other.combat.hitDetection.Obstructed(other.combat, target)) continue;
@@ -636,6 +764,8 @@ namespace SoloLeveling.Combat
 
         void ClearPendingActions()
         {
+            AttackHeadingLocked = IsAdvancing = false;
+            advanceDistance = 0;
             separationUntil = separationRemaining = 0;
             queuedAerial = -1; aerialTarget = null; dodgeReactionPending = false;
             queuedSeries = -1; SeriesStep = 0; WaitingForPressureSlot = false;

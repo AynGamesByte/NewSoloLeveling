@@ -66,7 +66,7 @@ namespace SoloLeveling.Combat.Editor
             if (EditorApplication.isPlayingOrWillChangePlaymode || scene.isDirty || scene.path != "Assets/Game/Scenes/ForestTest.unity")
                 throw new InvalidOperationException("Open clean ForestTest before updating its existing control hint.");
             var label = scene.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<Text>(true)).First(t => t.name == "Controls");
-            label.text = "WASD run  ·  H walk/run  ·  SPACE jump\nLMB combo  ·  SHIFT+LMB heavy  ·  RMB block/parry\nL ALT dodge  ·  TAB lock  ·  ESC cursor  ·  R reset";
+            label.text = "WASD run  ·  T base speed  ·  SPACE jump\nLMB combo  ·  SHIFT+LMB heavy  ·  RMB block/parry\nL ALT dodge  ·  TAB lock  ·  ESC cursor  ·  R reset";
             EditorSceneManager.MarkSceneDirty(scene); EditorSceneManager.SaveScene(scene);
         }
     }

@@ -12,8 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9a246fb5ef144e1448467c1576a15445, type: 3}
   m_Name: BrainrotBalance
   m_EditorClassIdentifier: Assembly-CSharp::SoloLeveling.Combat.BrainrotBalanceData
-  baseHealth: 42
-  healthPerLevel: 0.8
+  baseSlamRadius: 5
+  maximumSlamRadius: 8
+  maximumSlamRadiusLevel: 100
+  baseHealth: 84
+  healthPerLevel: 1.6
   quadraticHealthGrowth: 0
   basePosture: 70
   posturePerLevel: 1.5

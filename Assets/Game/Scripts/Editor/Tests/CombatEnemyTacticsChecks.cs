@@ -114,7 +114,7 @@ namespace SoloLeveling.Combat.Editor
                 Check(enemy.Posture.IsBroken && !enemy.HasAttackArmor,
                     "An accumulated posture break becomes effective after the AoE finishes");
                 yield return .5f;
-                TacticPositions(player, enemy, 4.3f); yield return .5f;
+                TacticPositions(player, enemy, brainrot.balance.SlamRadiusAt(brainrot.level) + 1.3f); yield return .5f;
                 float outsideHP = player.Health.Current, outsideFov = camera.GetComponent<Camera>().fieldOfView;
                 float outsideRest = outsideFov, minimumScale = 1;
                 enemy.TryAttack(true);

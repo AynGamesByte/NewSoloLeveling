@@ -31,6 +31,7 @@ MonoBehaviour:
     postureDamage: 12
     forwardTravel: 0.6
     areaRadius: 0
+    groundWaveHeight: 0
     uninterruptible: 0
     telegraphColor: {r: 1, g: 0.72, b: 0.22, a: 1}
   lightCombo:
@@ -45,6 +46,7 @@ MonoBehaviour:
     postureDamage: 12
     forwardTravel: 0.6
     areaRadius: 0
+    groundWaveHeight: 0
     uninterruptible: 0
     telegraphColor: {r: 1, g: 0.72, b: 0.22, a: 1}
   - clip: {fileID: 7400000, guid: b523f51f096cec542a65842417027335, type: 2}
@@ -58,6 +60,7 @@ MonoBehaviour:
     postureDamage: 12
     forwardTravel: 0.6
     areaRadius: 0
+    groundWaveHeight: 0
     uninterruptible: 0
     telegraphColor: {r: 1, g: 0.72, b: 0.22, a: 1}
   - clip: {fileID: 7400000, guid: d9cea79d8a5bd3142958e8d6a493bcf3, type: 2}
@@ -71,6 +74,7 @@ MonoBehaviour:
     postureDamage: 12
     forwardTravel: 1.4
     areaRadius: 0
+    groundWaveHeight: 0
     uninterruptible: 0
     telegraphColor: {r: 1, g: 0.72, b: 0.22, a: 1}
   heavy:
@@ -84,7 +88,8 @@ MonoBehaviour:
     healthDamage: 10
     postureDamage: 22
     forwardTravel: 0
-    areaRadius: 3
+    areaRadius: 5
+    groundWaveHeight: 0.35
     uninterruptible: 1
     telegraphColor: {r: 1, g: 0.25, b: 0.05, a: 1}
   airLight:
@@ -99,6 +104,7 @@ MonoBehaviour:
     postureDamage: 24
     forwardTravel: 0.35
     areaRadius: 0
+    groundWaveHeight: 0
     uninterruptible: 0
     telegraphColor: {r: 1, g: 0.72, b: 0.22, a: 1}
   airHeavy:
@@ -113,6 +119,7 @@ MonoBehaviour:
     postureDamage: 24
     forwardTravel: 0.35
     areaRadius: 0
+    groundWaveHeight: 0
     uninterruptible: 0
     telegraphColor: {r: 1, g: 0.72, b: 0.22, a: 1}
   dodge:

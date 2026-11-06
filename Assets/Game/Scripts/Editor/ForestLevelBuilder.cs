@@ -56,7 +56,7 @@ namespace SoloLeveling.Combat.Editor
             foreach (var p in Object.FindObjectsByType<PlayerController>(FindObjectsSortMode.None))
             {
                 var cc = p.GetComponent<CharacterController>();
-                s.AppendLine($"PLAYER {p.name} pos={p.transform.position} scale={p.transform.lossyScale} height={cc.height} radius={cc.radius} center={cc.center} step={cc.stepOffset} walk={p.walkSpeed} run={p.runSpeed}");
+                s.AppendLine($"PLAYER {p.name} pos={p.transform.position} scale={p.transform.lossyScale} height={cc.height} radius={cc.radius} center={cc.center} step={cc.stepOffset} baseRun={p.runSpeed} run={p.EffectiveRunSpeed}");
             }
             foreach (var c in Object.FindObjectsByType<Camera>(FindObjectsSortMode.None)) s.AppendLine($"CAMERA {c.name} pos={c.transform.position} angles={c.transform.eulerAngles} fov={c.fieldOfView} far={c.farClipPlane}");
             s.AppendLine("PIPELINE " + GraphicsSettings.currentRenderPipeline);

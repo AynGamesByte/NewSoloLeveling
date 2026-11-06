@@ -13,6 +13,7 @@ namespace SoloLeveling.Combat
         public const int DefaultDexterityPointsForMaximumSpeed = 100;
         public const float DefaultMaximumAttackSpeedMultiplier = 2.15f;
         public const float DefaultMaximumDodgeSpeedMultiplier = 1.5f;
+        public const float DefaultMaximumDodgeDistanceMultiplier = 2;
         public const float DefaultMaximumJumpSpeedMultiplier = 1.25f;
         public const float DefaultMaximumLocomotionSpeedMultiplier = 1.8f;
         public const int DefaultFirstLevelExperience = 100;
@@ -26,10 +27,12 @@ namespace SoloLeveling.Combat
         [Min(0)] public float dexterityDeflectPerPoint = DefaultDexterityDeflectPerPoint;
 
         [Header("Dexterity action speed")]
-        [Tooltip("Allocated Dexterity above startingAttribute needed to reach every speed cap. Running has its own base and maximum in PlayerController.")]
+        [Tooltip("Allocated Dexterity above startingAttribute needed to reach speed and dodge-distance caps. Running has its own base and maximum in PlayerController.")]
         [Min(1)] public int dexterityPointsForMaximumSpeed = DefaultDexterityPointsForMaximumSpeed;
         [Min(1)] public float maximumAttackSpeedMultiplier = DefaultMaximumAttackSpeedMultiplier;
         [Min(1)] public float maximumDodgeSpeedMultiplier = DefaultMaximumDodgeSpeedMultiplier;
+        [Tooltip("Maximum player dodge distance relative to the weapon's base distance. Never exceeds twice the base.")]
+        [Range(1, 2)] public float maximumDodgeDistanceMultiplier = DefaultMaximumDodgeDistanceMultiplier;
         [Min(1)] public float maximumJumpSpeedMultiplier = DefaultMaximumJumpSpeedMultiplier;
         [Min(1)] public float maximumLocomotionSpeedMultiplier = DefaultMaximumLocomotionSpeedMultiplier;
 
@@ -50,6 +53,7 @@ namespace SoloLeveling.Combat
             dexterityPointsForMaximumSpeed = Mathf.Max(1, dexterityPointsForMaximumSpeed);
             maximumAttackSpeedMultiplier = Mathf.Max(1, maximumAttackSpeedMultiplier);
             maximumDodgeSpeedMultiplier = Mathf.Max(1, maximumDodgeSpeedMultiplier);
+            maximumDodgeDistanceMultiplier = Mathf.Clamp(maximumDodgeDistanceMultiplier, 1, 2);
             maximumJumpSpeedMultiplier = Mathf.Max(1, maximumJumpSpeedMultiplier);
             maximumLocomotionSpeedMultiplier = Mathf.Max(1, maximumLocomotionSpeedMultiplier);
             firstLevelExperience = Mathf.Max(1, firstLevelExperience);
