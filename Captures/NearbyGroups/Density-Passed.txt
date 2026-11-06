@@ -1,0 +1,61 @@
+CombatTest: actual Play Mode checks
+PASS: Forest doubles its planned population to24 while retaining32 authored points
+PASS: Groups and nearby activation retain the hybrid empowered proportion
+PASS: Seventy authored enemies use wider spacing and stronger bounded recoil
+PASS: One authored point can reserve a stable three-enemy encounter
+PASS: Distant encounter slots remain uninstantiated
+PASS: Safe nearby grouped spawn 0
+PASS: Initial fill chooses the nearest encounter first
+PASS: Safe nearby grouped spawn 1
+PASS: Safe nearby grouped spawn 2
+PASS: Safe nearby grouped spawn 3
+PASS: Safe nearby grouped spawn 4
+PASS: Safe nearby grouped spawn 5
+PASS: Nearby fill stops before the far encounter rather than filling the entire forest
+PASS: Two separate points contain actual triples
+PASS: Group members occupy separate capsule-safe offsets
+PASS: Far idle residents sleep as whole objects without releasing population slots
+PASS: Waking reuses the same damaged enemy and frozen spawn level
+PASS: A combat target prevents streaming from suspending an engaged enemy
+PASS: Startup creates one enemy per tick with a short warmup queue
+PASS: Repeated reviews count pending reservations without duplicating requests
+PASS: Nearby startup fills the group without waiting30 seconds
+PASS: One-second interest checks do not turn kills into instant respawns
+PASS: Regular population review queues the natural vacancy
+PASS: Moving away drops obsolete spawn requests without instantiating far enemies
+PASS: Regular staggered refill still replaces a defeated resident
+PASS: Confirmed damage immediately begins physical recoil
+PASS: Confirmed damage creates a visible push and a brief settle despite active chase (actual=0,8477058)
+PASS: Enemy resumes the same fight after the brief recoil
+PASS: Stronger recoil still stops at walls
+PASS: Stronger recoil stops before an unsupported ledge
+PASS: Armored AoE starts its actual animation
+PASS: The uninterruptible AoE ignores physical recoil
+PASS: Pipi Kiwi Lv1 attack starts 0
+PASS: Pipi Kiwi Lv1 actual contact at new stop distance 0
+PASS: Pipi Kiwi Lv1 attack starts 1
+PASS: Pipi Kiwi Lv1 actual contact at new stop distance 1
+PASS: Pipi Kiwi Lv1 attack starts 2
+PASS: Pipi Kiwi Lv1 actual contact at new stop distance 2
+PASS: Pipi Kiwi Lv100 attack starts 0
+PASS: Pipi Kiwi Lv100 actual contact at new stop distance 0
+PASS: Pipi Kiwi Lv100 attack starts 1
+PASS: Pipi Kiwi Lv100 actual contact at new stop distance 1
+PASS: Pipi Kiwi Lv100 attack starts 2
+PASS: Pipi Kiwi Lv100 actual contact at new stop distance 2
+PASS: La Vacca Saturno Lv1 attack starts 0
+PASS: La Vacca Saturno Lv1 actual contact at new stop distance 0
+PASS: La Vacca Saturno Lv1 attack starts 1
+PASS: La Vacca Saturno Lv1 actual contact at new stop distance 1
+PASS: La Vacca Saturno Lv1 attack starts 2
+PASS: La Vacca Saturno Lv1 actual contact at new stop distance 2
+PASS: La Vacca Saturno Lv100 attack starts 0
+PASS: La Vacca Saturno Lv100 actual contact at new stop distance 0
+PASS: La Vacca Saturno Lv100 attack starts 1
+PASS: La Vacca Saturno Lv100 actual contact at new stop distance 1
+PASS: La Vacca Saturno Lv100 attack starts 2
+PASS: La Vacca Saturno Lv100 actual contact at new stop distance 2
+PASS: Live AI begins its normal attack at the new spacing (state=Attack, target=Player, gap=2,166223)
+PASS: Natural attack recovery makes a short bounded backstep instead of accumulating forward crowding (actual=0,5440102)
+RESULT: PASS
+All checks passed.

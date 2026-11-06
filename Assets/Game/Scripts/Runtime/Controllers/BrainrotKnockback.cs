@@ -7,9 +7,11 @@ namespace SoloLeveling.Combat
     [RequireComponent(typeof(CharacterController), typeof(Health))]
     public sealed class BrainrotKnockback : MonoBehaviour
     {
-        [Min(0)] public float distance = .28f;
-        [Min(.01f)] public float duration = .13f;
-        [Min(0)] public float maximumDistance = .55f;
+        [Min(0)] public float distance = .85f;
+        [Min(.01f)] public float duration = .17f;
+        [Tooltip("Short hold after the push so chasing does not immediately erase the impact.")]
+        [Min(0)] public float settleDuration = .08f;
+        [Min(0)] public float maximumDistance = 1.65f;
         [Min(0)] public float maxGroundDrop = .5f;
         public LayerMask environmentMask = 1 << 10;
 
@@ -78,7 +80,9 @@ namespace SoloLeveling.Combat
                 { ResetRecoil(); return; }
             }
             observedPosition = transform.position;
-            if (t >= 1) ResetRecoil();
+            // Keep IsActive through this short settle: both AI chase and attack
+            // forward travel already respect it, without adding another hit stun.
+            if (elapsed >= Mathf.Max(.01f, duration) + Mathf.Max(0, settleDuration)) ResetRecoil();
         }
 
         bool SupportedAhead(float step)

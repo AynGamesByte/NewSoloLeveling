@@ -17,9 +17,10 @@ namespace SoloLeveling.Combat
         public float lockBreakDistance = 15;
         [Header("Movement presentation (never changes input orientation)")]
         public bool movementAccents = true;
-        [Range(0, 5)] public float sprintFov = 3;
-        [Range(0, .5f)] public float sprintDistance = .25f;
-        [Range(0, .35f)] public float movementLookAhead = .3f;
+        [Range(0, 5)] public float sprintFov = 1.2f;
+        [Range(0, .5f)] public float sprintDistance = .08f;
+        [Range(0, .35f)] public float movementLookAhead = .1f;
+        [Range(.12f, .6f)] public float movementAccentSmoothTime = .3f;
         [Range(.04f, .2f)] public float airborneVerticalSmoothTime = .11f;
         public float LocomotionFovOffset => motionFov;
         public float LocomotionDistanceOffset => motionDistance;
@@ -34,6 +35,8 @@ namespace SoloLeveling.Combat
         float impactStarted, impactDuration, impactZoom, impactRoll, impactPriority, baseFov;
         float motionFov, motionDistance, verticalFollowVelocity, neutralDistance;
         Vector3 motionLookAhead;
+        Vector3 motionLookVelocity;
+        float motionFovVelocity, motionDistanceVelocity;
         PlayerController motionPlayer;
         CharacterCombat motionCombat;
         bool hasBasePose, lensCaptured;
@@ -119,19 +122,23 @@ namespace SoloLeveling.Combat
             velocity.y = 0;
             float speed = velocity.magnitude;
             float running = allowed && player.IsSprinting
-                ? Mathf.InverseLerp(player.walkSpeed, Mathf.Max(player.walkSpeed + .01f, player.runSpeed), speed) : 0;
+                ? Mathf.InverseLerp(player.EffectiveWalkSpeed, Mathf.Max(player.EffectiveWalkSpeed + .01f, player.EffectiveRunSpeed), speed) : 0;
             float targetFov = Mathf.Clamp(sprintFov, 0, 5) * running;
             float targetDistance = Mathf.Clamp(sprintDistance, 0, .5f) * running;
-            // Only the lens eases. The movement lead never carries an old direction
-            // through a stop or a sudden reversal of the player's movement.
-            float blend = 1 - Mathf.Exp(-(running > 0 ? 14 : 22) * Time.unscaledDeltaTime);
-            motionFov = Mathf.Lerp(motionFov, targetFov, blend);
-            motionDistance = Mathf.Lerp(motionDistance, targetDistance, blend);
+            // Input and actor translation remain immediate. Only the camera accents
+            // ease in/out; a start or reversal must not cut the composition sideways.
+            float dt = Mathf.Min(.05f, Time.unscaledDeltaTime);
+            float smooth = Mathf.Clamp(movementAccentSmoothTime, .12f, .6f);
+            motionFov = Mathf.SmoothDamp(motionFov, targetFov, ref motionFovVelocity, smooth, 4, dt);
+            motionDistance = Mathf.SmoothDamp(motionDistance, targetDistance, ref motionDistanceVelocity, smooth, .3f, dt);
             if (targetFov == 0 && motionFov < .001f) motionFov = 0;
             if (targetDistance == 0 && motionDistance < .001f) motionDistance = 0;
-            motionLookAhead = speed > .05f ? velocity / Mathf.Max(.1f, player.runSpeed)
-                * Mathf.Clamp(movementLookAhead, 0, .35f) : Vector3.zero;
-            motionLookAhead = Vector3.ClampMagnitude(motionLookAhead, .35f);
+            float leadLimit = Mathf.Clamp(movementLookAhead, 0, .35f);
+            Vector3 targetLead = speed > .05f ? Vector3.ClampMagnitude(velocity / Mathf.Max(.1f, player.EffectiveRunSpeed) * leadLimit, leadLimit) : Vector3.zero;
+            motionLookAhead = Vector3.SmoothDamp(motionLookAhead, targetLead, ref motionLookVelocity, smooth, .4f, dt);
+            motionLookAhead = Vector3.ClampMagnitude(motionLookAhead, leadLimit);
+            if (targetLead == Vector3.zero && motionLookAhead.sqrMagnitude < .0000001f)
+            { motionLookAhead = motionLookVelocity = Vector3.zero; }
             if (motionFov > 0) CaptureLens();
         }
 
@@ -167,6 +174,7 @@ namespace SoloLeveling.Combat
             {
                 // Respawn/teleport cuts clear camera follow history.
                 pivot = targetPivot; pivotVelocity = Vector3.zero; verticalFollowVelocity = 0;
+                motionLookAhead = motionLookVelocity = Vector3.zero;
             }
             float previousY = pivot.y;
             pivot = Vector3.SmoothDamp(pivot, targetPivot, ref pivotVelocity, followSmoothTime, Mathf.Infinity, Time.unscaledDeltaTime);
@@ -233,6 +241,7 @@ namespace SoloLeveling.Combat
             impactOffset = impactFraming = Vector3.zero;
             motionFov = motionDistance = verticalFollowVelocity = 0;
             motionLookAhead = pivotVelocity = Vector3.zero;
+            motionLookVelocity = Vector3.zero; motionFovVelocity = motionDistanceVelocity = 0;
             lensCaptured = hasBasePose = false;
         }
     }

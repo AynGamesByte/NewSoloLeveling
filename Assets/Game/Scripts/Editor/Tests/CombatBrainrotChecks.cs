@@ -28,7 +28,7 @@ namespace SoloLeveling.Combat.Editor
             var input = Object.FindFirstObjectByType<PlayerController>();
             var player = input.GetComponent<CharacterCombat>();
             var spawner = Object.FindFirstObjectByType<BrainrotSpawner>();
-            Check(spawner && spawner.zones.Length == 1 && spawner.zones[0].spawnPoints.Length > spawner.zones[0].population,
+            Check(spawner && spawner.zones.Length == 3 && spawner.zones.All(z => z.spawnPoints.Length > z.population),
                 "Forest has more authored spawn points than its population cap");
             Check(spawner.zones[0].prefabs.Length == 9 && spawner.spawnInterval == 2 && spawner.populationReviewInterval == 30,
                 "Forest uses Common pool with 2s global spawning and 30s population reviews");
@@ -199,21 +199,22 @@ namespace SoloLeveling.Combat.Editor
                 // Real short-interval scheduling across two independent zones; no scene asset is mutated.
                 queueTest = new GameObject("Temporary multi-zone checks");
                 var zones = new BrainrotSpawnZone[2];
+                var forestPoints = spawner.zones.SelectMany(z => z.spawnPoints).Distinct().ToArray();
                 for (int i = 0; i < 2; i++)
                 {
                     var go = new GameObject("Test zone " + i); go.transform.SetParent(queueTest.transform);
                     zones[i] = go.AddComponent<BrainrotSpawnZone>(); zones[i].prefabs = new[] { prefab.GetComponent<BrainrotEnemy>() };
-                    zones[i].population = 2; zones[i].minimumPlayerDistance = 0;
-                    zones[i].spawnPoints = new[] { spawner.zones[0].spawnPoints[i * 8], spawner.zones[0].spawnPoints[i * 8 + 3], spawner.zones[0].spawnPoints[i * 8 + 5] };
+                    zones[i].population = 2; zones[i].minimumPlayerDistance = 0; zones[i].maximumGroupSize = 1; zones[i].spawnActivationDistance = 0;
+                    zones[i].spawnPoints = new[] { forestPoints[i * 8], forestPoints[i * 8 + 3], forestPoints[i * 8 + 5] };
                 }
-                var scheduler = queueTest.AddComponent<BrainrotSpawner>(); scheduler.zones = zones;
-                scheduler.spawnInterval = .2f; scheduler.populationReviewInterval = 1;
+                var scheduler = queueTest.AddComponent<BrainrotSpawner>(); scheduler.zones = zones; scheduler.player = player;
+                scheduler.startupPopulation = 0; scheduler.spawnInterval = .2f; scheduler.populationReviewInterval = 1;
                 yield return .08f;
                 Check(scheduler.SpawnedTotal == 1 && scheduler.QueuedCount == 3, "Multiple deficient zones still spawn only one enemy per scheduler tick");
                 scheduler.ReconcilePopulation();
                 Check(scheduler.QueuedCount == 3, "Repeated reviews count queued requests and do not duplicate deficits");
                 yield return .21f;
-                Check(zones[0].ActiveCount == 1 && zones[1].ActiveCount == 1, "Round-robin queue serves both zones before filling the first zone");
+                Check(zones[0].ActiveCount == 2 && zones[1].ActiveCount == 0, "Nearest encounter queue fills the nearer zone first");
                 yield return .65f;
                 Check(zones[0].ActiveCount == 2 && zones[1].ActiveCount == 2 && scheduler.QueuedCount == 0,
                     "Independent zones reach their caps through the shared staggered queue");

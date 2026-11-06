@@ -724,6 +724,20 @@ MonoBehaviour:
   guardReaction: {fileID: 7400000, guid: 911fd6b3a96ef0b41b9d50bd8f368195, type: 2}
   hitReaction: {fileID: 7400000, guid: d8489fa6c3006734f8aa1063db80208c, type: 2}
   visual: {fileID: 1805307445669602217}
+  playerWindupSpeed: 1.5
+  playerHeavyWindupSpeed: 1.2
+  playerAttackBlend: 0.045
+  playerLocomotionBlend: 0.06
+  playerAttackAccents: 1
+  torsoCoil: 16
+  torsoLean: 7
+  hipCounterTurn: 3
+  playerMovementAccents: 1
+  runLean: 9
+  turnLean: 7
+  startStopLean: 5
+  landingCompression: 0.08
+  dodgeLean: 12
 --- !u!114 &5224283613502029379
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -780,6 +794,14 @@ MonoBehaviour:
   allowDeathblow: 1
   brokenDamageMultiplier: 1
   normalHitStaggerDuration: 0.26
+  attackAssist: 1
+  assistRange: 3
+  assistMaxTravel: 0.65
+  assistStopDistance: 1.8
+  assistMaxTurn: 22
+  killContinuationWindow: 0.8
+  parryFollowupWindow: 0.55
+  dodgeAttackBuffer: 0.1
 --- !u!114 &4790004425174053135
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -794,12 +816,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SoloLeveling.Combat.PlayerController
   cameraRig: {fileID: 0}
   walkSpeed: 3.2
-  runSpeed: 5.8
+  runSpeed: 7.2
+  maximumRunSpeed: 25
+  attackMovementFraction: 0.35
+  maximumAttackMoveSpeed: 3.8
+  runMode: 1
   acceleration: 26
   braking: 32
   turnSpeed: 820
   jumpHeight: 1.25
   gravity: -25
+  fallGravityMultiplier: 1.45
   coyoteTime: 0.1
   jumpBuffer: 0.12
 --- !u!114 &7147374831975763002
@@ -881,6 +908,19 @@ MonoBehaviour:
   parriedFeedback: {fileID: 5533820899965651040}
   brokenFeedback: {fileID: 7677532382633762432}
   deathFeedback: {fileID: 4354645360463196670}
+  cinematicReactions: 0
+  hitBend: 24
+  parryBend: 38
+  visualRecoil: 0.14
+  reactionDuration: 0.24
+  deathDistance: 2.4
+  deathHeight: 1.2
+  deathFlightDuration: 0.55
+  deathHold: 0.055
+  deathShrinkDuration: 0.18
+  environmentMask:
+    serializedVersion: 2
+    m_Bits: 1024
 --- !u!1 &5334343910878917740
 GameObject:
   m_ObjectHideFlags: 0

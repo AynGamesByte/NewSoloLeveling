@@ -1,0 +1,53 @@
+CombatTest: actual Play Mode checks
+PASS: Authored base run7.2 and maximum25 are applied
+PASS: Player weapons separate Strength damage from Dexterity speed
+PASS: Run speed follows capped Dexterity at 10
+PASS: Action caps stay bounded without adding damage at 10
+PASS: Run speed follows capped Dexterity at 60
+PASS: Action caps stay bounded without adding damage at 60
+PASS: Run speed follows capped Dexterity at 110
+PASS: Action caps stay bounded without adding damage at 110
+PASS: Run speed follows capped Dexterity at 2147483647
+PASS: Action caps stay bounded without adding damage at 2147483647
+PASS: CharacterController actually runs at the maximum speed
+PASS: Direction reverses immediately at maximum speed
+PASS: Releasing movement stops immediately at maximum speed
+PASS: Running attack starts immediately
+PASS: First attack movement sample preserves running pace instead of dropping to walk8percent
+PASS: Attack entry retains no old direction after input release
+PASS: Guard still cancels a fast attack immediately
+PASS: Jump returns above the floor at Dexterity tier 0
+PASS: Dodge starts at Dexterity tier 0
+PASS: Jump returns above the floor at Dexterity tier 1
+PASS: Dodge starts at Dexterity tier 1
+PASS: Dexterity shortens jump time while keeping the same height
+PASS: Dexterity shortens dodge duration while keeping its distance
+PASS: Base first attack reaches actual contact quickly (seconds=0,2013988)
+PASS: Select speed-test weapon 0
+PASS: Maximum-speed actual attack starts 0
+PASS: Maximum-speed actual contact is sampled 0
+PASS: Dexterity accelerates measured first contact (seconds=0,09652519)
+PASS: Select speed-test weapon 1
+PASS: Maximum-speed actual attack starts 1
+PASS: Maximum-speed actual contact is sampled 1
+PASS: Select speed-test weapon 2
+PASS: Maximum-speed actual attack starts 2
+PASS: Maximum-speed actual contact is sampled 2
+PASS: Select speed-test weapon 3
+PASS: Maximum-speed actual attack starts 3
+PASS: Maximum-speed actual contact is sampled 3
+PASS: Select speed-test weapon 4
+PASS: Maximum-speed actual attack starts 4
+PASS: Maximum-speed actual contact is sampled 4
+PASS: Select speed-test weapon 5
+PASS: Maximum-speed actual attack starts 5
+PASS: Maximum-speed actual contact is sampled 5
+PASS: Select speed-test weapon 6
+PASS: Maximum-speed actual attack starts 6
+PASS: Maximum-speed actual contact is sampled 6
+PASS: Select speed-test weapon 7
+PASS: Maximum-speed actual attack starts 7
+PASS: Maximum-speed actual contact is sampled 7
+PASS: Enemy attack speed does not inherit the player's Dexterity
+RESULT: PASS
+All checks passed.

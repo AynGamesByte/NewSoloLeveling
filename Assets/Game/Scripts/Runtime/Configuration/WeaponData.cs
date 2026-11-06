@@ -51,7 +51,7 @@ namespace SoloLeveling.Combat
         [Tooltip("Fraction of base attack damage per Strength above the character's starting attribute.")]
         [Min(0)] public float strengthDamageScaling = .01f;
         [Tooltip("Fraction of base attack damage per Dexterity above the character's starting attribute.")]
-        [Min(0)] public float dexterityDamageScaling = .01f;
+        [Min(0)] public float dexterityDamageScaling;
         [Range(.1f, 1)] public float minimumRequirementDamage = .5f;
         [Header("Attack playback")]
         [Min(.1f)] public float baseAttackSpeed = 1;

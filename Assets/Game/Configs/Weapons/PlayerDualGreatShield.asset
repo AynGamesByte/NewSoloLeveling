@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: PlayerDualGreatShield
   m_EditorClassIdentifier: Assembly-CSharp::SoloLeveling.Combat.WeaponData
   requiredStrength: 10
+  requiredDexterity: 0
+  strengthDamageScaling: 0.01
+  dexterityDamageScaling: 0
+  minimumRequirementDamage: 0.5
   baseAttackSpeed: 1
   minimumStrengthSpeed: 0.42
-  masterySpeedPerStrength: 0.012
-  maximumMasterySpeed: 1.35
   light:
     clip: {fileID: 7400000, guid: 0a1f9353231413a45ae2b3a817ca0ab6, type: 2}
     animatorState: LightAttack
@@ -28,6 +30,8 @@ MonoBehaviour:
     healthDamage: 18
     postureDamage: 24
     forwardTravel: 0.35
+    areaRadius: 0
+    uninterruptible: 0
     telegraphColor: {r: 1, g: 0.72, b: 0.22, a: 1}
   lightCombo:
   - clip: {fileID: 7400000, guid: a52c012d01222534ebe43c6c2bf9d936, type: 2}
@@ -40,6 +44,8 @@ MonoBehaviour:
     healthDamage: 18
     postureDamage: 24
     forwardTravel: 0.35
+    areaRadius: 0
+    uninterruptible: 0
     telegraphColor: {r: 1, g: 0.72, b: 0.22, a: 1}
   - clip: {fileID: 7400000, guid: f4ebdafcd26ebbf4089de538c07c4cd9, type: 2}
     animatorState: LightAttack3
@@ -51,6 +57,8 @@ MonoBehaviour:
     healthDamage: 18
     postureDamage: 24
     forwardTravel: 0.35
+    areaRadius: 0
+    uninterruptible: 0
     telegraphColor: {r: 1, g: 0.72, b: 0.22, a: 1}
   - clip: {fileID: 7400000, guid: 1682a0d926ccbc14cac514fb693353ab, type: 2}
     animatorState: LightAttack4
@@ -62,6 +70,8 @@ MonoBehaviour:
     healthDamage: 18
     postureDamage: 24
     forwardTravel: 0.35
+    areaRadius: 0
+    uninterruptible: 0
     telegraphColor: {r: 1, g: 0.72, b: 0.22, a: 1}
   - clip: {fileID: 7400000, guid: 81545ab6e956ebb41b5c5d92f9bb10ed, type: 2}
     animatorState: LightAttack5
@@ -73,6 +83,8 @@ MonoBehaviour:
     healthDamage: 18
     postureDamage: 24
     forwardTravel: 0.35
+    areaRadius: 0
+    uninterruptible: 0
     telegraphColor: {r: 1, g: 0.72, b: 0.22, a: 1}
   heavy:
     clip: {fileID: 7400000, guid: fd7bdcca5708e5147b82a7e0f3a26b24, type: 2}
@@ -85,6 +97,8 @@ MonoBehaviour:
     healthDamage: 30
     postureDamage: 38
     forwardTravel: 0.9
+    areaRadius: 0
+    uninterruptible: 0
     telegraphColor: {r: 1, g: 0.72, b: 0.22, a: 1}
   airLight:
     clip: {fileID: 7400000, guid: 65149e5c385dfed4399297a204b728c2, type: 2}
@@ -97,6 +111,8 @@ MonoBehaviour:
     healthDamage: 18
     postureDamage: 24
     forwardTravel: 0.15
+    areaRadius: 0
+    uninterruptible: 0
     telegraphColor: {r: 1, g: 0.72, b: 0.22, a: 1}
   airHeavy:
     clip: {fileID: 7400000, guid: 73c0109307c853247a6cc24585d8e5ec, type: 2}
@@ -109,6 +125,8 @@ MonoBehaviour:
     healthDamage: 30
     postureDamage: 38
     forwardTravel: 0.15
+    areaRadius: 0
+    uninterruptible: 0
     telegraphColor: {r: 1, g: 0.72, b: 0.22, a: 1}
   dodge:
     forward: {fileID: 7400000, guid: 26e2a19a19d8711448639363122d309d, type: 2}

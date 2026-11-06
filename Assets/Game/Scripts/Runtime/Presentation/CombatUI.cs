@@ -42,9 +42,11 @@ namespace SoloLeveling.Combat
                     (enemy.Posture.IsBroken ? $"UNSTOPPABLE SLAM · DAMAGE ×{enemy.brokenDamageMultiplier:0.#}" : "UNSTOPPABLE SLAM") : enemy.Posture.IsBroken ?
                     (enemy.allowDeathblow ? "POSTURE BROKEN · DEATHBLOW AVAILABLE" : $"STUNNED · DAMAGE ×{enemy.brokenDamageMultiplier:0.#}") :
                     brainrot ? $"{brainrot.displayName} · LV {brainrot.level}" : "R15 · TRAINING SENTINEL";
-                enemyStatus.color = enemy.Posture.IsBroken ? new Color(1, .36f, .18f) : Color.white;
+                if (brainrot && brainrot.IsEmpowered) enemyStatus.text = "EMPOWERED · " + enemyStatus.text;
+                enemyStatus.color = enemy.Posture.IsBroken ? new Color(1, .36f, .18f)
+                    : brainrot && brainrot.IsEmpowered ? new Color(1, .78f, .28f) : Color.white;
             }
-            debug.text = $"ATTACK SPEED  ×{player.EffectiveAttackSpeed:0.00}\nSTR {player.Strength:0} / REQ {player.weapon.requiredStrength:0}   DEX {player.Dexterity:0} / {player.weapon.requiredDexterity:0}\n{player.State}   ·   {player.Phase}\nANIMATION {Mathf.Clamp01(player.AttackNormalizedTime) * 100:0}%   ·   {player.LastResult}";
+            debug.text = $"ATTACK SPEED  ×{player.EffectiveAttackSpeed:0.00}   RUN {(controller ? controller.EffectiveRunSpeed : 0):0.0}\nSTR {player.Strength:0} / REQ {player.weapon.requiredStrength:0}   DEX {player.Dexterity:0} / {player.weapon.requiredDexterity:0}\n{player.State}   ·   {player.Phase}\nANIMATION {Mathf.Clamp01(player.AttackNormalizedTime) * 100:0}%   ·   {player.LastResult}";
             float deflectAge = Time.time - player.LastDeflectTime;
             notice.text = player.Health.IsDead ? "YOU FELL · RETURNING TO TRAINING" : player.Posture.IsBroken ? "GUARD BROKEN" : deflectAge < .7f ? "DEFLECT" : "";
             notice.color = player.Posture.IsBroken || player.Health.IsDead ? new Color(1, .35f, .22f) : new Color(1, .83f, .28f);

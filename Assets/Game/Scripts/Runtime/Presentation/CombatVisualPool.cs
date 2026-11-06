@@ -55,7 +55,7 @@ namespace SoloLeveling.Combat
         }
 
         public void Play(CombatVisualProfile.Layer layer, Vector3 point, Quaternion orientation, float scale,
-            float releaseDelay = 0, CharacterCombat source = null)
+            float releaseDelay = 0, CharacterCombat source = null, Vector3? shape = null)
         {
             if (!layer.prefab || !pools.TryGetValue(layer.prefab, out var slots)) return;
             Slot slot = slots[0];
@@ -68,6 +68,14 @@ namespace SoloLeveling.Combat
             slot.root.transform.SetPositionAndRotation(point + orientation * layer.offset,
                 orientation * Quaternion.Euler(layer.rotation));
             slot.root.transform.localScale = Vector3.one * Mathf.Clamp(scale * layer.size, .05f, 6);
+            if (shape.HasValue)
+            {
+                Vector3 proportions = shape.Value;
+                proportions.x = Mathf.Clamp(proportions.x, .4f, 1.6f);
+                proportions.y = Mathf.Clamp(proportions.y, .4f, 1.6f);
+                proportions.z = Mathf.Clamp(proportions.z, .4f, 1.6f);
+                slot.root.transform.localScale = Vector3.Scale(slot.root.transform.localScale, proportions);
+            }
             slot.starts = Time.unscaledTime + Mathf.Max(0, layer.delay + (layer.delay > 0 ? releaseDelay : 0));
             slot.ends = slot.starts + Mathf.Clamp(layer.lifetime, .05f, 3);
             slot.busy = true;

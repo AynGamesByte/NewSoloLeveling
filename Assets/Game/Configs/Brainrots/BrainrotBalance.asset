@@ -13,15 +13,43 @@ MonoBehaviour:
   m_Name: BrainrotBalance
   m_EditorClassIdentifier: Assembly-CSharp::SoloLeveling.Combat.BrainrotBalanceData
   baseHealth: 42
-  healthPerLevel: 14
-  quadraticHealthGrowth: 0.35
+  healthPerLevel: 0.8
+  quadraticHealthGrowth: 0
   basePosture: 70
   posturePerLevel: 1.5
-  damageGrowthPerLevel: 0.14
+  damageGrowthPerLevel: 0.012
   postureDamageGrowthPerLevel: 0.025
   baseExperience: 12
   experiencePerLevel: 4
+  empoweredHealthMultiplier: 2.1
+  empoweredDamageMultiplier: 1.15
+  empoweredPostureMultiplier: 1.1
+  empoweredExperienceMultiplier: 2.5
   brokenDuration: 2
   brokenDamageMultiplier: 2
   staggerResistanceLevel: 10
   ordinaryHitStagger: 0.26
+  sizeByLevel:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 1
+      value: 1.25
+      inSlope: 0
+      outSlope: 0.007575758
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 100
+      value: 2
+      inSlope: 0.007575758
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4

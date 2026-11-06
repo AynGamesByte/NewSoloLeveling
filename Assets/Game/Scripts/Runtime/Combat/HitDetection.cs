@@ -23,18 +23,25 @@ namespace SoloLeveling.Combat
         Vector3 previousSecondaryBase, previousSecondaryTip;
         bool swinging;
         Vector3 lastVisualMotion;
+        CharacterCombat cachedOwner;
+        void Awake() => cachedOwner = GetComponent<CharacterCombat>();
+        static Vector3 GroundedTip(CharacterCombat owner, Vector3 start, Vector3 tip)
+        {
+            float scale = owner ? owner.StrikeFootprintScale : 1;
+            return new Vector3(start.x + (tip.x - start.x) * scale, tip.y, start.z + (tip.z - start.z) * scale);
+        }
         // Presentation reads the previous sampled pose; contact sampling remains unchanged.
         public Vector3 VisualBladeMotion
         {
             get
             {
-                Vector3 motion = bladeTip ? bladeTip.position - previousTip : Vector3.zero;
+                Vector3 motion = bladeTip && bladeBase ? GroundedTip(cachedOwner, bladeBase.position, bladeTip.position) - previousTip : Vector3.zero;
                 return motion.sqrMagnitude > .000001f ? motion : lastVisualMotion;
             }
         }
         public void BeginSwing()
         {
-            hit.Clear(); swinging = true; previousBase = bladeBase.position; previousTip = bladeTip.position;
+            hit.Clear(); swinging = true; previousBase = bladeBase.position; previousTip = GroundedTip(cachedOwner, previousBase, bladeTip.position);
             lastVisualMotion = Vector3.zero;
             if (trail) { trail.Clear(); trail.emitting = false; }
             if (secondaryBase && secondaryTip) { previousSecondaryBase = secondaryBase.position; previousSecondaryTip = secondaryTip.position; }
@@ -45,7 +52,7 @@ namespace SoloLeveling.Combat
         public void Sample(CharacterCombat owner, bool active, float sweepFrom = 0, float sweepTo = 1)
         {
             if (!swinging) return;
-            Vector3 currentBase = bladeBase.position, currentTip = bladeTip.position;
+            Vector3 currentBase = bladeBase.position, currentTip = GroundedTip(owner, bladeBase.position, bladeTip.position);
             lastVisualMotion = currentTip - previousTip;
             if (trail) trail.emitting = active;
             if (secondaryTrail) secondaryTrail.emitting = active;
@@ -54,7 +61,7 @@ namespace SoloLeveling.Combat
                 if (owner.CurrentAttack.areaRadius > 0)
                 {
                     Vector3 center = owner.transform.position + Vector3.up * .5f;
-                    Resolve(owner, Physics.OverlapSphereNonAlloc(center, owner.CurrentAttack.areaRadius, overlaps, targetMask,
+                    Resolve(owner, Physics.OverlapSphereNonAlloc(center, owner.CurrentAreaRadius, overlaps, targetMask,
                         QueryTriggerInteraction.Ignore), center, center);
                 }
                 else

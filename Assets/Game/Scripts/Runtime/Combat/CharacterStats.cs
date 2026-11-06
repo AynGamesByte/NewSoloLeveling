@@ -39,6 +39,22 @@ namespace SoloLeveling.Combat
             * (progressionData ? Mathf.Max(0, progressionData.dexterityDeflectPerPoint)
                 : CharacterProgressionData.DefaultDexterityDeflectPerPoint));
 
+        // Cast before subtraction so extreme valid integer attributes cannot overflow.
+        // Consumers opt in: NPCs keep their authored action speed unless explicitly wired.
+        public float ActionSpeedProgress => Mathf.Clamp01(((float)dexterity - ReferenceAttribute)
+            / (progressionData ? Mathf.Max(1, progressionData.dexterityPointsForMaximumSpeed)
+                : CharacterProgressionData.DefaultDexterityPointsForMaximumSpeed));
+        public float AttackSpeedMultiplier => ActionSpeed(progressionData ? progressionData.maximumAttackSpeedMultiplier
+            : CharacterProgressionData.DefaultMaximumAttackSpeedMultiplier);
+        public float DodgeSpeedMultiplier => ActionSpeed(progressionData ? progressionData.maximumDodgeSpeedMultiplier
+            : CharacterProgressionData.DefaultMaximumDodgeSpeedMultiplier);
+        public float JumpSpeedMultiplier => ActionSpeed(progressionData ? progressionData.maximumJumpSpeedMultiplier
+            : CharacterProgressionData.DefaultMaximumJumpSpeedMultiplier);
+        public float LocomotionSpeedMultiplier => ActionSpeed(progressionData ? progressionData.maximumLocomotionSpeedMultiplier
+            : CharacterProgressionData.DefaultMaximumLocomotionSpeedMultiplier);
+
+        float ActionSpeed(float maximum) => Mathf.Lerp(1, Mathf.Max(1, maximum), ActionSpeedProgress);
+
         Health health;
         SoloLeveling.Combat.Posture postureResource;
 

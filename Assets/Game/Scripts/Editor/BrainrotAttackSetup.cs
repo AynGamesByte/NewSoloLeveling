@@ -8,7 +8,7 @@ namespace SoloLeveling.Combat.Editor
 {
     // Focused extension of the existing shared brainrot controller and Transform clips.
     // Current light attack, locomotion, reactions, prefabs and damage balance are preserved.
-    public static class BrainrotAttackSetup
+    public static partial class BrainrotAttackSetup
     {
         const float PivotHeight = .85f;
 
@@ -62,9 +62,10 @@ namespace SoloLeveling.Combat.Editor
 
             Undo.RecordObject(weapon, "Author brainrot attack variations");
             weapon.lightCombo = new[] {
-                Variant(ExistingVariant(weapon, "RightAttack"), right, "RightAttack", .42f, .57f, .25f),
-                Variant(ExistingVariant(weapon, "LeftAttack"), left, "LeftAttack", .42f, .57f, .25f),
+                Variant(ExistingVariant(weapon, "RightAttack"), right, "RightAttack", .42f, .57f, .6f),
+                Variant(ExistingVariant(weapon, "LeftAttack"), left, "LeftAttack", .42f, .57f, .6f),
                 Variant(ExistingVariant(weapon, "AirAttack"), aerial, "AirAttack", .64f, .71f, 1.4f) };
+            weapon.light.forwardTravel = .6f;
             weapon.heavy.clip = slam;
             weapon.heavy.animatorState = "HeavyAttack";
             weapon.heavy.activeStart = .7f;

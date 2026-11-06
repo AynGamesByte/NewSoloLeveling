@@ -14165,7 +14165,7 @@ GameObject:
   - component: {fileID: 554065140}
   - component: {fileID: 554065139}
   m_Layer: 0
-  m_Name: Forest - Common Lv1-5
+  m_Name: Forest - Edge Lv1-5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -14194,41 +14194,32 @@ MonoBehaviour:
   - {fileID: 3324662148288112932, guid: 1e0068cb347b4fc4aa901368de1dfce6, type: 3}
   - {fileID: 6252602703140519471, guid: cd57f94cf27c1e64e9375bf9fbd0ae4f, type: 3}
   spawnPoints:
+  - {fileID: 1195389755}
   - {fileID: 812881317}
   - {fileID: 1475453210}
-  - {fileID: 1195389755}
   - {fileID: 1761551204}
   - {fileID: 196975385}
   - {fileID: 1165667169}
-  - {fileID: 2109363532}
   - {fileID: 1256536213}
-  - {fileID: 1518502247}
+  - {fileID: 2109363532}
   - {fileID: 502571414}
+  - {fileID: 1518502247}
   - {fileID: 1422685328}
   - {fileID: 2006777192}
-  - {fileID: 2020080336}
-  - {fileID: 1808025262}
-  - {fileID: 655400064}
-  - {fileID: 982953033}
-  - {fileID: 1375226124}
-  - {fileID: 934246135}
-  - {fileID: 1387918426}
-  - {fileID: 1699859079}
-  - {fileID: 1794218001}
-  - {fileID: 519005060}
-  - {fileID: 246889737}
-  - {fileID: 2058264617}
-  - {fileID: 326951629}
-  - {fileID: 653707211}
-  - {fileID: 2031202187}
-  - {fileID: 1248095201}
-  - {fileID: 2085170887}
-  - {fileID: 1442916142}
-  - {fileID: 1759212478}
-  - {fileID: 395588079}
-  population: 12
+  population: 8
+  maximumGroupSize: 3
+  pairChance: 0.35
+  tripleChance: 0.15
+  groupSpacing: 3
+  spawnActivationDistance: 65
   minimumLevel: 1
   maximumLevel: 5
+  regionMaximumLevel: 20
+  minimumOrdinaryExperienceScale: 0.05
+  allowEmpowered: 0
+  empoweredPopulationFraction: 0.5
+  empoweredUnlockOffset: 5
+  empoweredMinimumPlayerLevelRatio: 0.7
   minimumPlayerDistance: 8
   groundMask:
     serializedVersion: 2
@@ -17469,6 +17460,12 @@ MonoBehaviour:
     m_Bits: 1024
   lockRange: 15
   lockBreakDistance: 15
+  movementAccents: 1
+  sprintFov: 1.2
+  sprintDistance: 0.08
+  movementLookAhead: 0.1
+  movementAccentSmoothTime: 0.3
+  airborneVerticalSmoothTime: 0.11
 --- !u!81 &670884556
 AudioListener:
   m_ObjectHideFlags: 0
@@ -31203,6 +31200,7 @@ MonoBehaviour:
   slamWave: {fileID: 1556864889}
   cameraImpactScale: 1
   hitStopScale: 1
+  swingHitStopBudget: 0.075
   visualProfile: {fileID: 11400000, guid: b72a8a4aca1e6184e8958761bbbda59e, type: 2}
   spectacleTier: 1
   followPlayerProgression: 1
@@ -34540,6 +34538,92 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6510903836053191498}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1088347186
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1088347188}
+  - component: {fileID: 1088347187}
+  m_Layer: 0
+  m_Name: Forest - Depths Lv13-20
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1088347187
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1088347186}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 568d158481f711840b3ac30002811385, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SoloLeveling.Combat.BrainrotSpawnZone
+  prefabs:
+  - {fileID: 1601302639271863093, guid: b7be5bbdd724f56478a0d72486db6122, type: 3}
+  - {fileID: 8345610799011535307, guid: a311b658caeccf34086911a0cdfe172f, type: 3}
+  - {fileID: 6349193174744024480, guid: 3b7ada853559af14caa0863a8aa1dbed, type: 3}
+  - {fileID: 18089734036712081, guid: e37cc0593438f09438e8fb8c6037ed52, type: 3}
+  - {fileID: 2850658917524507895, guid: 89e436ba76308224eb975e1c1eb3b4af, type: 3}
+  - {fileID: 4513978509238162058, guid: 70fb8a02299964443b96c8790d3c42e2, type: 3}
+  - {fileID: 7725264272795502440, guid: f4d11eaa9df6cc54f8df2a3483e81a7e, type: 3}
+  - {fileID: 3324662148288112932, guid: 1e0068cb347b4fc4aa901368de1dfce6, type: 3}
+  - {fileID: 6252602703140519471, guid: cd57f94cf27c1e64e9375bf9fbd0ae4f, type: 3}
+  spawnPoints:
+  - {fileID: 246889737}
+  - {fileID: 2058264617}
+  - {fileID: 326951629}
+  - {fileID: 653707211}
+  - {fileID: 2031202187}
+  - {fileID: 1248095201}
+  - {fileID: 2085170887}
+  - {fileID: 1442916142}
+  - {fileID: 395588079}
+  - {fileID: 1759212478}
+  population: 8
+  maximumGroupSize: 3
+  pairChance: 0.35
+  tripleChance: 0.15
+  groupSpacing: 3
+  spawnActivationDistance: 65
+  minimumLevel: 13
+  maximumLevel: 20
+  regionMaximumLevel: 20
+  minimumOrdinaryExperienceScale: 0.05
+  allowEmpowered: 1
+  empoweredPopulationFraction: 0.5
+  empoweredUnlockOffset: 5
+  empoweredMinimumPlayerLevelRatio: 0.7
+  minimumPlayerDistance: 8
+  groundMask:
+    serializedVersion: 2
+    m_Bits: 1024
+  clearanceMask:
+    serializedVersion: 2
+    m_Bits: 1536
+--- !u!4 &1088347188
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1088347186}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1869128028}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1092911365
 GameObject:
@@ -37888,9 +37972,9 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "WASD move  \xB7  SHIFT sprint  \xB7  SPACE jump\nLMB combo  \xB7  SHIFT+LMB
-    heavy  \xB7  RMB parry\nL ALT dodge  \xB7  TAB lock  \xB7  ESC cursor  \xB7 
-    R reset"
+  m_Text: "WASD run  \xB7  H walk/run  \xB7  SPACE jump\nLMB combo  \xB7  SHIFT+LMB
+    heavy  \xB7  RMB block/parry\nL ALT dodge  \xB7  TAB lock  \xB7  ESC cursor 
+    \xB7  R reset"
 --- !u!222 &1200179263
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -57227,9 +57311,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SoloLeveling.Combat.BrainrotSpawner
   zones:
   - {fileID: 554065139}
+  - {fileID: 2095131124}
+  - {fileID: 1088347187}
   player: {fileID: 1672061890}
   populationReviewInterval: 30
   spawnInterval: 2
+  interestReviewInterval: 1
+  wakeDistance: 75
+  sleepDistance: 100
+  startupPopulation: 8
+  startupSpawnInterval: 0.2
 --- !u!4 &1869128028
 Transform:
   m_ObjectHideFlags: 0
@@ -57244,6 +57335,8 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 554065140}
+  - {fileID: 2095131125}
+  - {fileID: 1088347188}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1872565179
@@ -64124,6 +64217,92 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8080314931639973582, guid: aad5336cfbf28d84bac013b369777d59, type: 3}
   m_PrefabInstance: {fileID: 2091978083}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &2095131123
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2095131125}
+  - component: {fileID: 2095131124}
+  m_Layer: 0
+  m_Name: Forest - Middle Lv6-12
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2095131124
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2095131123}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 568d158481f711840b3ac30002811385, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SoloLeveling.Combat.BrainrotSpawnZone
+  prefabs:
+  - {fileID: 1601302639271863093, guid: b7be5bbdd724f56478a0d72486db6122, type: 3}
+  - {fileID: 8345610799011535307, guid: a311b658caeccf34086911a0cdfe172f, type: 3}
+  - {fileID: 6349193174744024480, guid: 3b7ada853559af14caa0863a8aa1dbed, type: 3}
+  - {fileID: 18089734036712081, guid: e37cc0593438f09438e8fb8c6037ed52, type: 3}
+  - {fileID: 2850658917524507895, guid: 89e436ba76308224eb975e1c1eb3b4af, type: 3}
+  - {fileID: 4513978509238162058, guid: 70fb8a02299964443b96c8790d3c42e2, type: 3}
+  - {fileID: 7725264272795502440, guid: f4d11eaa9df6cc54f8df2a3483e81a7e, type: 3}
+  - {fileID: 3324662148288112932, guid: 1e0068cb347b4fc4aa901368de1dfce6, type: 3}
+  - {fileID: 6252602703140519471, guid: cd57f94cf27c1e64e9375bf9fbd0ae4f, type: 3}
+  spawnPoints:
+  - {fileID: 1808025262}
+  - {fileID: 2020080336}
+  - {fileID: 982953033}
+  - {fileID: 655400064}
+  - {fileID: 1375226124}
+  - {fileID: 934246135}
+  - {fileID: 1387918426}
+  - {fileID: 1699859079}
+  - {fileID: 1794218001}
+  - {fileID: 519005060}
+  population: 8
+  maximumGroupSize: 3
+  pairChance: 0.35
+  tripleChance: 0.15
+  groupSpacing: 3
+  spawnActivationDistance: 65
+  minimumLevel: 6
+  maximumLevel: 12
+  regionMaximumLevel: 20
+  minimumOrdinaryExperienceScale: 0.05
+  allowEmpowered: 0
+  empoweredPopulationFraction: 0.5
+  empoweredUnlockOffset: 5
+  empoweredMinimumPlayerLevelRatio: 0.7
+  minimumPlayerDistance: 8
+  groundMask:
+    serializedVersion: 2
+    m_Bits: 1024
+  clearanceMask:
+    serializedVersion: 2
+    m_Bits: 1536
+--- !u!4 &2095131125
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2095131123}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1869128028}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &2102588020
 PrefabInstance:
   m_ObjectHideFlags: 0

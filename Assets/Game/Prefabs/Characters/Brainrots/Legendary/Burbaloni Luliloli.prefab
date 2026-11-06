@@ -1681,6 +1681,101 @@ Transform:
   - {fileID: 4538814677189730446}
   m_Father: {fileID: 1553533701843911465}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &6591665909088977935
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 587964517183601778}
+  - component: {fileID: 8275854350786601607}
+  - component: {fileID: 653946454512059689}
+  - component: {fileID: 6114385438171311279}
+  m_Layer: 0
+  m_Name: Label
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &587964517183601778
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6591665909088977935}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1481402192847723720}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &8275854350786601607
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6591665909088977935}
+  m_CullTransparentMesh: 1
+--- !u!114 &653946454512059689
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6591665909088977935}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 0.78, b: 0.22, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_FontData:
+    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_FontSize: 24
+    m_FontStyle: 1
+    m_BestFit: 0
+    m_MinSize: 10
+    m_MaxSize: 40
+    m_Alignment: 4
+    m_AlignByGeometry: 0
+    m_RichText: 1
+    m_HorizontalOverflow: 0
+    m_VerticalOverflow: 0
+    m_LineSpacing: 1
+  m_Text: EMPOWERED
+--- !u!114 &6114385438171311279
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6591665909088977935}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
+  m_EffectColor: {r: 0, g: 0, b: 0, a: 0.9}
+  m_EffectDistance: {x: 1, y: -1}
+  m_UseGraphicAlpha: 1
 --- !u!1 &7452102347889567610
 GameObject:
   m_ObjectHideFlags: 0
@@ -2123,6 +2218,79 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!1 &8144035854163787965
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1481402192847723720}
+  - component: {fileID: 5195171813711686443}
+  - component: {fileID: 2665631645771824016}
+  m_Layer: 0
+  m_Name: Empowered Badge
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!224 &1481402192847723720
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8144035854163787965}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0.008, y: 0.008, z: 0.008}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 587964517183601778}
+  m_Father: {fileID: 579247738854286695}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 2.875}
+  m_SizeDelta: {x: 200, y: 36}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!223 &5195171813711686443
+Canvas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8144035854163787965}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_RenderMode: 2
+  m_Camera: {fileID: 0}
+  m_PlaneDistance: 100
+  m_PixelPerfect: 0
+  m_ReceivesEvents: 1
+  m_OverrideSorting: 0
+  m_OverridePixelPerfect: 0
+  m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
+  m_AdditionalShaderChannelsFlag: 0
+  m_UpdateRectTransformForStandalone: 0
+  m_SortingLayerID: 0
+  m_SortingOrder: 6
+  m_TargetDisplay: 0
+--- !u!114 &2665631645771824016
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8144035854163787965}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d8e053d66ef4acf42b6b34709480c1c0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SoloLeveling.Combat.BrainrotEmpoweredBillboard
 --- !u!1 &9141827183498504446
 GameObject:
   m_ObjectHideFlags: 0
@@ -2166,6 +2334,7 @@ Transform:
   - {fileID: 542035862461272336}
   - {fileID: 7877410050930934401}
   - {fileID: 7871141847206762935}
+  - {fileID: 1481402192847723720}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!143 &6040005207392951776
@@ -2186,13 +2355,13 @@ CharacterController:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Height: 2.1
-  m_Radius: 0.5122546
+  m_Height: 2.625
+  m_Radius: 0.6403183
   m_SlopeLimit: 48
   m_StepOffset: 0.25
   m_SkinWidth: 0.035
   m_MinMoveDistance: 0.001
-  m_Center: {x: 0, y: 1.05, z: 0}
+  m_Center: {x: 0, y: 1.3125, z: 0}
 --- !u!114 &6616276881234938436
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2243,6 +2412,12 @@ MonoBehaviour:
   torsoCoil: 16
   torsoLean: 7
   hipCounterTurn: 3
+  playerMovementAccents: 1
+  runLean: 9
+  turnLean: 7
+  startStopLean: 5
+  landingCompression: 0.08
+  dodgeLean: 12
 --- !u!114 &9193921696931724362
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2306,6 +2481,7 @@ MonoBehaviour:
   assistMaxTurn: 22
   killContinuationWindow: 0.8
   parryFollowupWindow: 0.55
+  dodgeAttackBuffer: 0.1
 --- !u!114 &8416837696565826293
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2321,13 +2497,32 @@ MonoBehaviour:
   displayName: Burbaloni Luliloli
   level: 1
   balance: {fileID: 11400000, guid: dbbd7526b81355a4689f69d4eb505cc1, type: 2}
+  spawnInitialized: 0
+  isEmpowered: 0
+  spawnLevel: 0
+  spawnRewardScale: 1
+  empoweredMarker: {fileID: 8144035854163787965}
+  levelSizing: 1
+  sizeModel: {fileID: 1396946239188738772}
+  authoredModelScale: {x: 0.3268909, y: 0.3268909, z: 0.3268909}
+  authoredModelPosition: {x: 0.0026436448, y: -0.94637036, z: 0.23883915}
+  authoredFootAnchor: {x: 0.000000026542693, y: -0.85, z: 0}
+  authoredCapsuleCenter: {x: 0, y: 1.05, z: 0}
+  authoredCapsuleHeight: 2.1
+  authoredCapsuleRadius: 0.5122546
+  sizeBaselineCaptured: 1
+  sizeBladeBase: {fileID: 478695443406611611}
+  sizeBladeTip: {fileID: 967353209715288596}
+  authoredBladeBasePosition: {x: 0, y: 0.15, z: 0.35}
+  authoredBladeTipPosition: {x: 0, y: 0.2, z: 1.15}
+  strikeSizeBaselineCaptured: 1
   wanderRadius: 5
   walkSpeed: 1.1
   runSpeed: 3.2
   detectionRadius: 10
   loseTargetRadius: 15
   leashRadius: 20
-  attackDistance: 1.8
+  attackDistance: 2.15
   turnSpeed: 300
   idleDuration: {x: 0.8, y: 2.2}
   attackInterval: {x: 0.35, y: 0.75}
@@ -2341,7 +2536,7 @@ MonoBehaviour:
   seriesRecovery: {x: 0.55, y: 0.85}
   coordinateGroup: 1
   maxConcurrentAttackers: 2
-  supportSpacing: 0.65
+  supportSpacing: 0.8
   repositionSpeed: 1.35
   reactiveDodgeChance: 0.18
   reactiveDodgeCooldown: 3.5
@@ -2412,9 +2607,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f84dd2c9e4b7a2c45bfdd9913241c10e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SoloLeveling.Combat.BrainrotKnockback
-  distance: 0.28
-  duration: 0.13
-  maximumDistance: 0.55
+  distance: 0.85
+  duration: 0.17
+  settleDuration: 0.08
+  maximumDistance: 1.65
   maxGroundDrop: 0.5
   environmentMask:
     serializedVersion: 2
@@ -2477,8 +2673,8 @@ Transform:
   m_GameObject: {fileID: 9189179026995921160}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.0026436448, y: -0.94637036, z: 0.23883915}
-  m_LocalScale: {x: 0.3268909, y: 0.3268909, z: 0.3268909}
+  m_LocalPosition: {x: 0.0033045495, y: -0.9704629, z: 0.29854894}
+  m_LocalScale: {x: 0.40861362, y: 0.40861362, z: 0.40861362}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 4538814677189730446}

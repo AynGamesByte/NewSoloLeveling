@@ -495,6 +495,152 @@ MonoBehaviour:
     roll: 0
     duration: 0.15
     shake: 0
+  - kind: 14
+    layers:
+    - prefab: {fileID: 700082482116832283, guid: 3a7744ad85711a74ba7a59567e098de9, type: 3}
+      size: 0.28
+      delay: 0
+      lifetime: 0.2
+      rotation: {x: 0, y: 0, z: 0}
+      offset: {x: 0, y: 0, z: -0.45}
+      faceCamera: 1
+      minimumTier: 0
+      onGround: 0
+      followBladeDuration: 0
+      followActorDuration: 0
+      poolSize: 2
+    kick: 0
+    zoom: 0
+    roll: 0
+    duration: 0.15
+    shake: 0
+  - kind: 15
+    layers:
+    - prefab: {fileID: 305522073121483794, guid: 8882ef7ebd81010458f5f277e3dd1659, type: 3}
+      size: 0.18
+      delay: 0
+      lifetime: 0.18
+      rotation: {x: 0, y: 0, z: 0}
+      offset: {x: 0, y: 0, z: -0.45}
+      faceCamera: 1
+      minimumTier: 0
+      onGround: 0
+      followBladeDuration: 0
+      followActorDuration: 0
+      poolSize: 3
+    kick: 0
+    zoom: 0
+    roll: 0
+    duration: 0.15
+    shake: 0
+  - kind: 16
+    layers:
+    - prefab: {fileID: 1586924377499398612, guid: 0149549bce6f0d64e84be93e541ca7d1, type: 3}
+      size: 1
+      delay: 0
+      lifetime: 0.5
+      rotation: {x: 0, y: 0, z: 0}
+      offset: {x: 0, y: 0, z: 0}
+      faceCamera: 0
+      minimumTier: 0
+      onGround: 1
+      followBladeDuration: 0
+      followActorDuration: 0
+      poolSize: 3
+    - prefab: {fileID: 7821591546779831612, guid: da35e613615edc64387b618dd2f189ba, type: 3}
+      size: 0.4
+      delay: 0
+      lifetime: 0.3
+      rotation: {x: 0, y: 0, z: 0}
+      offset: {x: 0, y: 0, z: -0.45}
+      faceCamera: 1
+      minimumTier: 0
+      onGround: 1
+      followBladeDuration: 0
+      followActorDuration: 0
+      poolSize: 4
+    - prefab: {fileID: 4886885137944468978, guid: a60b68b42c3566742b01ecf5211d9720, type: 3}
+      size: 0.45
+      delay: 0.02
+      lifetime: 0.5
+      rotation: {x: 0, y: 0, z: 0}
+      offset: {x: 0, y: 0, z: 0}
+      faceCamera: 0
+      minimumTier: 0
+      onGround: 1
+      followBladeDuration: 0
+      followActorDuration: 0
+      poolSize: 4
+    kick: 0
+    zoom: 0
+    roll: 0
+    duration: 0.15
+    shake: 0
+  weaponAccents:
+  - name: Dual Axes
+    weapon: {fileID: 11400000, guid: 72088a0ae4eb90842bbbfb1785abc610, type: 2}
+    arc: 0.95
+    impact: 1
+    camera: 0.95
+    hitStop: 1
+    arcShape: {x: 0.9, y: 1, z: 1.1}
+    releaseDelay: 0.006
+  - name: Dual Great Shield
+    weapon: {fileID: 11400000, guid: bdc16359d46cc614085b58b7325c990d, type: 2}
+    arc: 0.9
+    impact: 1.2
+    camera: 1.1
+    hitStop: 1.15
+    arcShape: {x: 1.1, y: 0.8, z: 1}
+    releaseDelay: 0
+  - name: Gauntlets
+    weapon: {fileID: 11400000, guid: 0a26994f1c348a448b4c11d46486b183, type: 2}
+    arc: 0.65
+    impact: 0.9
+    camera: 0.75
+    hitStop: 0.72
+    arcShape: {x: 0.7, y: 0.9, z: 0.7}
+    releaseDelay: 0
+  - name: Great Sword
+    weapon: {fileID: 11400000, guid: 1aae08b2aecfa0f4eae4174b5592ae77, type: 2}
+    arc: 1.25
+    impact: 1.25
+    camera: 1.15
+    hitStop: 1.3
+    arcShape: {x: 1.35, y: 1, z: 1.1}
+    releaseDelay: 0
+  - name: Lance
+    weapon: {fileID: 11400000, guid: 04e6f33f31bf34944ba62459567991a5, type: 2}
+    arc: 0.85
+    impact: 0.9
+    camera: 1
+    hitStop: 0.9
+    arcShape: {x: 0.6, y: 1, z: 1.4}
+    releaseDelay: 0
+  - name: Oathkeeper
+    weapon: {fileID: 11400000, guid: 59dea59560b37ed4bbe44bcd50e58cfe, type: 2}
+    arc: 1
+    impact: 1
+    camera: 1
+    hitStop: 1
+    arcShape: {x: 1, y: 1, z: 1}
+    releaseDelay: 0
+  - name: Requiem
+    weapon: {fileID: 11400000, guid: 061fc763cf5a87348a48a5ad31073afc, type: 2}
+    arc: 1.15
+    impact: 1.1
+    camera: 1.05
+    hitStop: 1.1
+    arcShape: {x: 1.2, y: 1, z: 1.2}
+    releaseDelay: 0
+  - name: Trident
+    weapon: {fileID: 11400000, guid: f041ca15a9c1def4cb5450af42f8a5d3, type: 2}
+    arc: 0.85
+    impact: 0.9
+    camera: 1
+    hitStop: 0.9
+    arcShape: {x: 0.6, y: 1, z: 1.4}
+    releaseDelay: 0
   tiers:
   - name: Awakening
     vfx: 0.95

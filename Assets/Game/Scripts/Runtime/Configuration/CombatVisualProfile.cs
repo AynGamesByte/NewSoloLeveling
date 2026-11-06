@@ -4,7 +4,7 @@ using UnityEngine;
 namespace SoloLeveling.Combat
 {
     public enum CombatVisualEvent { Swing, Hit, HeavyHit, Parry, PostureBreak, Defeat, Landing, WallImpact, SlamGround, SlamHit,
-        MoveStart, JumpTakeoff, PlayerLanding, DodgeBurst }
+        MoveStart, JumpTakeoff, PlayerLanding, DodgeBurst, DodgeAvoided, ThreatCue, GroundCut }
 
     [CreateAssetMenu(menuName = "Combat/Visual Impact Profile")]
     public sealed class CombatVisualProfile : ScriptableObject
@@ -56,7 +56,18 @@ namespace SoloLeveling.Combat
             [Range(0, .04f)] public float releaseDelay;
         }
 
+        [Serializable]
+        public sealed class WeaponAccent
+        {
+            public string name;
+            public WeaponData weapon;
+            [Range(.4f, 1.5f)] public float arc = 1, impact = 1, camera = 1, hitStop = 1;
+            public Vector3 arcShape = Vector3.one;
+            [Range(0, .03f)] public float releaseDelay;
+        }
+
         public Accent[] accents = Array.Empty<Accent>();
+        public WeaponAccent[] weaponAccents = Array.Empty<WeaponAccent>();
         public Tier[] tiers = { new Tier { name = "Awakened" } };
         public ComboBeat[] comboBeats = {
             new ComboBeat { name = "Snap", arc = .9f, impact = .9f, camera = .9f, hitStop = .85f },
@@ -71,6 +82,12 @@ namespace SoloLeveling.Combat
         public Accent Find(CombatVisualEvent kind)
         {
             foreach (var accent in accents) if (accent.kind == kind) return accent;
+            return null;
+        }
+        public WeaponAccent ForWeapon(WeaponData weapon)
+        {
+            if (!weapon || weaponAccents == null) return null;
+            foreach (var accent in weaponAccents) if (accent.weapon == weapon) return accent;
             return null;
         }
 

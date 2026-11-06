@@ -51,6 +51,47 @@ namespace SoloLeveling.Combat
         CharacterCombat locomotionCombat;
         uint seenMoveStart, seenJump, seenLanding, seenDodge;
         float nextMovementPuff;
+        CharacterCombat avoidedBy;
+        uint avoidedDodge;
+        public int DodgeAvoidanceCount { get; private set; }
+        public int ThreatCueCount { get; private set; }
+        public int GroundCutCount { get; private set; }
+
+        public static void DodgeAvoided(CharacterCombat defender, Vector3 point, CharacterCombat attacker)
+        {
+            if (!instance || !defender || !attacker || !defender.IsDodgeInvulnerable
+                || !instance.cameraRig || !instance.cameraRig.player || defender.gameObject != instance.cameraRig.player.gameObject
+                || attacker.team == defender.team) return;
+            if (instance.avoidedBy == defender && instance.avoidedDodge == defender.DodgeSequence) return;
+            instance.avoidedBy = defender; instance.avoidedDodge = defender.DodgeSequence;
+            instance.DodgeAvoidanceCount++;
+            float scale = instance.visualProfile ? instance.visualProfile.Evaluate(instance.CurrentSpectacleTier).x : 1;
+            instance.Visual(CombatVisualEvent.DodgeAvoided, point, defender.DodgeWorldDirection, false, 1 / Mathf.Max(.1f, scale));
+        }
+
+        public static void ThreatCue(CharacterCombat source, Vector3 point, Vector3 direction, float strength)
+        {
+            if (!instance || !source || !instance.cameraRig || !instance.cameraRig.player || source.Health.IsDead) return;
+            var player = instance.cameraRig.player;
+            if ((source.transform.position - player.transform.position).sqrMagnitude > 8 * 8) return;
+            int ahead = 0; float distance = (source.transform.position - player.transform.position).sqrMagnitude;
+            foreach (var other in CharacterCombat.All)
+            {
+                if (!other || other == source || other.team != source.team || other.Health.IsDead || !other.IsAttacking) continue;
+                float otherDistance = (other.transform.position - player.transform.position).sqrMagnitude;
+                if (otherDistance < distance || Mathf.Approximately(otherDistance, distance) && other.GetInstanceID() < source.GetInstanceID())
+                    if (++ahead >= 2) return;
+            }
+            var lens = instance.cameraRig.GetComponent<Camera>();
+            if (lens)
+            {
+                Vector3 screen = lens.WorldToViewportPoint(point);
+                if (screen.z <= 0 || screen.x < -.1f || screen.x > 1.1f || screen.y < -.1f || screen.y > 1.1f) return;
+            }
+            instance.ThreatCueCount++;
+            float scale = instance.visualProfile ? instance.visualProfile.Evaluate(instance.CurrentSpectacleTier).x : 1;
+            instance.Visual(CombatVisualEvent.ThreatCue, point, direction, false, Mathf.Clamp(strength, .7f, 1.3f) / Mathf.Max(.1f, scale));
+        }
 
         // HitDetection brackets synchronous posture/death notifications as well as Damage.
         // Returning the previous context keeps nested contact calls safe without allocations.
@@ -136,9 +177,23 @@ namespace SoloLeveling.Combat
                 var blade = source.hitDetection;
                 Vector3 center = blade && blade.bladeBase && blade.bladeTip ? (blade.bladeBase.position + blade.bladeTip.position) * .5f : point;
                 var beat = instance.Beat(source);
+                var weapon = instance.visualProfile ? instance.visualProfile.ForWeapon(source.weapon) : null;
                 instance.Visual(CombatVisualEvent.Swing, center, StrikeDirection(source, source.transform.forward), true,
-                    (heavy ? 1.18f : 1) * (beat?.arc ?? 1), BladePlane(source), beat?.camera ?? 1,
-                    beat?.releaseDelay ?? 0, source);
+                    (heavy ? 1.18f : 1) * (beat?.arc ?? 1) * (weapon?.arc ?? 1), BladePlane(source), (beat?.camera ?? 1) * (weapon?.camera ?? 1),
+                    (beat?.releaseDelay ?? 0) + (weapon?.releaseDelay ?? 0), source, shape: weapon?.arcShape);
+                bool finisher = !source.IsAirAttack && source.ComboIndex == source.weapon.LightAttackCount - 1;
+                if ((heavy || finisher) && instance.cameraRig.player.Grounded)
+                {
+                    Vector3 groundPoint = source.transform.position + source.transform.forward * .8f;
+                    if (Physics.Raycast(groundPoint + Vector3.up, Vector3.down, out var ground, 1.6f,
+                        instance.visualEnvironmentMask, QueryTriggerInteraction.Ignore))
+                    {
+                        instance.GroundCutCount++;
+                        float scale = instance.visualProfile ? instance.visualProfile.Evaluate(instance.CurrentSpectacleTier).x : 1;
+                        instance.Visual(CombatVisualEvent.GroundCut, ground.point, source.transform.forward, false,
+                            (heavy ? 1 : .8f) / Mathf.Max(.1f, scale));
+                    }
+                }
             }
             if (instance && PlayFeel(heavy ? instance.heavySwingFeedback : instance.swingFeedback, point)) return;
             if (instance) { instance.InitializeLegacy(); instance.Play(instance.whoosh, heavy ? .65f : 1.1f); }
@@ -208,14 +263,16 @@ namespace SoloLeveling.Combat
             if (target.Health.IsDead) { if (!instance.deathFeedback) Emit(HitResult.Hit, point); return; }
             if (brokePosture && !areaImpact) return;
             var beat = instance.Beat(attacker);
+            var weapon = instance.visualProfile && attacker ? instance.visualProfile.ForWeapon(attacker.weapon) : null;
             bool finisher = beat != null && attacker.weapon.LightAttackCount > 1
                 && attacker.ComboIndex == attacker.weapon.LightAttackCount - 1;
             bool mainAccent = instance.ClaimSwingAccent(attacker, critical || heavy || finisher ? 2 : 1, out float stopDeadline);
             instance.Visual(areaImpact ? CombatVisualEvent.SlamHit : critical || heavy || finisher ? CombatVisualEvent.HeavyHit : CombatVisualEvent.Hit, point,
                 areaImpact ? Vector3.down : StrikeDirection(attacker, attacker ? target.transform.position - attacker.transform.position : target.transform.forward),
-                camera: mainAccent, size: beat?.impact ?? 1, cameraScale: beat?.camera ?? 1, releaseDelay: beat?.releaseDelay ?? 0);
+                camera: mainAccent, size: (beat?.impact ?? 1) * (weapon?.impact ?? 1), cameraScale: (beat?.camera ?? 1) * (weapon?.camera ?? 1),
+                releaseDelay: (beat?.releaseDelay ?? 0) + (weapon?.releaseDelay ?? 0));
             var feedback = critical ? instance.criticalFeedback : heavy ? instance.heavyHitFeedback : instance.hitFeedback;
-            if (!PlayFeel(feedback, point, areaImpact ? 1.4f : beat?.hitStop ?? 1, mainAccent, stopDeadline))
+            if (!PlayFeel(feedback, point, (areaImpact ? 1.4f : beat?.hitStop ?? 1) * (weapon?.hitStop ?? 1), mainAccent, stopDeadline))
                 Emit(HitResult.Hit, point);
         }
         public static void Defeated(Vector3 point, CharacterCombat attacker = null)
@@ -303,7 +360,7 @@ namespace SoloLeveling.Combat
 
         void Visual(CombatVisualEvent kind, Vector3 point, Vector3 direction, bool camera = true, float size = 1,
             Quaternion? swingPlane = null, float cameraScale = 1, float releaseDelay = 0, CharacterCombat source = null,
-            Vector3? cinematicFocus = null)
+            Vector3? cinematicFocus = null, Vector3? shape = null)
         {
             if (!visualProfile || visualPool == null) return;
             var accent = visualProfile.Find(kind);
@@ -329,7 +386,7 @@ namespace SoloLeveling.Combat
                 Quaternion orientation = layer.faceCamera && cameraRig ? cameraRig.transform.rotation : swingPlane ?? facing;
                 float reveal = layer.minimumTier > 0 ? Mathf.SmoothStep(.25f, 1, Mathf.InverseLerp(layer.minimumTier, layer.minimumTier + .35f, power)) : 1;
                 visualPool.Play(layer, anchor, layer.onGround ? Quaternion.identity : orientation, tier.x * size * reveal,
-                    releaseDelay, source);
+                    releaseDelay, source, shape);
             }
             if (camera && cameraRig)
             {

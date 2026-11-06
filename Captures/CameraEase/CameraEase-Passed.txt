@@ -1,0 +1,12 @@
+CombatTest: actual Play Mode checks
+PASS: Camera smoothing preserves immediate full-speed actor input
+PASS: Idle-to-run starts without an instant composition or lens jump
+PASS: Movement camera accents have bounded per-frame change rates
+PASS: Settled run stays within the reduced FOV, distance and lead limits
+PASS: Actor reverses immediately while camera composition reverses smoothly (speed=-5,799927, lead delta=0,001434043)
+PASS: Stopping camera accents adds no actor sliding
+PASS: Soft camera return restores the neutral lens and composition without drift
+PASS: Combat camera punch remains distinct from eased locomotion
+PASS: Combat return composes with motion FOV while input heading stays unchanged
+RESULT: PASS
+All checks passed.

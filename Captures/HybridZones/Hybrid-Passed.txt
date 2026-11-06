@@ -1,0 +1,60 @@
+CombatTest: actual Play Mode checks
+PASS: Existing forest retains thirty-two points and twelve residents across three local bands
+PASS: Forest edge, middle and depths have fixed ordinary level bands under one region ceiling
+PASS: Only two deep slots can be empowered, leaving ten ordinary residents
+PASS: Seventy enemy prefabs contain editable badges hidden for ordinary spawns
+PASS: Forest - Edge Lv1-5: actual safe spawn 0
+PASS: Forest - Edge Lv1-5: actual safe spawn 1
+PASS: Forest - Edge Lv1-5: actual safe spawn 2
+PASS: Forest - Edge Lv1-5: actual safe spawn 3
+PASS: Forest - Middle Lv6-12: actual safe spawn 0
+PASS: Forest - Middle Lv6-12: actual safe spawn 1
+PASS: Forest - Middle Lv6-12: actual safe spawn 2
+PASS: Forest - Middle Lv6-12: actual safe spawn 3
+PASS: Forest - Depths Lv13-20: actual safe spawn 0
+PASS: Forest - Depths Lv13-20: actual safe spawn 1
+PASS: Forest - Depths Lv13-20: actual safe spawn 2
+PASS: Forest - Depths Lv13-20: actual safe spawn 3
+PASS: A new player receives only ordinary residents with frozen spawn contexts
+PASS: Forest - Edge Lv1-5: actual residents stay within the local level band
+PASS: Forest - Middle Lv6-12: actual residents stay within the local level band
+PASS: Forest - Depths Lv13-20: actual residents stay within the local level band
+PASS: Empowered spawns remain locked through player level twenty-five
+PASS: Level gains and repeated initialization cannot relevel, convert or heal a living resident
+PASS: Unlocking empowered variants leaves a full ordinary population intact
+PASS: A natural vacancy allows a new empowered replacement
+PASS: First empowered replacement uses the player's current level band
+PASS: An empowered resident also keeps its original level after later player growth
+PASS: Level-one-hundred deep refill 0
+PASS: Level-one-hundred deep refill 1
+PASS: Level-one-hundred deep refill 2
+PASS: Level-one-hundred deep refill 3
+PASS: Deep refill deterministically respects the two-empowered population quota
+PASS: At player level one hundred only empowered spawns scale to seventy through one hundred
+PASS: Player growth preserves the ordinary edge and middle population
+PASS: Overlevelled ordinary rewards fade while empowered rewards remain worthwhile
+PASS: Spawn clearance matches the actual enlarged capsule and respects the two-times size limit
+PASS: Empowered enemies are identifiable before combat through their authored badge and gold HUD label
+PASS: Reference build reaches level100 Strength109 through normal point allocation
+PASS: Reference build attack registers on variant 0
+PASS: Reference build attack registers on variant 0
+PASS: Reference build defeats variant 0 in 2 actual contacts
+PASS: Reference build attack registers on variant 1
+PASS: Reference build attack registers on variant 1
+PASS: Reference build attack registers on variant 1
+PASS: Reference build attack registers on variant 1
+PASS: Reference build defeats variant 1 in 4 actual contacts
+PASS: Reference build attack registers on variant 2
+PASS: Reference build attack registers on variant 2
+PASS: Reference build attack registers on variant 2
+PASS: Reference build attack registers on variant 2
+PASS: Reference build attack registers on variant 2
+PASS: Reference build attack registers on variant 2
+PASS: Reference build attack registers on variant 2
+PASS: Reference build attack registers on variant 2
+PASS: Reference build defeats variant 2 in 8 actual contacts
+PASS: Defeating an empowered enemy hides its badge
+PASS: Measured ordinary hits meet old-zone1-2, current-zone3-5 and empowered6-10 targets
+PASS: Experience per measured attack favours current-level and empowered enemies over old-zone farming
+RESULT: PASS
+All checks passed.

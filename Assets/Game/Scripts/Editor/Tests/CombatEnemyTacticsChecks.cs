@@ -48,6 +48,7 @@ namespace SoloLeveling.Combat.Editor
             yield return .2f;
             actor = Object.Instantiate(prefab, new Vector3(5, .04f, 30.7f), Quaternion.Euler(0, 180, 0));
             var brainrot = actor.GetComponent<BrainrotEnemy>(); brainrot.enabled = false; brainrot.ApplyLevel(1);
+            brainrot.levelSizing = false; brainrot.ApplySize();
             var enemy = brainrot.Combat;
             var motion = enemy.transform.Find("Visual/Motion");
             try
@@ -146,6 +147,7 @@ namespace SoloLeveling.Combat.Editor
 
                 actor = Object.Instantiate(prefab, new Vector3(5, .04f, 30.7f), Quaternion.Euler(0, 180, 0));
                 brainrot = actor.GetComponent<BrainrotEnemy>(); brainrot.ApplyLevel(40); enemy = brainrot.Combat;
+                brainrot.levelSizing = false; brainrot.ApplySize();
                 brainrot.combatStyle = BrainrotCombatStyle.Bold; brainrot.seriesChance = 0; brainrot.coordinateGroup = false;
                 brainrot.initialAttackDelay = new Vector2(10, 10); brainrot.slamChance = brainrot.aerialChance = 0;
                 brainrot.reactiveDodgeChance = 0;
@@ -169,6 +171,7 @@ namespace SoloLeveling.Combat.Editor
 
                 actor = Object.Instantiate(prefab, new Vector3(5, .04f, 30.7f), Quaternion.Euler(0, 180, 0));
                 brainrot = actor.GetComponent<BrainrotEnemy>(); brainrot.ApplyLevel(40); enemy = brainrot.Combat;
+                brainrot.levelSizing = false; brainrot.ApplySize();
                 brainrot.combatStyle = BrainrotCombatStyle.Bold; brainrot.seriesChance = 0; brainrot.coordinateGroup = false;
                 brainrot.slamChance = brainrot.aerialChance = brainrot.reactiveDodgeChance = 0;
                 enemy.outgoingDamageMultiplier = enemy.outgoingPostureMultiplier = 0;
@@ -187,6 +190,7 @@ namespace SoloLeveling.Combat.Editor
 
                 actor = Object.Instantiate(prefab, new Vector3(5, .04f, 30.7f), Quaternion.Euler(0, 180, 0));
                 brainrot = actor.GetComponent<BrainrotEnemy>(); brainrot.ApplyLevel(40); enemy = brainrot.Combat;
+                brainrot.levelSizing = false; brainrot.ApplySize();
                 brainrot.combatStyle = BrainrotCombatStyle.Bold; brainrot.seriesChance = 0; brainrot.coordinateGroup = false;
                 brainrot.slamChance = brainrot.reactiveDodgeChance = 0; brainrot.aerialChance = 1;
                 TacticPositions(player, enemy); brainrot.SetHome(enemy.transform.position);

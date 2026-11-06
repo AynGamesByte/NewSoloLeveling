@@ -11,6 +11,11 @@ namespace SoloLeveling.Combat
         public AnimationClip guardReaction;
         public AnimationClip hitReaction;
         public Transform visual;
+        [Header("Player action timing")]
+        [Range(1, 2)] public float playerWindupSpeed = 1.5f;
+        [Range(1, 2)] public float playerHeavyWindupSpeed = 1.2f;
+        [Range(.015f, .08f)] public float playerAttackBlend = .045f;
+        [Range(.015f, .1f)] public float playerLocomotionBlend = .06f;
         [Header("Player attack body accents")]
         public bool playerAttackAccents = true;
         [Range(0, 24)] public float torsoCoil = 16;
@@ -25,11 +30,14 @@ namespace SoloLeveling.Combat
         [Range(0, 18)] public float dodgeLean = 12;
         public bool MovementAccentApplied { get; private set; }
         static readonly int MoveSpeed = Animator.StringToHash("MoveSpeed");
+        static readonly int LocomotionSpeed = Animator.StringToHash("LocomotionSpeed");
+        static readonly int JumpPlaybackSpeed = Animator.StringToHash("JumpPlaybackSpeed");
         static readonly int Grounded = Animator.StringToHash("Grounded");
         static readonly int Guarding = Animator.StringToHash("Guarding");
         static readonly int AttackSpeed = Animator.StringToHash("AttackSpeed");
         static readonly int DodgeSpeed = Animator.StringToHash("DodgeSpeed");
         static readonly int Action = Animator.StringToHash("Action");
+        static readonly int GuardState = Animator.StringToHash("Base Layer.Guard");
         int attackHash;
         Quaternion initialRotation;
         CharacterCombat combat;
@@ -43,6 +51,8 @@ namespace SoloLeveling.Combat
         bool wasMoving, wasDodging;
         DodgeDirection lastDodgeDirection;
         bool accentApplied, bonesCached;
+        RuntimeAnimatorController locomotionSpeedController;
+        bool hasLocomotionSpeed, hasJumpPlaybackSpeed;
         void Awake()
         {
             initialRotation = visual.localRotation;
@@ -150,9 +160,9 @@ namespace SoloLeveling.Combat
                 || !combat || !lowerTorso || !upperTorso || combat.Health.IsDead || !combat.CanAct
                 || combat.IsAttacking) return;
             float now = Time.time;
-            float speed = Mathf.Clamp01(player.ActualPlanarVelocity.magnitude / Mathf.Max(.1f, player.runSpeed));
+            float speed = Mathf.Clamp01(player.ActualPlanarVelocity.magnitude / Mathf.Max(.1f, player.EffectiveRunSpeed));
             Vector3 localVelocity = transform.InverseTransformDirection(player.ActualPlanarVelocity);
-            float sideways = Mathf.Clamp(localVelocity.x / Mathf.Max(.1f, player.runSpeed), -1, 1);
+            float sideways = Mathf.Clamp(localVelocity.x / Mathf.Max(.1f, player.EffectiveRunSpeed), -1, 1);
             float turn = turnAmount * Pulse(now - turnAt, .16f);
             float pitch = speed * runLean * (player.IsSprinting ? 1 : .45f);
             pitch += startStopLean * (Pulse(now - startAt, .15f) - Pulse(now - stopAt, .14f));
@@ -190,7 +200,11 @@ namespace SoloLeveling.Combat
             // Only the animated subtree deforms. Actor, capsule and equipped holder offsets stay intact.
             float width = 1 / Mathf.Sqrt(Mathf.Max(.8f, stretch));
             lowerTorso.localScale = Vector3.Scale(animatedLowerScale, new Vector3(width, stretch, width));
-            lowerTorso.localPosition = animatedLowerPosition - lowerTorso.parent.InverseTransformDirection(transform.up) * (compression * .45f);
+            // This imported Generic rig uses small native bone units under a scaled
+            // parent. Convert a world-space distance as a vector: transforming only
+            // its direction magnifies a centimetre landing accent into metres.
+            lowerTorso.localPosition = animatedLowerPosition
+                - lowerTorso.parent.InverseTransformVector(transform.up * (compression * .45f));
         }
         void CaptureAccentPose()
         {
@@ -211,24 +225,69 @@ namespace SoloLeveling.Combat
             MovementAccentApplied = false;
         }
         void OnDisable() { RestoreAttackAccent(); ResetMovementSignals(); }
-        public void Locomotion(float speed, bool grounded, bool guarding)
+        public void Locomotion(float speed, bool grounded, bool guarding, float playbackSpeed = 1, float jumpPlaybackSpeed = 1)
         {
             // Player input and feet stop immediately; NPC blend timing remains unchanged.
-            if (player) animator.SetFloat(MoveSpeed, speed);
+            if (player)
+            {
+                animator.SetFloat(MoveSpeed, speed);
+                SetLocomotionPlayback(Mathf.Lerp(1, Mathf.Max(.05f, playbackSpeed), Mathf.Clamp01(speed)), jumpPlaybackSpeed);
+            }
             else animator.SetFloat(MoveSpeed, speed, .09f, Time.deltaTime);
             animator.SetBool(Grounded, grounded);
             animator.SetBool(Guarding, guarding);
+        }
+        void SetLocomotionPlayback(float value, float jumpValue)
+        {
+            var controller = animator.runtimeAnimatorController;
+            if (locomotionSpeedController != controller)
+            {
+                locomotionSpeedController = controller;
+                hasLocomotionSpeed = hasJumpPlaybackSpeed = false;
+                for (int i = 0; i < animator.parameterCount; i++)
+                {
+                    var parameter = animator.GetParameter(i);
+                    if (parameter.type != AnimatorControllerParameterType.Float) continue;
+                    if (parameter.nameHash == LocomotionSpeed) hasLocomotionSpeed = true;
+                    if (parameter.nameHash == JumpPlaybackSpeed) hasJumpPlaybackSpeed = true;
+                }
+            }
+            if (hasLocomotionSpeed) animator.SetFloat(LocomotionSpeed, value);
+            if (hasJumpPlaybackSpeed) animator.SetFloat(JumpPlaybackSpeed, Mathf.Max(1, jumpValue));
+        }
+        // Playback accelerates the anticipation, not the normalized contact window.
+        // CharacterCombat remains the sole owner of phase/contact progression.
+        public float AttackPlaybackMultiplier(AttackDefinition attack, float normalized)
+        {
+            if (!player || attack == null || attack.activeStart <= .001f || normalized >= attack.activeStart) return 1;
+            float boost = combat && combat.IsHeavyAttack ? playerHeavyWindupSpeed : playerWindupSpeed;
+            float windup = Mathf.Clamp01(normalized / attack.activeStart);
+            float release = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(.65f, 1, windup));
+            return Mathf.Lerp(Mathf.Clamp(boost, 1, 2), 1, release);
         }
         public void StartAttack(AttackDefinition attack, float speed)
         {
             RestoreAttackAccent();
             attackHash = Animator.StringToHash("Base Layer." + attack.animatorState);
             animator.SetBool(Action, true);
-            SetAttackSpeed(speed * attack.playbackSpeed);
+            SetAttackSpeed(speed * attack.playbackSpeed * AttackPlaybackMultiplier(attack, 0));
             // State is evaluated immediately, so the first sample cannot read the previous attack.
-            animator.CrossFadeInFixedTime(attackHash, .055f, 0, 0);
+            float blend = player ? Mathf.Max(.015f, playerAttackBlend / Mathf.Max(1, speed)) : .055f;
+            animator.CrossFadeInFixedTime(attackHash, blend, 0, 0);
         }
         public void SetAttackSpeed(float value) => animator.SetFloat(AttackSpeed, Mathf.Max(.05f, value));
+        public void GuardImmediately()
+        {
+            RestoreAttackAccent();
+            ResetMovementSignals();
+            attackHash = 0;
+            animator.SetBool(Action, false);
+            animator.SetBool(Guarding, true);
+            // The combat owner has already ended its swing and armed the separate
+            // parry clock. Evaluate the ready guard pose without an attack blend.
+            animator.Play(GuardState, 0, 0);
+            animator.Update(0);
+        }
         public bool StartDodge(DodgeDirection direction, AnimationClip clip, float duration)
         {
             string state = direction == DodgeDirection.Backward ? "DodgeBackward" : direction == DodgeDirection.Left ? "DodgeLeft" :
@@ -250,7 +309,7 @@ namespace SoloLeveling.Combat
         public void Reaction(bool guard) { RestoreAttackAccent(); animator.SetBool(Action, true); animator.CrossFadeInFixedTime(guard ? "GuardReaction" : "HitReaction", .035f, 0, 0); }
         public void Broken() { RestoreAttackAccent(); animator.SetBool(Action, true); animator.CrossFadeInFixedTime("Broken", .06f, 0, 0); }
         public void Die() { RestoreAttackAccent(); animator.SetBool(Action, true); animator.CrossFadeInFixedTime("Dead", .08f, 0, 0); }
-        public void Resume() { RestoreAttackAccent(); animator.SetBool(Action, false); animator.CrossFadeInFixedTime("Locomotion", .09f, 0, 0); }
+        public void Resume() { RestoreAttackAccent(); animator.SetBool(Action, false); animator.CrossFadeInFixedTime("Locomotion", player ? Mathf.Clamp(playerLocomotionBlend, .015f, .1f) : .09f, 0, 0); }
         public void DeathPose(bool dead)
         {
             visual.localRotation = Quaternion.Slerp(visual.localRotation, initialRotation * Quaternion.Euler(dead ? 78 : 0, 0, 0), Time.deltaTime * 5);

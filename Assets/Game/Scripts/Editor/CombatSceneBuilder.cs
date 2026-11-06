@@ -143,9 +143,12 @@ namespace SoloLeveling.Combat.Editor
             controller.AddParameter("Guarding", AnimatorControllerParameterType.Bool);
             controller.AddParameter("AttackSpeed", AnimatorControllerParameterType.Float);
             controller.AddParameter("Action", AnimatorControllerParameterType.Bool);
+            controller.AddParameter(new AnimatorControllerParameter { name = "LocomotionSpeed", type = AnimatorControllerParameterType.Float, defaultFloat = 1 });
+            controller.AddParameter(new AnimatorControllerParameter { name = "JumpPlaybackSpeed", type = AnimatorControllerParameterType.Float, defaultFloat = 1 });
             var parameters = controller.parameters; parameters[1].defaultBool = true; parameters[3].defaultFloat = 1; controller.parameters = parameters;
             var machine = controller.layers[0].stateMachine;
             var locomotion = machine.AddState("Locomotion", new Vector3(250, 60));
+            locomotion.speedParameterActive = true; locomotion.speedParameter = "LocomotionSpeed";
             var tree = new BlendTree { name = "Idle Walk Run", blendType = BlendTreeType.Simple1D, blendParameter = "MoveSpeed", useAutomaticThresholds = false };
             AssetDatabase.AddObjectToAsset(tree, controller);
             tree.AddChild(clip("Idle"), 0);
@@ -153,6 +156,7 @@ namespace SoloLeveling.Combat.Editor
             tree.AddChild(clip("Run"), 1);
             locomotion.motion = tree; machine.defaultState = locomotion;
             var jump = machine.AddState("Jump", new Vector3(500, 60)); jump.motion = clip("Jump"); jump.speed = 1.5f;
+            jump.speedParameterActive = true; jump.speedParameter = "JumpPlaybackSpeed";
             var guard = machine.AddState("Guard", new Vector3(250, 170)); guard.motion = clip("Block");
             Transition(locomotion, jump, "Grounded", false); Transition(jump, locomotion, "Grounded", true);
             Transition(locomotion, guard, "Guarding", true); Transition(guard, locomotion, "Guarding", false);
@@ -304,7 +308,7 @@ namespace SoloLeveling.Combat.Editor
             ui.playerPosture = Bar("Player posture", Vector2.zero, new Vector2(205, 91), new Vector2(350, 12), new Color(1, .69f, .22f));
             ui.playerNumbers = Label("Player numbers", "", Vector2.zero, new Vector2(205, 64), new Vector2(350, 25), 12);
             ui.debug = Label("Combat telemetry", "", new Vector2(1, 0), new Vector2(-190, 102), new Vector2(330, 115), 14);
-            Label("Controls", "WASD move  ·  SHIFT sprint  ·  SPACE jump\nLMB combo  ·  SHIFT+LMB heavy  ·  RMB parry\nL ALT dodge  ·  TAB lock  ·  ESC cursor  ·  R reset", new Vector2(1, 1), new Vector2(-218, -80), new Vector2(395, 105), 13);
+            Label("Controls", "WASD run  ·  H walk/run  ·  SPACE jump\nLMB combo  ·  SHIFT+LMB heavy  ·  RMB block/parry\nL ALT dodge  ·  TAB lock  ·  ESC cursor  ·  R reset", new Vector2(1, 1), new Vector2(-218, -80), new Vector2(395, 105), 13);
             ui.notice = Label("Combat notice", "", new Vector2(.5f, .73f), Vector2.zero, new Vector2(750, 65), 31, TextAnchor.MiddleCenter);
             ui.prompt = Label("Context prompt", "", new Vector2(.5f, .19f), Vector2.zero, new Vector2(600, 45), 21, TextAnchor.MiddleCenter);
             ui.lockMarker = Label("Lock marker", "", new Vector2(.5f, .5f), Vector2.zero, new Vector2(60, 60), 34, TextAnchor.MiddleCenter);

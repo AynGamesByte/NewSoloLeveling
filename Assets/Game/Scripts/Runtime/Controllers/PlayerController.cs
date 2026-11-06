@@ -9,7 +9,18 @@ namespace SoloLeveling.Combat
     {
         public CameraController cameraRig;
         public float walkSpeed = 3.2f;
-        public float runSpeed = 5.8f;
+        public float runSpeed = 7.2f;
+        [Min(0)] public float maximumRunSpeed = 25;
+        public float EffectiveRunSpeed => Mathf.Lerp(Mathf.Max(0, runSpeed), Mathf.Max(runSpeed, maximumRunSpeed),
+            combat && combat.Stats ? combat.Stats.ActionSpeedProgress : 0);
+        public float EffectiveWalkSpeed => Mathf.Max(0, walkSpeed) * Mathf.Lerp(1, 1.5f,
+            combat && combat.Stats ? combat.Stats.ActionSpeedProgress : 0);
+        [Header("Movement through an attack")]
+        [Range(0, 1)] public float attackMovementFraction = .35f;
+        [Min(0)] public float maximumAttackMoveSpeed = 3.8f;
+        [Tooltip("Run is the default movement mode. H toggles walking without changing attack modifiers.")]
+        [SerializeField] bool runMode = true;
+        public bool RunModeEnabled => runMode;
         [Tooltip("Legacy serialized tuning; horizontal input now responds immediately.")]
         public float acceleration = 26;
         [Tooltip("Legacy serialized tuning; releasing movement now stops immediately.")]
@@ -44,6 +55,9 @@ namespace SoloLeveling.Combat
         int movementFrame = -1;
         bool sprintRequested, airborneSinceGround, wasMoving;
         float verticalVelocity, lastGrounded = -100, jumpRequested = -100;
+        uint movementAttackSequence;
+        bool followingAttack;
+        float attackEntrySpeed, jumpTimeScale = 1;
 
         void Awake() { controller = GetComponent<CharacterController>(); combat = GetComponent<CharacterCombat>(); }
         void Start() { Cursor.lockState = CursorLockMode.Locked; Cursor.visible = false; }
@@ -51,6 +65,7 @@ namespace SoloLeveling.Combat
         {
             velocity = AttackMovementIntent = ActualPlanarVelocity = Vector3.zero;
             sprintRequested = IsSprinting = wasMoving = false; movementFrame = -1;
+            followingAttack = false; attackEntrySpeed = 0;
             if (combat) combat.ClearAttackBuffer();
             Cursor.lockState = CursorLockMode.None; Cursor.visible = true;
         }
@@ -72,6 +87,7 @@ namespace SoloLeveling.Combat
             }
             ValidateLock();
             if (keyboard.tabKey.wasPressedThisFrame) ToggleLock();
+            if (keyboard.hKey.wasPressedThisFrame) ToggleMovementMode();
             bool shift = keyboard.leftShiftKey.isPressed || keyboard.rightShiftKey.isPressed;
             combat.SetGuard(mouse.rightButton.isPressed && !combat.Health.IsDead);
             if (keyboard.rKey.wasPressedThisFrame)
@@ -83,10 +99,11 @@ namespace SoloLeveling.Combat
             Vector3 direction = forward * input.y + right * input.x;
             if (keyboard.leftAltKey.wasPressedThisFrame) combat.TryDodge(direction);
             if (keyboard.spaceKey.wasPressedThisFrame) RequestJump();
-            Move(direction, shift && !combat.IsAttacking && !combat.IsGuarding);
+            Move(direction, runMode && !combat.IsGuarding);
             if (mouse.leftButton.wasPressedThisFrame) combat.TryAttack(shift, Airborne);
         }
         public void RequestJump() { if (combat.CanAct && !combat.IsAttacking && !combat.IsDodging) jumpRequested = Time.time; }
+        public void ToggleMovementMode() => runMode = !runMode;
         public void SetUIInputBlocked(bool blocked)
         {
             uiInputBlocked = blocked;
@@ -102,20 +119,26 @@ namespace SoloLeveling.Combat
             if (controller.isGrounded)
             {
                 lastGrounded = Time.time;
+                jumpTimeScale = combat.Stats ? combat.Stats.JumpSpeedMultiplier : 1;
                 if (verticalVelocity < 0) verticalVelocity = -2;
             }
             if (Time.time - jumpRequested <= jumpBuffer && Time.time - lastGrounded <= coyoteTime && combat.CanAct && !combat.IsAttacking && !combat.IsDodging)
             {
-                verticalVelocity = Mathf.Sqrt(-2 * gravity * jumpHeight);
+                verticalVelocity = Mathf.Sqrt(-2 * gravity * jumpHeight) * jumpTimeScale;
                 jumpRequested = -100; lastGrounded = -100; airborneSinceGround = true;
                 JumpSequence++; Jumped?.Invoke();
             }
-            Vector3 desired = direction * (sprint ? runSpeed : walkSpeed) * combat.MovementScale;
+            float baseSpeed = sprint ? EffectiveRunSpeed : EffectiveWalkSpeed;
+            float moveSpeed = baseSpeed * combat.MovementScale;
+            if (combat.IsAttacking && combat.CanAct) moveSpeed = AttackMoveSpeed(baseSpeed);
+            else followingAttack = false;
+            Vector3 desired = direction * moveSpeed;
             // Controls own translation directly. Presentation may ease independently,
             // but old-direction momentum must never survive a turn or key release.
             velocity = desired;
             if (!combat.CanAct || combat.IsDodging) velocity = Vector3.zero;
-            verticalVelocity = Mathf.Max(-35, verticalVelocity + gravity * (verticalVelocity < 0 ? fallGravityMultiplier : 1) * Time.deltaTime);
+            verticalVelocity = Mathf.Max(-35 * jumpTimeScale, verticalVelocity + gravity * jumpTimeScale * jumpTimeScale
+                * (verticalVelocity < 0 ? fallGravityMultiplier : 1) * Time.deltaTime);
             float fallSpeed = Mathf.Max(0, -verticalVelocity);
             if (!controller.isGrounded) airborneSinceGround = true;
             controller.Move((velocity + Vector3.up * verticalVelocity) * Time.deltaTime);
@@ -136,6 +159,24 @@ namespace SoloLeveling.Combat
                 else if (!combat.IsAttacking && direction.sqrMagnitude > .01f) transform.rotation = Quaternion.LookRotation(direction);
             }
         }
+        float AttackMoveSpeed(float baseSpeed)
+        {
+            if (!followingAttack || movementAttackSequence != combat.AttackSequence)
+            {
+                movementAttackSequence = combat.AttackSequence;
+                // Only retain the resolved speed, never a previous input direction.
+                attackEntrySpeed = Mathf.Min(baseSpeed, ActualPlanarVelocity.magnitude);
+                followingAttack = true;
+            }
+            var attack = combat.CurrentAttack;
+            float cruise = Mathf.Min(baseSpeed * Mathf.Clamp01(attackMovementFraction), Mathf.Max(0, maximumAttackMoveSpeed));
+            if (combat.IsHeavyAttack) cruise *= .7f;
+            float t = combat.AttackNormalizedTime;
+            if (t < attack.activeStart)
+                return Mathf.SmoothStep(attackEntrySpeed, cruise, Mathf.InverseLerp(0, Mathf.Max(.01f, attack.activeStart), t));
+            // Combo branches retain combat pace; only the final recovery returns to full running.
+            return Mathf.SmoothStep(cruise, baseSpeed, Mathf.InverseLerp(Mathf.Max(attack.activeEnd, attack.comboAcceptFrom), .985f, t));
+        }
         void BeginMovementFrame()
         {
             if (movementFrame == Time.frameCount) return;
@@ -152,7 +193,8 @@ namespace SoloLeveling.Combat
                 && Grounded && AttackMovementIntent.sqrMagnitude > .01f && ActualPlanarVelocity.sqrMagnitude > .04f;
             if (moving && !wasMoving) { MovementStartSequence++; MovementStarted?.Invoke(); }
             wasMoving = moving;
-            combat.Animation.Locomotion(ActualPlanarVelocity.magnitude / Mathf.Max(.1f, runSpeed), Grounded && verticalVelocity <= 0, combat.IsGuarding);
+            combat.Animation.Locomotion(ActualPlanarVelocity.magnitude / Mathf.Max(.1f, EffectiveRunSpeed), Grounded && verticalVelocity <= 0,
+                combat.IsGuarding, combat.Stats ? combat.Stats.LocomotionSpeedMultiplier : 1, jumpTimeScale);
         }
         void ValidateLock()
         {
@@ -177,6 +219,7 @@ namespace SoloLeveling.Combat
             verticalVelocity = -2; LockTarget = null; jumpRequested = -100; lastGrounded = -100;
             sprintRequested = IsSprinting = airborneSinceGround = wasMoving = false;
             LastLandingSpeed = 0; movementFrame = -1;
+            followingAttack = false; attackEntrySpeed = 0; jumpTimeScale = 1;
         }
     }
 }

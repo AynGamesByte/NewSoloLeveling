@@ -144,14 +144,14 @@ namespace SoloLeveling.Combat.Editor
                 float initialParryDamage = enemy.Posture.Current;
                 float initialSpeed = player.EffectiveAttackSpeed, window = player.deflectWindow;
                 float dodgeDuration = player.weapon.dodge.duration;
-                float moveSpeed = player.GetComponent<PlayerController>().runSpeed;
+                float moveSpeed = player.GetComponent<PlayerController>().EffectiveRunSpeed;
                 player.Progression.AddExperience((int)player.Progression.ExperienceToNextLevel);
                 Check(player.Progression.TrySpendPoint(CharacterAttribute.Dexterity), "Earned level point can increase player Dexterity");
                 Reset(player, enemy); player.SetGuard(true); player.ReceiveHit(enemy, strike, player.AimPoint);
-                Check(enemy.Posture.Current > initialParryDamage && player.EffectiveAttackSpeed == initialSpeed
+                Check(enemy.Posture.Current > initialParryDamage && player.EffectiveAttackSpeed > initialSpeed
                     && player.deflectWindow == window && player.weapon.dodge.duration == dodgeDuration
-                    && player.GetComponent<PlayerController>().runSpeed == moveSpeed,
-                    "Dexterity increases parry posture damage without changing attack, movement, dodge or parry-window speed");
+                    && player.GetComponent<PlayerController>().EffectiveRunSpeed > moveSpeed,
+                    "Dexterity raises action speed and parry pressure while authored dodge distance/timing fractions and parry window remain fixed");
 
                 enemy.experienceReward = 7;
                 var lethal = new AttackDefinition { healthDamage = 100000, postureDamage = 0 };

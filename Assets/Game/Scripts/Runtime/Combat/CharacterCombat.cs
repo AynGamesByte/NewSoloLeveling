@@ -56,11 +56,17 @@ namespace SoloLeveling.Combat
         public float WeaponDamageMultiplier => weapon ? weapon.DamageMultiplier(Strength, Dexterity,
             Stats && Stats.Config ? Stats.Config.startingAttribute : 10) : 1;
         public AttackDefinition CurrentAttack { get; private set; }
+        public float CurrentAreaRadius => CurrentAttack == null || CurrentAttack.areaRadius <= 0 ? 0
+            : sizedEnemy ? Mathf.Max(CurrentAttack.areaRadius, sizedEnemy.MeleeDistance + .45f) : CurrentAttack.areaRadius;
+        public float StrikeFootprintScale => sizedEnemy ? sizedEnemy.VisualSizeMultiplier : 1;
         public AttackPhase Phase { get; private set; }
         public float AttackNormalizedTime { get; private set; }
-        public float EffectiveAttackSpeed => weapon ? weapon.baseAttackSpeed * weapon.StrengthSpeed(Strength) * Mathf.Max(.05f, attackSpeedMultiplier) : 1;
+        public float EffectiveAttackSpeed => weapon ? weapon.baseAttackSpeed * weapon.StrengthSpeed(Strength)
+            * Mathf.Max(.05f, attackSpeedMultiplier) * (player && Stats ? Stats.AttackSpeedMultiplier : 1) : 1;
+        public float EffectiveDodgeSpeed => player && Stats ? Stats.DodgeSpeedMultiplier : 1;
         public bool IsAttacking => CurrentAttack != null;
         public uint AttackSequence { get; private set; }
+        public uint GuardCancelSequence { get; private set; }
         public uint LastCompletedAttackSequence { get; private set; }
         public CharacterCombat AssistedTarget => assistTarget;
         public float PlannedAssistTravel => assistTravel;
@@ -95,6 +101,7 @@ namespace SoloLeveling.Combat
         bool playedSwingSound;
         float previousNormalized;
         CharacterController controller;
+        BrainrotEnemy sizedEnemy;
         BrainrotKnockback recoil;
         PlayerController player;
         CharacterCombat assistTarget, assistLock, parryTarget;
@@ -117,6 +124,7 @@ namespace SoloLeveling.Combat
             controller = GetComponent<CharacterController>();
             recoil = GetComponent<BrainrotKnockback>();
             player = GetComponent<PlayerController>();
+            sizedEnemy = GetComponent<BrainrotEnemy>();
             spawnPosition = transform.position; spawnRotation = transform.rotation;
             Health.Died += OnDeath; Posture.Broken += OnBroken; Posture.Recovered += OnRecovered;
         }
@@ -135,7 +143,8 @@ namespace SoloLeveling.Combat
                 if (autoRespawn && Time.time >= respawnAt) Respawn();
                 return;
             }
-            if (IsAttacking) Animation.SetAttackSpeed(EffectiveAttackSpeed * CurrentAttack.playbackSpeed);
+            if (IsAttacking) Animation.SetAttackSpeed(EffectiveAttackSpeed * CurrentAttack.playbackSpeed
+                * Animation.AttackPlaybackMultiplier(CurrentAttack, AttackNormalizedTime));
             if (controller && controller.isGrounded && !IsAirAttack) airAttackSpent = false;
             if (reactionUntil > 0 && Time.time >= reactionUntil && CanAct && !IsAttacking && !IsDodging)
             { reactionUntil = 0; Animation.Resume(); }
@@ -172,7 +181,7 @@ namespace SoloLeveling.Combat
                 if (!playedSwingSound)
                 {
                     playedSwingSound = true;
-                    if (CurrentAttack.areaRadius > 0) CombatFeedback.Slam(transform.position, CurrentAttack.areaRadius);
+                    if (CurrentAttack.areaRadius > 0) CombatFeedback.Slam(transform.position, CurrentAreaRadius);
                     else CombatFeedback.Whoosh(AimPoint, IsHeavyAttack, this);
                 }
                 if (deathblowTarget)
@@ -228,6 +237,19 @@ namespace SoloLeveling.Combat
             if (!held) { guardReleased = Time.time; deflectUntil = -100; return; }
             bufferPending = false;
             dodgeAttackPending = false;
+            // Only the fresh press reaches this branch. A held guard cannot repeatedly
+            // cancel/rearm attacks or reset the separate deflect clock.
+            if (player && CanAct && IsAttacking && !IsDodging)
+            {
+                CancelAttack();
+                ClearPlayerFlow();
+                reactionUntil = 0;
+                if (hitDetection.trail) hitDetection.trail.Clear();
+                if (hitDetection.secondaryTrail) hitDetection.secondaryTrail.Clear();
+                GuardCancelSequence++;
+                LastResult = "Guard cancel";
+                Animation.GuardImmediately();
+            }
             if (CanAct && !IsAttacking && !IsDodging && Time.time >= nextDeflect && Time.time - guardReleased >= deflectReleaseToRearm)
             { deflectUntil = Time.time + deflectWindow; nextDeflect = Time.time + deflectCooldown; }
         }
@@ -306,14 +328,15 @@ namespace SoloLeveling.Combat
             var direction = Mathf.Abs(local.x) > Mathf.Abs(local.z) ? (local.x < 0 ? DodgeDirection.Left : DodgeDirection.Right) :
                 local.z < 0 ? DodgeDirection.Backward : DodgeDirection.Forward;
             var settings = weapon.dodge;
-            if (!Animation.StartDodge(direction, settings.Clip(direction), settings.duration)) return false;
+            float duration = Mathf.Max(.15f, settings.duration / EffectiveDodgeSpeed);
+            if (!Animation.StartDodge(direction, settings.Clip(direction), duration)) return false;
             CancelAttack(); bufferPending = false; guardHeld = false; deflectUntil = -100; reactionUntil = 0;
             ClearPlayerFlow();
             IsDodging = true; CurrentDodgeDirection = direction; dodgeDirection = worldDirection;
             DodgeSequence++;
-            dodgeStarted = Time.time; dodgeDuration = Mathf.Max(.15f, settings.duration); dodgeDistance = settings.distance;
+            dodgeStarted = Time.time; dodgeDuration = duration; dodgeDistance = settings.distance;
             dodgeInvulnerableStart = settings.invulnerableStart; dodgeInvulnerableEnd = settings.invulnerableEnd;
-            dodgePreviousTravel = 0; nextDodge = Time.time + Mathf.Max(settings.duration, settings.cooldown);
+            dodgePreviousTravel = 0; nextDodge = Time.time + Mathf.Max(duration, settings.cooldown / EffectiveDodgeSpeed);
             LastResult = "Dodge";
             return true;
         }
@@ -332,7 +355,11 @@ namespace SoloLeveling.Combat
         public HitResult ReceiveHit(CharacterCombat attacker, AttackDefinition attack, Vector3 point)
         {
             if (Health.IsDead || attacker == this || attacker.team == team) return HitResult.Ignored;
-            if (IsDodgeInvulnerable) return HitResult.Ignored;
+            if (IsDodgeInvulnerable)
+            {
+                CombatFeedback.DodgeAvoided(this, point, attacker);
+                return HitResult.Ignored;
+            }
             Vector3 incoming = attacker.transform.position - transform.position; incoming.y = 0;
             bool frontal = Vector3.Dot(transform.forward, incoming.normalized) >= Mathf.Cos(weapon.guardHalfAngle * Mathf.Deg2Rad);
             if (IsGuarding && frontal)

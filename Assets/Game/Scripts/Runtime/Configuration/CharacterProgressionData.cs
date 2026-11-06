@@ -10,6 +10,11 @@ namespace SoloLeveling.Combat
         public const float DefaultVitalityHealthPerPoint = 10;
         public const float DefaultPostureCapacityPerPoint = 5;
         public const float DefaultDexterityDeflectPerPoint = .02f;
+        public const int DefaultDexterityPointsForMaximumSpeed = 100;
+        public const float DefaultMaximumAttackSpeedMultiplier = 2.15f;
+        public const float DefaultMaximumDodgeSpeedMultiplier = 1.5f;
+        public const float DefaultMaximumJumpSpeedMultiplier = 1.25f;
+        public const float DefaultMaximumLocomotionSpeedMultiplier = 1.8f;
         public const int DefaultFirstLevelExperience = 100;
         public const int DefaultExperienceIncreasePerLevel = 50;
         public const int DefaultPointsPerLevel = 1;
@@ -19,6 +24,14 @@ namespace SoloLeveling.Combat
         [Min(0)] public float vitalityHealthPerPoint = DefaultVitalityHealthPerPoint;
         [Min(0)] public float postureCapacityPerPoint = DefaultPostureCapacityPerPoint;
         [Min(0)] public float dexterityDeflectPerPoint = DefaultDexterityDeflectPerPoint;
+
+        [Header("Dexterity action speed")]
+        [Tooltip("Allocated Dexterity above startingAttribute needed to reach every speed cap. Running has its own base and maximum in PlayerController.")]
+        [Min(1)] public int dexterityPointsForMaximumSpeed = DefaultDexterityPointsForMaximumSpeed;
+        [Min(1)] public float maximumAttackSpeedMultiplier = DefaultMaximumAttackSpeedMultiplier;
+        [Min(1)] public float maximumDodgeSpeedMultiplier = DefaultMaximumDodgeSpeedMultiplier;
+        [Min(1)] public float maximumJumpSpeedMultiplier = DefaultMaximumJumpSpeedMultiplier;
+        [Min(1)] public float maximumLocomotionSpeedMultiplier = DefaultMaximumLocomotionSpeedMultiplier;
 
         [Header("Prototype level balance")]
         [Min(1)] public int firstLevelExperience = DefaultFirstLevelExperience;
@@ -34,6 +47,11 @@ namespace SoloLeveling.Combat
             vitalityHealthPerPoint = Mathf.Max(0, vitalityHealthPerPoint);
             postureCapacityPerPoint = Mathf.Max(0, postureCapacityPerPoint);
             dexterityDeflectPerPoint = Mathf.Max(0, dexterityDeflectPerPoint);
+            dexterityPointsForMaximumSpeed = Mathf.Max(1, dexterityPointsForMaximumSpeed);
+            maximumAttackSpeedMultiplier = Mathf.Max(1, maximumAttackSpeedMultiplier);
+            maximumDodgeSpeedMultiplier = Mathf.Max(1, maximumDodgeSpeedMultiplier);
+            maximumJumpSpeedMultiplier = Mathf.Max(1, maximumJumpSpeedMultiplier);
+            maximumLocomotionSpeedMultiplier = Mathf.Max(1, maximumLocomotionSpeedMultiplier);
             firstLevelExperience = Mathf.Max(1, firstLevelExperience);
             experienceIncreasePerLevel = Mathf.Max(0, experienceIncreasePerLevel);
             pointsPerLevel = Mathf.Max(1, pointsPerLevel);

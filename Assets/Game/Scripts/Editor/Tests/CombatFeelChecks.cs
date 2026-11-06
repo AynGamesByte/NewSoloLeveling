@@ -118,8 +118,8 @@ namespace SoloLeveling.Combat.Editor
                 Check(body.impactPivot.localScale.y < .98f && body.impactPivot.localScale.x > 1, "Native Feel compresses the body and conserves volume");
                 yield return .3f;
                 float travel = Vector3.Dot(enemy.transform.position-before,Vector3.forward);
-                Check(travel > .2f && travel <= .3f && !knockback.IsActive,
-                    "Ordinary damage pushes the enemy about0.28m and stops (actual="+travel+", active="+knockback.IsActive+")");
+                Check(travel > knockback.distance * .8f && travel <= knockback.distance + .05f && !knockback.IsActive,
+                    "Ordinary damage pushes the enemy its authored recoil distance and stops (actual="+travel+", active="+knockback.IsActive+")");
                 renderer.GetPropertyBlock(tint,0);
                 Check(Vector3.Distance(body.impactPivot.localScale,Vector3.one)<.001f && tint.GetColor("_BaseColor") == Color.white
                     && renderer.sharedMaterial == material, "Scale and tint return exactly to rest without cloning the atlas material");

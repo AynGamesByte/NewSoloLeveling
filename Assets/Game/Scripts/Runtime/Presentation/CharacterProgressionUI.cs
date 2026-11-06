@@ -116,12 +116,13 @@ namespace SoloLeveling.Combat
         {
             if (!bound) return;
             summary.text = $"LEVEL {progression.Level}    XP {progression.Experience}/{progression.ExperienceToNextLevel}\nPOINTS AVAILABLE  {progression.UnspentPoints}";
-            strengthValue.text = $"STRENGTH     {stats.Strength}";
-            dexterityValue.text = $"DEXTERITY    {stats.Dexterity}";
+            strengthValue.text = $"STRENGTH     {stats.Strength}  / DAMAGE";
+            dexterityValue.text = $"DEXTERITY    {stats.Dexterity}  / SPEED";
             postureValue.text = $"POSTURE      {stats.Posture}";
             vitalityValue.text = $"VITALITY     {stats.Vitality}";
             var weapon = player.weapon;
             equipment.text = $"MAX HP {stats.MaximumHealth:0}    MAX POSTURE {stats.MaximumPosture:0}\n"
+                + (input ? $"RUN {input.EffectiveRunSpeed:0.0}   DODGE x{stats.DodgeSpeedMultiplier:0.00}\n" : "")
                 + (weapon ? $"WEAPON REQUIRES STR {weapon.requiredStrength:0} / DEX {weapon.requiredDexterity:0}\n"
                     + $"DAMAGE x{player.WeaponDamageMultiplier:0.00}    ATTACK SPEED x{player.EffectiveAttackSpeed:0.00}"
                     + (weapon.MeetsRequirements(player.Strength, player.Dexterity) ? "" : "\nREQUIREMENTS NOT MET — PENALTIES ACTIVE") : "");

@@ -13,6 +13,25 @@ namespace SoloLeveling.Combat
         public string displayName = "Brainrot";
         [Min(1)] public int level = 1;
         public BrainrotBalanceData balance;
+        [SerializeField, HideInInspector] bool spawnInitialized, isEmpowered;
+        [SerializeField, HideInInspector] int spawnLevel;
+        [SerializeField, HideInInspector] float spawnRewardScale = 1;
+        public GameObject empoweredMarker;
+        public bool IsEmpowered => isEmpowered;
+        public bool SpawnInitialized => spawnInitialized;
+        public int SpawnLevel => spawnInitialized ? spawnLevel : level;
+        [Header("Level size (model only; combat proxy remains at ground height)")]
+        public bool levelSizing = true;
+        [SerializeField, HideInInspector] Transform sizeModel;
+        [SerializeField, HideInInspector] Vector3 authoredModelScale, authoredModelPosition, authoredFootAnchor, authoredCapsuleCenter;
+        [SerializeField, HideInInspector] float authoredCapsuleHeight, authoredCapsuleRadius;
+        [SerializeField, HideInInspector] bool sizeBaselineCaptured;
+        [SerializeField, HideInInspector] Transform sizeBladeBase, sizeBladeTip;
+        [SerializeField, HideInInspector] Vector3 authoredBladeBasePosition, authoredBladeTipPosition;
+        [SerializeField, HideInInspector] bool strikeSizeBaselineCaptured;
+        public float VisualSizeMultiplier { get; private set; } = 1;
+        public float MeleeDistance => controller ? Mathf.Max(attackDistance,
+            Mathf.Max(controller.bounds.extents.x, controller.bounds.extents.z) + .85f) : attackDistance;
         [Header("Wander and chase")]
         [Min(0)] public float wanderRadius = 5;
         [Min(0)] public float walkSpeed = 1.1f;
@@ -20,7 +39,7 @@ namespace SoloLeveling.Combat
         [Min(1)] public float detectionRadius = 10;
         [Min(1)] public float loseTargetRadius = 15;
         [Min(1)] public float leashRadius = 20;
-        [Min(.2f)] public float attackDistance = 1.8f;
+        [Min(.2f)] public float attackDistance = 2.15f;
         [Min(0)] public float turnSpeed = 300;
         public Vector2 idleDuration = new Vector2(.8f, 2.2f);
         [Header("Attacks")]
@@ -37,7 +56,7 @@ namespace SoloLeveling.Combat
         [Header("Group pressure")]
         public bool coordinateGroup = true;
         [Range(1, 2)] public int maxConcurrentAttackers = 2;
-        [Min(.2f)] public float supportSpacing = .65f;
+        [Min(.2f)] public float supportSpacing = .8f;
         [Min(0)] public float repositionSpeed = 1.35f;
         [Header("Occasional reactive evasion")]
         [Range(0, 1)] public float reactiveDodgeChance = .18f;
@@ -52,6 +71,11 @@ namespace SoloLeveling.Combat
         public BrainrotState State { get; private set; }
         public Vector3 HomePosition { get; private set; }
         public CharacterCombat Target => target;
+        public bool SimulationSuspended { get; private set; }
+        // Returning actors finish their trip before sleeping. Combat, stagger,
+        // dodge and recoil must also resolve before the whole object is paused.
+        public bool CanSuspendSimulation => isActiveAndEnabled && health && !health.IsDead && !target && !returning
+            && combat && combat.CanAct && !combat.IsAttacking && !combat.IsDodging && (!knockback || !knockback.IsActive);
         // 0=current, 1=right, 2=left, 3=aerial, -2=slam, -1=no attack yet.
         public int LastAttackVariant => lastAttackVariant;
         public bool SeriesPending => queuedSeries >= 0;
@@ -82,12 +106,14 @@ namespace SoloLeveling.Combat
         int queuedSeries = -1, orbitSign;
         uint startedSequence;
         float seriesReadyAt, seriesExpiresAt, nextSupportCheck;
+        float separationUntil, separationRemaining;
         Vector3 supportMotion;
 
         void Awake()
         {
             CacheComponents();
             health.Died += OnDeath;
+            RefreshEmpoweredMarker();
             if (!homeAssigned) HomePosition = transform.position;
         }
 
@@ -121,20 +147,136 @@ namespace SoloLeveling.Combat
             if (!posture) posture = GetComponent<Posture>();
         }
 
+        // Serialized originals make repeated initialization and Editor reloads idempotent.
+        // Never scale Visual/Motion: its animation and blade proxy must stay grounded.
+        public void CaptureSizeBaseline()
+        {
+            CacheComponents();
+            if (!strikeSizeBaselineCaptured && combat.hitDetection && combat.hitDetection.bladeBase && combat.hitDetection.bladeTip)
+            {
+                sizeBladeBase = combat.hitDetection.bladeBase; sizeBladeTip = combat.hitDetection.bladeTip;
+                authoredBladeBasePosition = sizeBladeBase.localPosition; authoredBladeTipPosition = sizeBladeTip.localPosition;
+                strikeSizeBaselineCaptured = true;
+            }
+            if (sizeBaselineCaptured && sizeModel) return;
+            sizeModel = transform.Find("Visual/Motion/Impact/Model");
+            if (!sizeModel) sizeModel = transform.Find("Visual/Motion/Model");
+            if (!sizeModel || !controller) return;
+            authoredModelScale = sizeModel.localScale; authoredModelPosition = sizeModel.localPosition;
+            authoredFootAnchor = authoredModelPosition;
+            var renderers = sizeModel.GetComponentsInChildren<Renderer>(true);
+            if (renderers.Length > 0)
+            {
+                Bounds bounds = renderers[0].bounds;
+                for (int i = 1; i < renderers.Length; i++) bounds.Encapsulate(renderers[i].bounds);
+                authoredFootAnchor = sizeModel.parent.InverseTransformPoint(new Vector3(bounds.center.x, bounds.min.y, bounds.center.z));
+            }
+            authoredCapsuleHeight = controller.height; authoredCapsuleRadius = controller.radius;
+            authoredCapsuleCenter = controller.center; sizeBaselineCaptured = true;
+        }
+
+        public void ApplySize()
+        {
+            CaptureSizeBaseline();
+            if (!sizeBaselineCaptured || !sizeModel) return;
+            VisualSizeMultiplier = SizeMultiplierAt(level);
+            sizeModel.localScale = authoredModelScale * VisualSizeMultiplier;
+            sizeModel.localPosition = authoredFootAnchor + (authoredModelPosition - authoredFootAnchor) * VisualSizeMultiplier;
+            // Body clearance grows with the actual model. Keep the strike at player
+            // height while its horizontal reach follows the enlarged enemy footprint.
+            float width = VisualSizeMultiplier;
+            controller.radius = authoredCapsuleRadius * width;
+            controller.height = authoredCapsuleHeight * VisualSizeMultiplier;
+            controller.center = Vector3.Scale(authoredCapsuleCenter, new Vector3(width, VisualSizeMultiplier, width));
+            if (strikeSizeBaselineCaptured)
+            {
+                // Sample the larger footprint after the motion parent's rotation;
+                // scaling these local Z values would drive the tilted tip underground.
+                sizeBladeBase.localPosition = authoredBladeBasePosition;
+                sizeBladeTip.localPosition = authoredBladeTipPosition;
+            }
+        }
+
+        float SizeMultiplierAt(int value)
+        {
+            float multiplier = !levelSizing ? 1 : balance ? balance.SizeAt(value)
+                : Mathf.Lerp(1.25f, BrainrotBalanceData.MaximumVisualSize, Mathf.InverseLerp(1, 100, Mathf.Max(1, value)));
+            return Mathf.Clamp(multiplier, 1, BrainrotBalanceData.MaximumVisualSize);
+        }
+
+        // Read-only prediction for the spawner, including saved originals on already
+        // enlarged prefabs. It must not capture/mutate a prefab asset during a spawn.
+        public void GetSpawnClearance(int value, out Vector3 center, out float radius, out float height)
+        {
+            var capsule = controller ? controller : GetComponent<CharacterController>();
+            bool captured = sizeBaselineCaptured && authoredCapsuleHeight > 0 && authoredCapsuleRadius > 0;
+            Vector3 originalCenter = captured ? authoredCapsuleCenter : capsule ? capsule.center : Vector3.up;
+            float originalRadius = captured ? authoredCapsuleRadius : capsule ? capsule.radius : .5f;
+            float originalHeight = captured ? authoredCapsuleHeight : capsule ? capsule.height : 2;
+            bool hasModel = sizeModel || transform.Find("Visual/Motion/Impact/Model") || transform.Find("Visual/Motion/Model");
+            float multiplier = hasModel ? SizeMultiplierAt(value) : 1;
+            Vector3 scale = transform.lossyScale;
+            scale = new Vector3(Mathf.Abs(scale.x), Mathf.Abs(scale.y), Mathf.Abs(scale.z));
+            center = Vector3.Scale(originalCenter * multiplier, scale);
+            radius = originalRadius * multiplier * Mathf.Max(scale.x, scale.z);
+            height = Mathf.Max(radius * 2, originalHeight * multiplier * scale.y);
+        }
+
+        // Spawn context is assigned once. Level-ups only influence future spawns;
+        // neither repeat initialization nor ApplyLevel can refill a living resident.
+        public void InitializeSpawn(int value, bool empowered, float rewardScale)
+        {
+            if (spawnInitialized) return;
+            CacheComponents();
+            if (health.IsDead) return;
+            spawnLevel = Mathf.Max(1, value);
+            isEmpowered = empowered;
+            spawnRewardScale = float.IsNaN(rewardScale) || float.IsInfinity(rewardScale) ? 1 : Mathf.Max(0, rewardScale);
+            spawnInitialized = true;
+            ApplyLevelInternal(spawnLevel);
+            RefreshEmpoweredMarker();
+        }
+
+        void RefreshEmpoweredMarker()
+        {
+            if (!empoweredMarker) return;
+            if (controller)
+            {
+                Vector3 position = empoweredMarker.transform.localPosition;
+                position.y = controller.center.y + controller.height * .5f + .25f;
+                empoweredMarker.transform.localPosition = position;
+            }
+            empoweredMarker.SetActive(isEmpowered && !health.IsDead);
+        }
+
         // Initialization used by the zone after Instantiate. Shared weapon assets stay untouched.
         public void ApplyLevel(int value)
         {
+            if (spawnInitialized) return;
+            ApplyLevelInternal(value);
+        }
+
+        void ApplyLevelInternal(int value)
+        {
             CacheComponents();
             level = Mathf.Max(1, value);
+            ApplySize();
             float extra = level - 1f;
             bool fillHealth = !health.IsDead;
-            health.SetMaximum(balance ? balance.HealthAt(level) : 42 + extra * 14 + extra * extra * .35f);
-            posture.SetMaximum(balance ? balance.PostureAt(level) : 70 + extra * 1.5f);
+            float healthBonus = isEmpowered ? balance ? Mathf.Max(1, balance.empoweredHealthMultiplier) : 2.1f : 1;
+            float damageBonus = isEmpowered ? balance ? Mathf.Max(1, balance.empoweredDamageMultiplier) : 1.15f : 1;
+            float postureBonus = isEmpowered ? balance ? Mathf.Max(1, balance.empoweredPostureMultiplier) : 1.1f : 1;
+            health.SetMaximum((balance ? balance.HealthAt(level) : 42 + extra * .8f) * healthBonus);
+            posture.SetMaximum((balance ? balance.PostureAt(level) : 70 + extra * 1.5f) * postureBonus);
             posture.brokenDuration = balance ? Mathf.Clamp(balance.brokenDuration, 1, 3) : 2;
-            combat.outgoingDamageMultiplier = balance ? balance.DamageAt(level) : 1 + extra * .14f;
-            combat.outgoingPostureMultiplier = balance ? balance.PostureDamageAt(level) : 1 + extra * .025f;
-            combat.experienceReward = balance ? balance.ExperienceAt(level)
+            combat.outgoingDamageMultiplier = (balance ? balance.DamageAt(level) : 1 + extra * .012f) * damageBonus;
+            combat.outgoingPostureMultiplier = (balance ? balance.PostureDamageAt(level) : 1 + extra * .025f) * postureBonus;
+            int baseExperience = balance ? balance.ExperienceAt(level)
                 : (int)System.Math.Min(int.MaxValue, 12L + (long)(level - 1) * 4);
+            double experience = baseExperience * (double)spawnRewardScale
+                * (isEmpowered ? balance ? Mathf.Max(1, balance.empoweredExperienceMultiplier) : 2.5f : 1);
+            combat.experienceReward = experience <= 0 ? 0
+                : (int)System.Math.Min(int.MaxValue, System.Math.Max(1, System.Math.Ceiling(experience)));
             combat.brokenDamageMultiplier = balance ? Mathf.Max(1, balance.brokenDamageMultiplier) : 2;
             int resistanceLevel = balance ? Mathf.Max(1, balance.staggerResistanceLevel) : 10;
             combat.normalHitStaggerDuration = level >= resistanceLevel ? 0 : balance ? Mathf.Max(0, balance.ordinaryHitStagger) : .26f;
@@ -150,6 +292,15 @@ namespace SoloLeveling.Combat
             HomePosition = position;
             homeAssigned = true;
             wandering = false;
+        }
+
+        // The zone retains this instance and its spawn snapshot while inactive.
+        // Reactivation does not run Awake/Start or refill health and posture.
+        public void SetSimulationSuspended(bool suspended)
+        {
+            if (SimulationSuspended == suspended || suspended && !CanSuspendSimulation) return;
+            SimulationSuspended = suspended;
+            gameObject.SetActive(!suspended);
         }
 
         void Update()
@@ -174,6 +325,7 @@ namespace SoloLeveling.Combat
             }
             else if (combat.IsAttacking)
                 State = combat.Phase == AttackPhase.Recovery ? BrainrotState.Recovery : BrainrotState.Attack;
+            else if (knockback && knockback.IsActive) State = BrainrotState.Recovery;
             else
             {
                 DecideTarget();
@@ -236,7 +388,7 @@ namespace SoloLeveling.Combat
             if (queuedSeries >= 0)
             {
                 bool valid = combat.CanAct && Time.time <= seriesExpiresAt
-                    && delta.sqrMagnitude <= (attackDistance + .25f) * (attackDistance + .25f)
+                    && delta.sqrMagnitude <= (MeleeDistance + .25f) * (MeleeDistance + .25f)
                     && !combat.hitDetection.Obstructed(combat, target);
                 if (!valid)
                 {
@@ -262,15 +414,21 @@ namespace SoloLeveling.Combat
                 if (valid && combat.TryAttackVariant(variant)) { StartedAttack(variant); return Vector3.zero; }
             }
             if (TryReactiveDodge()) return Vector3.zero;
+            if (TryRecoverySeparation(delta, out Vector3 separation)) return separation;
             bool pressureAllowed = !coordinateGroup || CanTakePressureSlot();
             WaitingForPressureSlot = coordinateGroup && !pressureAllowed && Time.time >= nextAttack;
-            if (delta.sqrMagnitude > attackDistance * attackDistance)
+            // The final clamped approach may be below CharacterController.minMoveDistance.
+            // A small arrival tolerance prevents waiting forever just outside the boundary.
+            float engagementDistance = MeleeDistance + .02f;
+            if (delta.sqrMagnitude > engagementDistance * engagementDistance)
             {
-                float supportRange = attackDistance + supportSpacing + .4f;
+                float supportRange = MeleeDistance + supportSpacing + .4f;
                 if (!pressureAllowed && delta.sqrMagnitude <= supportRange * supportRange)
                     return Reposition(delta);
                 State = BrainrotState.Chase;
-                return delta.normalized * runSpeed;
+                // Stop at the chosen engagement distance even on a long frame.
+                float remaining = delta.magnitude - MeleeDistance;
+                return delta.normalized * Mathf.Min(runSpeed, remaining / Mathf.Max(.0001f, Time.deltaTime));
             }
             State = BrainrotState.Recovery;
             if (Time.time >= nextAttack && pressureAllowed && !combat.hitDetection.Obstructed(combat, target))
@@ -311,6 +469,7 @@ namespace SoloLeveling.Combat
 
         void StartedAttack(int variant, bool seriesFollowup = false)
         {
+            separationUntil = separationRemaining = 0;
             lastAttackVariant = variant; wasAttacking = true;
             startedSequence = combat.AttackSequence;
             SeriesStep = seriesFollowup ? 2 : 0;
@@ -329,6 +488,30 @@ namespace SoloLeveling.Combat
             }
             if (queuedSeries >= 0 || SeriesStep > 0) FinishSeries();
             else ScheduleAttack();
+            if (completed && target)
+            {
+                // Recover the space spent on a lunge inside the existing attack
+                // cooldown. Never postpone the next attack or retreat mid-series.
+                separationUntil = Time.time + .27f;
+                separationRemaining = .65f;
+            }
+        }
+
+        bool TryRecoverySeparation(Vector3 toTarget, out Vector3 motion)
+        {
+            motion = Vector3.zero;
+            if (Time.time >= separationUntil || Time.time >= nextAttack || separationRemaining <= .001f
+                || Time.deltaTime <= 0) return false;
+            float distance = toTarget.magnitude;
+            float missingGap = MeleeDistance - .1f - distance;
+            if (distance < .01f || missingGap <= .01f) return false;
+            Vector3 direction = -toTarget / distance;
+            float step = Mathf.Min(separationRemaining, Mathf.Min(missingGap, 2.6f * Time.deltaTime));
+            if (!SafeTravel(direction, Mathf.Max(.15f, step))) return false;
+            separationRemaining -= step;
+            State = BrainrotState.Recovery;
+            motion = direction * (step / Time.deltaTime);
+            return true;
         }
 
         void FinishSeries()
@@ -349,7 +532,7 @@ namespace SoloLeveling.Combat
                 var other = enabledEnemies[i];
                 if (other == this || !other || !other.isActiveAndEnabled || other.target != target || other.health.IsDead) continue;
                 if (other.OccupiesPressureSlot) { occupied++; continue; }
-                float range = other.attackDistance + other.supportSpacing + .4f;
+                float range = other.MeleeDistance + other.supportSpacing + .4f;
                 if (!other.coordinateGroup || !other.combat.CanAct || other.combat.IsDodging || other.returning
                     || Time.time < other.nextAttack
                     || HorizontalDistanceSquared(other.transform.position, target.transform.position) > range * range
@@ -380,7 +563,7 @@ namespace SoloLeveling.Combat
             if (distance < .01f) { supportMotion = Vector3.zero; return supportMotion; }
             Vector3 radial = toTarget / distance;
             Vector3 tangent = Vector3.Cross(Vector3.up, radial) * orbitSign;
-            float desiredDistance = attackDistance + supportSpacing;
+            float desiredDistance = MeleeDistance + supportSpacing;
             Vector3 direction = tangent * .7f + radial * Mathf.Clamp(distance - desiredDistance, -.9f, .9f);
             direction.Normalize();
             float speed = repositionSpeed * (combatStyle == BrainrotCombatStyle.Agile ? 1.2f : combatStyle == BrainrotCombatStyle.Heavy ? .75f : 1);
@@ -453,6 +636,7 @@ namespace SoloLeveling.Combat
 
         void ClearPendingActions()
         {
+            separationUntil = separationRemaining = 0;
             queuedAerial = -1; aerialTarget = null; dodgeReactionPending = false;
             queuedSeries = -1; SeriesStep = 0; WaitingForPressureSlot = false;
             supportMotion = Vector3.zero; nextSupportCheck = 0;
@@ -503,6 +687,7 @@ namespace SoloLeveling.Combat
 
         void OnDeath()
         {
+            if (empoweredMarker) empoweredMarker.SetActive(false);
             target = null;
             ClearPendingActions();
             State = BrainrotState.Dead;

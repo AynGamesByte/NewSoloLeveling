@@ -53,6 +53,7 @@ namespace SoloLeveling.Combat.Editor
             Func<Vector3, BrainrotEnemy> spawn = position => {
                 var actor = Object.Instantiate(prefab, position, Quaternion.Euler(0, 180, 0)); actors.Add(actor);
                 var ai = actor.GetComponent<BrainrotEnemy>(); ai.enabled = false; ai.ApplyLevel(40);
+                ai.levelSizing = false; ai.ApplySize();
                 ai.corpseLifetime = 100;
                 ai.Combat.outgoingDamageMultiplier = ai.Combat.outgoingPostureMultiplier = 0;
                 ai.coordinateGroup = true; ai.combatStyle = BrainrotCombatStyle.Bold;

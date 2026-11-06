@@ -1,0 +1,134 @@
+CombatTest: actual Play Mode checks
+PASS: Run is the default movement mode
+PASS: W alone moves at full run speed without Shift
+PASS: A fresh H press switches to optional walking
+PASS: Holding H does not repeatedly toggle movement mode
+PASS: A second fresh H press restores running
+PASS: Default run still stops without inertia
+PASS: Jump cycle 0 reaches an actual landing
+PASS: Scaled-rig landing compression keeps feet above the ground tolerance (parent scale 40,09661)
+PASS: Jump followed by dodge returns to a grounded idle pose without sinking
+PASS: Jump cycle 1 reaches an actual landing
+PASS: Scaled-rig landing compression keeps feet above the ground tolerance (parent scale 40,09661)
+PASS: Jump followed by dodge returns to a grounded idle pose without sinking
+PASS: All eight existing weapons have editable presentation presets
+PASS: Weapon accents distinguish narrow thrusts, compact strikes and broad cuts
+PASS: Trident: immediate guard cancels attack phase 0 without an animation transition
+PASS: Trident: canceled swing cannot keep an attack sample or queued follow-up
+PASS: Trident: immediate guard cancels attack phase 1 without an animation transition
+PASS: Trident: canceled swing cannot keep an attack sample or queued follow-up
+PASS: Trident: immediate guard cancels attack phase 2 without an animation transition
+PASS: Trident: canceled swing cannot keep an attack sample or queued follow-up
+PASS: Dual Axes: immediate guard cancels attack phase 0 without an animation transition
+PASS: Dual Axes: canceled swing cannot keep an attack sample or queued follow-up
+PASS: Dual Axes: immediate guard cancels attack phase 1 without an animation transition
+PASS: Dual Axes: canceled swing cannot keep an attack sample or queued follow-up
+PASS: Dual Axes: immediate guard cancels attack phase 2 without an animation transition
+PASS: Dual Axes: canceled swing cannot keep an attack sample or queued follow-up
+PASS: Dual Great Shield: immediate guard cancels attack phase 0 without an animation transition
+PASS: Dual Great Shield: canceled swing cannot keep an attack sample or queued follow-up
+PASS: Dual Great Shield: immediate guard cancels attack phase 1 without an animation transition
+PASS: Dual Great Shield: canceled swing cannot keep an attack sample or queued follow-up
+PASS: Dual Great Shield: immediate guard cancels attack phase 2 without an animation transition
+PASS: Dual Great Shield: canceled swing cannot keep an attack sample or queued follow-up
+PASS: Gauntlets: immediate guard cancels attack phase 0 without an animation transition
+PASS: Gauntlets: canceled swing cannot keep an attack sample or queued follow-up
+PASS: Gauntlets: immediate guard cancels attack phase 1 without an animation transition
+PASS: Gauntlets: canceled swing cannot keep an attack sample or queued follow-up
+PASS: Gauntlets: immediate guard cancels attack phase 2 without an animation transition
+PASS: Gauntlets: canceled swing cannot keep an attack sample or queued follow-up
+PASS: Great Sword: immediate guard cancels attack phase 0 without an animation transition
+PASS: Great Sword: canceled swing cannot keep an attack sample or queued follow-up
+PASS: Great Sword: immediate guard cancels attack phase 1 without an animation transition
+PASS: Great Sword: canceled swing cannot keep an attack sample or queued follow-up
+PASS: Great Sword: immediate guard cancels attack phase 2 without an animation transition
+PASS: Great Sword: canceled swing cannot keep an attack sample or queued follow-up
+PASS: Lance: immediate guard cancels attack phase 0 without an animation transition
+PASS: Lance: canceled swing cannot keep an attack sample or queued follow-up
+PASS: Lance: immediate guard cancels attack phase 1 without an animation transition
+PASS: Lance: canceled swing cannot keep an attack sample or queued follow-up
+PASS: Lance: immediate guard cancels attack phase 2 without an animation transition
+PASS: Lance: canceled swing cannot keep an attack sample or queued follow-up
+PASS: Oathkeeper: immediate guard cancels attack phase 0 without an animation transition
+PASS: Oathkeeper: canceled swing cannot keep an attack sample or queued follow-up
+PASS: Oathkeeper: immediate guard cancels attack phase 1 without an animation transition
+PASS: Oathkeeper: canceled swing cannot keep an attack sample or queued follow-up
+PASS: Oathkeeper: immediate guard cancels attack phase 2 without an animation transition
+PASS: Oathkeeper: canceled swing cannot keep an attack sample or queued follow-up
+PASS: Requiem: immediate guard cancels attack phase 0 without an animation transition
+PASS: Requiem: canceled swing cannot keep an attack sample or queued follow-up
+PASS: Requiem: immediate guard cancels attack phase 1 without an animation transition
+PASS: Requiem: canceled swing cannot keep an attack sample or queued follow-up
+PASS: Requiem: immediate guard cancels attack phase 2 without an animation transition
+PASS: Requiem: canceled swing cannot keep an attack sample or queued follow-up
+PASS: Held guard never continually rearms the parry window
+PASS: Level-one brainrot is 1.25 times its original authored size
+PASS: Level size grows monotonically and caps at five times the original size
+PASS: The five-times cap is relative to the original, not the already enlarged baseline
+PASS: Repeated level initialization cannot compound enemy scale
+PASS: Growing the model preserves its authored foot plane
+PASS: A maximum-size enemy's ordinary grounded attack can still hit the player
+PASS: The player can hit a maximum-size enemy with the existing weapon contact geometry
+PASS: Actual hostile contact during invulnerability awards one visual evade accent per dodge
+PASS: An actual approaching strike emits one readable preparation glint
+PASS: A grounded heavy swing emits purchased foliage and a short ground mark
+PASS: New readability accents leave time and the fixed pool idle
+PASS: All seventy brainrots have editable short-series and group pressure tuning
+PASS: All four combat dispositions are represented in the authored roster
+PASS: Crowd feedback fixture starts a real player swing
+PASS: First damaged target receives HP damage and claims the swing accent
+PASS: Another target retains its contact VFX without restarting camera or extending hit-stop
+PASS: First kill upgrades an ordinary contact to the higher-priority finishing accent
+PASS: Multiple deaths preserve individual reactions within one bounded swing hit-stop window
+PASS: A grounded player acquires a visible forward target for a short approach
+PASS: Approach moves the real controller within its cap without enlarging attack geometry
+PASS: Assist never acquires a target behind the player
+PASS: A solid obstruction prevents approach assistance
+PASS: Lateral movement intent takes precedence over approach assistance
+PASS: UI input blocking prevents approach assistance
+PASS: An attributed kill helps the next requested attack acquire a new forward target
+PASS: Successful parry opens a brief normal-attack continuation
+PASS: Parry follow-up still requires releasing guard
+PASS: The next light attack consumes parry readiness without a damage or playback-speed modifier
+PASS: Parry continuation is consumed once
+PASS: Four nearby enemies reserve no more than two simultaneous attack slots
+PASS: Waiting enemies actually reposition instead of standing in a queue
+PASS: Group turns rotate rather than permanently starving the waiting enemies
+PASS: A killed attacker releases its group reservation immediately
+PASS: A short AI series performs exactly two different real attack animations
+PASS: The second attack follows a readable short inter-hit gap
+PASS: A finished two-hit series exposes a longer recovery window
+PASS: Interruption fixture reaches the first attack of another series
+PASS: Interrupting the first strike cancels its queued continuation
+PASS: All70 enemies author faster cadence, four normal variants, dodges and armored AoE
+PASS: Attack variant 0 starts its real Animator state
+PASS: Attack variant 0 has a harmless readable windup
+PASS: Attack variant 0 damages once through actual contact sampling
+PASS: Attack variant 1 starts its real Animator state
+PASS: Attack variant 1 has a harmless readable windup
+PASS: Attack variant 1 damages once through actual contact sampling
+PASS: Attack variant 2 starts its real Animator state
+PASS: Attack variant 2 has a harmless readable windup
+PASS: Attack variant 2 damages once through actual contact sampling
+PASS: Attack variant 3 starts its real Animator state
+PASS: Attack variant 3 has a harmless readable windup
+PASS: Attack variant 3 damages once through actual contact sampling
+PASS: Right and left attacks visibly prepare on opposite sides
+PASS: AoE enters the protected attack timeline
+PASS: AoE takes damage but cannot be canceled, flinched or physically pushed by an ordinary hit
+PASS: Posture break does not replace the protected AoE animation
+PASS: AoE has a clear top hang before its damaging back-first drop
+PASS: Protected AoE still damages exactly once at the actual landing window
+PASS: An accumulated posture break becomes effective after the AoE finishes
+PASS: Escaping the marked radius avoids AoE damage and hitstop
+PASS: Nearby AoE miss gives a small camera accent while actual damage gives a much stronger one
+PASS: A real-timeline parry protects the player without canceling the armored slam
+PASS: Fatal damage still cancels an armored AoE
+PASS: Enemy can let an incoming swing pass without attempting a dodge
+PASS: A delayed reactive dodge uses actual controlled movement and dodge animation
+PASS: Reactive dodge cooldown prevents evading every subsequent player swing
+PASS: Active enemy starts at least three attacks in six seconds at close range
+PASS: AI mixes actual attack states without repeating the previous ordinary attack
+PASS: Aerial AI sequence retreats through a real dodge then jumps and dives with variant three
+RESULT: PASS
+All checks passed.

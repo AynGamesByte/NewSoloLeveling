@@ -523,8 +523,8 @@ Transform:
   m_GameObject: {fileID: 1285494088259335578}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.0006893873, y: -0.84555763, z: -0.07977164}
-  m_LocalScale: {x: 0.2596464, y: 0.2596464, z: 0.2596464}
+  m_LocalPosition: {x: -0.0008617295, y: -0.844447, z: -0.09971455}
+  m_LocalScale: {x: 0.324558, y: 0.324558, z: 0.324558}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 964882034615922336}
@@ -617,6 +617,79 @@ Transform:
   m_Children: []
   m_Father: {fileID: 6171808704850593607}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2250296550844884135
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4328707243488012016}
+  - component: {fileID: 8824228262198044527}
+  - component: {fileID: 2323706545040285915}
+  m_Layer: 0
+  m_Name: Empowered Badge
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!224 &4328707243488012016
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2250296550844884135}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0.008, y: 0.008, z: 0.008}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 4285118546013914512}
+  m_Father: {fileID: 9099479110394576850}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 2.875}
+  m_SizeDelta: {x: 200, y: 36}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!223 &8824228262198044527
+Canvas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2250296550844884135}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_RenderMode: 2
+  m_Camera: {fileID: 0}
+  m_PlaneDistance: 100
+  m_PixelPerfect: 0
+  m_ReceivesEvents: 1
+  m_OverrideSorting: 0
+  m_OverridePixelPerfect: 0
+  m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
+  m_AdditionalShaderChannelsFlag: 0
+  m_UpdateRectTransformForStandalone: 0
+  m_SortingLayerID: 0
+  m_SortingOrder: 6
+  m_TargetDisplay: 0
+--- !u!114 &2323706545040285915
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2250296550844884135}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d8e053d66ef4acf42b6b34709480c1c0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SoloLeveling.Combat.BrainrotEmpoweredBillboard
 --- !u!1 &3473904817073264962
 GameObject:
   m_ObjectHideFlags: 0
@@ -2086,6 +2159,101 @@ MonoBehaviour:
         MaterialIndexes: 00000000
         UseMaterialPropertyBlocks: 1
         SpriteRendererTextureProperty: _MainTex
+--- !u!1 &6802271936893513589
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4285118546013914512}
+  - component: {fileID: 6460300845575703522}
+  - component: {fileID: 1703554788583148780}
+  - component: {fileID: 712629409261822825}
+  m_Layer: 0
+  m_Name: Label
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &4285118546013914512
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6802271936893513589}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4328707243488012016}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &6460300845575703522
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6802271936893513589}
+  m_CullTransparentMesh: 1
+--- !u!114 &1703554788583148780
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6802271936893513589}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 0.78, b: 0.22, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_FontData:
+    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_FontSize: 24
+    m_FontStyle: 1
+    m_BestFit: 0
+    m_MinSize: 10
+    m_MaxSize: 40
+    m_Alignment: 4
+    m_AlignByGeometry: 0
+    m_RichText: 1
+    m_HorizontalOverflow: 0
+    m_VerticalOverflow: 0
+    m_LineSpacing: 1
+  m_Text: EMPOWERED
+--- !u!114 &712629409261822825
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6802271936893513589}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
+  m_EffectColor: {r: 0, g: 0, b: 0, a: 0.9}
+  m_EffectDistance: {x: 1, y: -1}
+  m_UseGraphicAlpha: 1
 --- !u!1 &7630751268061753955
 GameObject:
   m_ObjectHideFlags: 0
@@ -2287,6 +2455,7 @@ Transform:
   - {fileID: 7404383622679659710}
   - {fileID: 6392969178367285372}
   - {fileID: 4396921586551766221}
+  - {fileID: 4328707243488012016}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!143 &8823643318710507071
@@ -2307,13 +2476,13 @@ CharacterController:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Height: 2.1
-  m_Radius: 0.5680728
+  m_Height: 2.625
+  m_Radius: 0.710091
   m_SlopeLimit: 48
   m_StepOffset: 0.25
   m_SkinWidth: 0.035
   m_MinMoveDistance: 0.001
-  m_Center: {x: 0, y: 1.05, z: 0}
+  m_Center: {x: 0, y: 1.3125, z: 0}
 --- !u!114 &340603628457600792
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2364,6 +2533,12 @@ MonoBehaviour:
   torsoCoil: 16
   torsoLean: 7
   hipCounterTurn: 3
+  playerMovementAccents: 1
+  runLean: 9
+  turnLean: 7
+  startStopLean: 5
+  landingCompression: 0.08
+  dodgeLean: 12
 --- !u!114 &8171987739562248638
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2427,6 +2602,7 @@ MonoBehaviour:
   assistMaxTurn: 22
   killContinuationWindow: 0.8
   parryFollowupWindow: 0.55
+  dodgeAttackBuffer: 0.1
 --- !u!114 &6844464378380822286
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2442,13 +2618,32 @@ MonoBehaviour:
   displayName: Cocofanto Elefanto
   level: 1
   balance: {fileID: 11400000, guid: dbbd7526b81355a4689f69d4eb505cc1, type: 2}
+  spawnInitialized: 0
+  isEmpowered: 0
+  spawnLevel: 0
+  spawnRewardScale: 1
+  empoweredMarker: {fileID: 2250296550844884135}
+  levelSizing: 1
+  sizeModel: {fileID: 1986990792348531475}
+  authoredModelScale: {x: 0.2596464, y: 0.2596464, z: 0.2596464}
+  authoredModelPosition: {x: -0.0006893873, y: -0.84555763, z: -0.07977164}
+  authoredFootAnchor: {x: -0.000000018568244, y: -0.85000014, z: 0.000000014901161}
+  authoredCapsuleCenter: {x: 0, y: 1.05, z: 0}
+  authoredCapsuleHeight: 2.1
+  authoredCapsuleRadius: 0.5680728
+  sizeBaselineCaptured: 1
+  sizeBladeBase: {fileID: 8266965744781008285}
+  sizeBladeTip: {fileID: 7086787647868512370}
+  authoredBladeBasePosition: {x: 0, y: 0.15, z: 0.35}
+  authoredBladeTipPosition: {x: 0, y: 0.2, z: 1.15}
+  strikeSizeBaselineCaptured: 1
   wanderRadius: 5
   walkSpeed: 1.1
   runSpeed: 3.2
   detectionRadius: 10
   loseTargetRadius: 15
   leashRadius: 20
-  attackDistance: 1.8
+  attackDistance: 2.15
   turnSpeed: 300
   idleDuration: {x: 0.8, y: 2.2}
   attackInterval: {x: 0.35, y: 0.75}
@@ -2462,7 +2657,7 @@ MonoBehaviour:
   seriesRecovery: {x: 0.55, y: 0.85}
   coordinateGroup: 1
   maxConcurrentAttackers: 2
-  supportSpacing: 0.65
+  supportSpacing: 0.8
   repositionSpeed: 1.35
   reactiveDodgeChance: 0.18
   reactiveDodgeCooldown: 3.5
@@ -2533,9 +2728,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f84dd2c9e4b7a2c45bfdd9913241c10e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SoloLeveling.Combat.BrainrotKnockback
-  distance: 0.28
-  duration: 0.13
-  maximumDistance: 0.55
+  distance: 0.85
+  duration: 0.17
+  settleDuration: 0.08
+  maximumDistance: 1.65
   maxGroundDrop: 0.5
   environmentMask:
     serializedVersion: 2

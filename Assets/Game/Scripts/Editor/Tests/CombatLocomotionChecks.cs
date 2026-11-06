@@ -22,6 +22,81 @@ namespace SoloLeveling.Combat.Editor
             SessionState.SetBool("CombatPrototype.Locomotion", true); SessionState.SetBool(Pending, true);
             EditorApplication.EnterPlaymode();
         }
+        static IEnumerator SmoothCameraChecks()
+        {
+            Directory.CreateDirectory("Captures/CameraEase");
+            var input = Object.FindFirstObjectByType<PlayerController>(); var player = input.GetComponent<CharacterCombat>();
+            var camera = input.cameraRig; var lens = camera.GetComponent<Camera>();
+            var spawner = Object.FindFirstObjectByType<BrainrotSpawner>();
+            bool inputBefore = input.enabled, spawnBefore = spawner.enabled, runBefore = input.RunModeEnabled;
+            spawner.enabled = false;
+            foreach (var ai in Object.FindObjectsByType<BrainrotEnemy>(FindObjectsSortMode.None)) Object.Destroy(ai.gameObject);
+            originalKeyboard = Keyboard.current; originalMouse = Mouse.current;
+            testKeyboard = InputSystem.AddDevice<Keyboard>("CameraEaseKeyboard"); testMouse = InputSystem.AddDevice<Mouse>("CameraEaseMouse");
+            InputSystem.QueueStateEvent(testKeyboard, new KeyboardState()); InputSystem.QueueStateEvent(testMouse, new MouseState());
+            input.enabled = true; drivingInput = true;
+            if (!input.RunModeEnabled) input.ToggleMovementMode();
+            try
+            {
+                player.Respawn(); Place(player, new Vector3(5, .04f, 29), Quaternion.identity); yield return .4f;
+                float neutral = lens.fieldOfView; Quaternion heading = camera.LookRotation;
+                Vector3 forward = heading * Vector3.forward; forward.y = 0; forward.Normalize();
+                InputSystem.QueueStateEvent(testKeyboard, new KeyboardState(Key.W));
+                float timeout = Time.time + 1;
+                while (input.ActualPlanarVelocity.magnitude < input.runSpeed * .9f && Time.time < timeout) yield return null;
+                Check(input.ActualPlanarVelocity.magnitude > input.runSpeed * .9f, "Camera smoothing preserves immediate full-speed actor input");
+                Check(camera.LocomotionLookAhead.magnitude < .035f && camera.LocomotionFovOffset < .3f,
+                    "Idle-to-run starts without an instant composition or lens jump");
+                float maxLeadRate = 0, maxLensRate = 0, previousTime = Time.unscaledTime;
+                Vector3 lead = camera.LocomotionLookAhead; float fov = camera.LocomotionFovOffset;
+                timeout = Time.time + .65f;
+                while (Time.time < timeout)
+                {
+                    yield return null;
+                    float dt = Mathf.Max(.00001f, Time.unscaledTime - previousTime);
+                    maxLeadRate = Mathf.Max(maxLeadRate, Vector3.Distance(lead, camera.LocomotionLookAhead) / dt);
+                    maxLensRate = Mathf.Max(maxLensRate, Mathf.Abs(fov - camera.LocomotionFovOffset) / dt);
+                    lead = camera.LocomotionLookAhead; fov = camera.LocomotionFovOffset; previousTime = Time.unscaledTime;
+                }
+                Check(maxLeadRate < .45f && maxLensRate < 4.1f, "Movement camera accents have bounded per-frame change rates");
+                Check(camera.LocomotionFovOffset <= 1.201f && camera.LocomotionDistanceOffset <= .081f && lead.magnitude <= .101f,
+                    "Settled run stays within the reduced FOV, distance and lead limits");
+                ScreenCapture.CaptureScreenshot("Captures/CameraEase/Run.png"); yield return null;
+                lead = camera.LocomotionLookAhead;
+                InputSystem.QueueStateEvent(testKeyboard, new KeyboardState(Key.S)); timeout = Time.time + .5f;
+                while (Vector3.Dot(input.ActualPlanarVelocity, forward) >= 0 && Time.time < timeout) yield return null;
+                Check(Vector3.Dot(input.ActualPlanarVelocity, forward) < -input.runSpeed * .9f
+                    && Vector3.Distance(lead, camera.LocomotionLookAhead) < .03f,
+                    "Actor reverses immediately while camera composition reverses smoothly"
+                    + " (speed=" + Vector3.Dot(input.ActualPlanarVelocity, forward) + ", lead delta=" + Vector3.Distance(lead, camera.LocomotionLookAhead) + ")");
+                InputSystem.QueueStateEvent(testKeyboard, new KeyboardState()); timeout = Time.time + .5f;
+                while (input.ActualPlanarVelocity.sqrMagnitude > .001f && Time.time < timeout) yield return null;
+                Check(input.ActualPlanarVelocity.sqrMagnitude < .001f, "Stopping camera accents adds no actor sliding");
+                yield return 1f;
+                Check(Mathf.Abs(lens.fieldOfView - neutral) < .02f && camera.LocomotionLookAhead.magnitude < .002f,
+                    "Soft camera return restores the neutral lens and composition without drift");
+                InputSystem.QueueStateEvent(testKeyboard, new KeyboardState(Key.W)); yield return .4f;
+                camera.Impact(Vector3.right, .08f, 2, .2f, .2f); yield return .05f;
+                Check(lens.fieldOfView < neutral + camera.LocomotionFovOffset, "Combat camera punch remains distinct from eased locomotion");
+                yield return .35f;
+                Check(Mathf.Abs(lens.fieldOfView - neutral - camera.LocomotionFovOffset) < .03f
+                    && Quaternion.Angle(camera.LookRotation, heading) < .001f,
+                    "Combat return composes with motion FOV while input heading stays unchanged");
+            }
+            finally
+            {
+                drivingInput = false;
+                if (testKeyboard != null && testKeyboard.added) InputSystem.RemoveDevice(testKeyboard);
+                if (testMouse != null && testMouse.added) InputSystem.RemoveDevice(testMouse);
+                testKeyboard = null; testMouse = null;
+                if (originalKeyboard != null && originalKeyboard.added) originalKeyboard.MakeCurrent();
+                if (originalMouse != null && originalMouse.added) originalMouse.MakeCurrent();
+                if (input.RunModeEnabled != runBefore) input.ToggleMovementMode();
+                player.Respawn(); input.enabled = inputBefore; spawner.enabled = spawnBefore;
+            }
+            yield return .2f;
+        }
+
         static IEnumerator LocomotionChecks()
         {
             foreach (var checks in new[] { LocomotionOnlyChecks(), CombatFlowChecks() })
@@ -76,7 +151,8 @@ namespace SoloLeveling.Combat.Editor
                 Check(input.ActualPlanarVelocity.magnitude > input.runSpeed * .9f && input.IsSprinting,
                     "Real keyboard sprint reports the controller's resolved movement");
                 Check(player.Animation.MovementAccentApplied, "Sprint adds a player-only body pose");
-                Check(camera.LocomotionFovOffset > 2 && camera.LocomotionDistanceOffset > .15f && camera.LocomotionLookAhead.magnitude <= .351f,
+                Check(camera.LocomotionFovOffset > camera.sprintFov * .35f && camera.LocomotionDistanceOffset > camera.sprintDistance * .35f
+                    && camera.LocomotionLookAhead.magnitude <= camera.movementLookAhead + .001f,
                     "Sprint camera adds bounded lens/distance/lead accents");
                 Check(Quaternion.Angle(camera.LookRotation, Quaternion.LookRotation(forward)) < 65,
                     "Movement presentation does not turn the input camera heading");
@@ -88,9 +164,9 @@ namespace SoloLeveling.Combat.Editor
                 Check(Mathf.Abs(lens.fieldOfView - baselineFov - camera.LocomotionFovOffset) < .05f,
                     "Impact recovery returns to the current sprint FOV");
                 InputSystem.QueueStateEvent(testKeyboard, new KeyboardState()); yield return .06f;
-                Check(input.ActualPlanarVelocity.sqrMagnitude < .001f && camera.LocomotionLookAhead.sqrMagnitude < .001f,
-                    "Releasing real keyboard input clears actor movement and camera lead");
-                yield return .45f;
+                Check(input.ActualPlanarVelocity.sqrMagnitude < .001f && camera.LocomotionLookAhead.magnitude <= camera.movementLookAhead + .001f,
+                    "Releasing real keyboard input stops the actor while camera lead returns within its bound");
+                yield return .9f;
                 Check(Mathf.Abs(lens.fieldOfView - baselineFov) < .02f, "Stopping restores the neutral lens without FOV drift");
 
                 player.Respawn(); Place(player, new Vector3(5, .04f, 29), Quaternion.identity); yield return .2f;
@@ -157,7 +233,9 @@ namespace SoloLeveling.Combat.Editor
                 Check(!player.IsAttacking, "A UI-canceled dodge buffer never starts an attack later");
                 input.SetUIInputBlocked(false); yield return .65f;
                 Check(trails.All(t => !t.emitting && t.positionCount == 0), "Pooled dodge ribbons stop emitting and clear on recycling");
-                Check(feedback.VisualCapacity == 52 && feedback.ActiveVisuals == 0 && Time.timeScale == 1,
+                int expectedCapacity = feedback.visualProfile.accents.SelectMany(a => a.layers).Where(l => l.prefab)
+                    .GroupBy(l => l.prefab).Sum(g => Mathf.Clamp(g.First().poolSize, 1, 12));
+                Check(feedback.VisualCapacity == expectedCapacity && feedback.ActiveVisuals == 0 && Time.timeScale == 1,
                     "Movement feedback returns the bounded pool and time scale to idle");
             }
             finally
