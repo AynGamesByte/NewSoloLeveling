@@ -1,0 +1,690 @@
+{
+  "assets": [
+    {
+      "name": "Landmark_Forest_01_MushroomGrotto",
+      "biome": "Forest",
+      "category": "Landmarks",
+      "parts": [
+        {"name": "GiantStem", "color": "Cream02", "p": [-3.7, 4.1, 0.7], "s": [1.5, 8.2, 1.6], "r": [0.0, 0.0, -6.0], "collider": true},
+        {"name": "Undercap", "color": "Purple01", "p": [-3.5, 8.0, 0.7], "s": [7.8, 0.75, 6.0], "r": [0.0, 12.0, -3.0], "collider": true},
+        {"name": "GiantCap", "color": "Purple02", "p": [-3.5, 8.65, 0.7], "s": [7.3, 0.9, 5.6], "r": [0.0, 12.0, -3.0], "collider": true},
+        {"name": "CapCrown", "color": "Purple03", "p": [-3.2, 9.2, 0.7], "s": [4.7, 0.6, 3.8], "r": [0.0, 12.0, -3.0], "collider": true},
+        {"name": "SecondStem", "color": "Cream03", "p": [3.8, 3.2, 0.1], "s": [1.15, 6.4, 1.2], "r": [0.0, 0.0, 5.0], "collider": true},
+        {"name": "SecondUndercap", "color": "Red01", "p": [3.7, 6.35, 0.1], "s": [5.9, 0.65, 4.9], "r": [0.0, -14.0, 3.0], "collider": true},
+        {"name": "SecondCap", "color": "Red02", "p": [3.7, 6.9, 0.1], "s": [5.5, 0.65, 4.5], "r": [0.0, -14.0, 3.0], "collider": true},
+        {"name": "SpotA", "color": "Cream03", "p": [-5.6, 9.11, 0.2], "s": [0.8, 0.13, 0.8], "r": [0.0, 12.0, -3.0], "collider": false},
+        {"name": "SpotB", "color": "Cream03", "p": [-2.0, 9.28, 1.5], "s": [0.65, 0.13, 0.65], "r": [0.0, 12.0, -3.0], "collider": false},
+        {"name": "SpotC", "color": "Cream03", "p": [4.3, 7.34, 0.3], "s": [0.7, 0.12, 0.65], "r": [0.0, -14.0, 3.0], "collider": false},
+        {"name": "SmallStem", "color": "Cream02", "p": [5.3, 0.85, -2.3], "s": [0.42, 1.7, 0.42], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "SmallCap", "color": "Red02", "p": [5.3, 1.75, -2.3], "s": [1.8, 0.45, 1.5], "r": [0.0, 18.0, 0.0], "collider": true},
+        {"name": "LeftRock", "color": "Stone03", "p": [-5.7, 0.5, -1.1], "s": [1.6, 1.0, 1.7], "r": [0.0, 20.0, 7.0], "collider": true},
+        {"name": "Moss", "color": "Moss02", "p": [-5.7, 1.01, -1.1], "s": [1.2, 0.13, 1.3], "r": [0.0, 20.0, 7.0], "collider": false},
+        {"name": "RootA", "color": "Brown03", "p": [-4.2, 0.23, 1.4], "s": [3.0, 0.45, 0.55], "r": [0.0, -25.0, 0.0], "collider": true},
+        {"name": "RootB", "color": "Brown02", "p": [4.3, 0.2, 0.7], "s": [2.4, 0.4, 0.6], "r": [0.0, 32.0, 0.0], "collider": true}
+      ]
+    },
+    {
+      "name": "Landmark_Forest_02_RootCrownArch",
+      "biome": "Forest",
+      "category": "Landmarks",
+      "parts": [
+        {"name": "LeftTrunk", "color": "Brown02", "p": [-4.1, 3.4, 0.0], "s": [1.5, 6.8869, 1.5], "r": [0.0, 0.0, -6.70984], "collider": true},
+        {"name": "RightTrunk", "color": "Brown03", "p": [4.1, 3.65, 0.6], "s": [1.35, 7.36462, 1.35], "r": [0.0, 0.0, 4.69868], "collider": true},
+        {"name": "LeftBough", "color": "Brown03", "p": [-2.05, 7.85, 0.05], "s": [1.15, 4.06368, 1.15], "r": [2.48955, 0.0, -55.09929], "collider": true},
+        {"name": "RightBough", "color": "Brown04", "p": [1.7, 8.1, 0.35], "s": [1.0, 4.63674, 1.0], "r": [-15.52411, 0.0, 66.02057], "collider": true},
+        {"name": "RootLeft", "color": "Brown02", "p": [-5.6, 0.3, -0.85], "s": [0.65, 2.82029, 0.65], "r": [-90.0, 0.0, 52.30576], "collider": true},
+        {"name": "RootRight", "color": "Brown02", "p": [5.35, 0.25, -0.4], "s": [0.6, 2.79862, 0.6], "r": [-90.0, 0.0, -43.5312], "collider": true},
+        {"name": "Spur", "color": "Brown03", "p": [-5.15, 6.6, 0.55], "s": [0.55, 3.36566, 0.55], "r": [34.50852, 0.0, 54.27899], "collider": true},
+        {"name": "LeafLeft", "color": "Green02", "p": [-5.0, 8.2, 0.7], "s": [3.7, 1.9, 3.5], "r": [0.0, 17.0, 4.0], "collider": false},
+        {"name": "LeafMiddle", "color": "Green04", "p": [-1.2, 9.8, 0.1], "s": [4.2, 1.9, 3.8], "r": [0.0, -14.0, -3.0], "collider": false},
+        {"name": "LeafRight", "color": "Green03", "p": [3.9, 8.7, 0.8], "s": [4.3, 1.8, 3.4], "r": [0.0, 27.0, 3.0], "collider": false},
+        {"name": "LeafTop", "color": "Green05", "p": [-0.6, 10.8, 0.2], "s": [2.5, 1.0, 2.8], "r": [0.0, 9.0, -3.0], "collider": false},
+        {"name": "WaystoneA", "color": "Stone02", "p": [-5.5, 0.6, -2.2], "s": [1.3, 1.2, 1.1], "r": [0.0, 18.0, 0.0], "collider": true},
+        {"name": "WaystoneB", "color": "Stone03", "p": [5.4, 0.8, -2.1], "s": [1.2, 1.6, 1.1], "r": [0.0, -17.0, 0.0], "collider": true}
+      ]
+    },
+    {
+      "name": "Landmark_Forest_03_AncientGroveAltar",
+      "biome": "Forest",
+      "category": "Landmarks",
+      "parts": [
+        {"name": "Dais", "color": "Stone03", "p": [0.0, 0.18, 1.4], "s": [8.0, 0.36, 6.5], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "InnerDais", "color": "Stone04", "p": [0.0, 0.49, 2.0], "s": [6.5, 0.26, 4.5], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "FrontStep", "color": "Stone04", "p": [0.0, 0.1, -2.5], "s": [4.0, 0.2, 1.2], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "LeftPillar", "color": "Stone02", "p": [-3.4, 3.9, 1.0], "s": [1.15, 7.8, 1.2], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "RightPillar", "color": "Stone03", "p": [3.4, 3.3, 1.0], "s": [1.2, 6.6, 1.2], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "Lintel", "color": "Stone03", "p": [-0.3, 8.05, 1.0], "s": [8.4, 0.8, 1.9], "r": [0.0, 0.0, 3.0], "collider": true},
+        {"name": "Pedestal", "color": "Stone02", "p": [0.0, 1.3, 2.5], "s": [2.1, 1.4, 1.9], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "Table", "color": "Stone05", "p": [0.0, 2.1, 2.5], "s": [3.2, 0.35, 2.7], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "Relic", "color": "Purple02", "p": [0.0, 2.8, 2.5], "s": [0.7, 1.1, 0.7], "r": [0.0, 35.0, 0.0], "collider": false},
+        {"name": "Moss", "color": "Moss02", "p": [-0.4, 8.53, 1.0], "s": [7.8, 0.23, 1.8], "r": [0.0, 0.0, 3.0], "collider": false},
+        {"name": "CollapsedBlock", "color": "Stone02", "p": [5.0, 0.7, 1.2], "s": [1.4, 1.4, 2.2], "r": [0.0, 24.0, 15.0], "collider": true},
+        {"name": "Root", "color": "Brown02", "p": [-4.7, 0.3, -0.4], "s": [3.0, 0.6, 0.7], "r": [0.0, 28.0, 0.0], "collider": true}
+      ]
+    },
+    {
+      "name": "Landmark_Forest_04_ForgottenRangerCamp",
+      "biome": "Forest",
+      "category": "Landmarks",
+      "parts": [
+        {"name": "StandingStone", "color": "Stone02", "p": [-4.6, 4.5, 3.0], "s": [2.0, 9.0, 2.5], "r": [0.0, -12.0, -5.0], "collider": true},
+        {"name": "StoneShoulder", "color": "Stone03", "p": [-5.4, 1.7, 2.2], "s": [2.3, 3.4, 2.0], "r": [0.0, 15.0, 0.0], "collider": true},
+        {"name": "CampFloor", "color": "Brown03", "p": [1.0, 0.14, 1.1], "s": [5.0, 0.28, 4.5], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "Post0", "color": "Brown02", "p": [-1.5, 3.1, -1.0], "s": [0.5, 6.2, 0.5], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "Post1", "color": "Brown02", "p": [3.5, 3.1, -1.0], "s": [0.5, 6.2, 0.5], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "Post2", "color": "Brown02", "p": [1.0, 3.1, 3.3], "s": [0.5, 6.2, 0.5], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "RoofLeft", "color": "Brown04", "p": [-0.3, 6.7, 1.1], "s": [3.1, 0.35, 5.5], "r": [0.0, 0.0, -13.0], "collider": true},
+        {"name": "RoofRight", "color": "Brown03", "p": [2.25, 6.65, 1.1], "s": [3.0, 0.35, 5.5], "r": [0.0, 0.0, 13.0], "collider": true},
+        {"name": "Ridge", "color": "Brown02", "p": [1.0, 7.05, 1.1], "s": [0.5, 0.5, 5.8], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "BedRoll", "color": "Earth03", "p": [2.2, 0.46, 2.0], "s": [1.1, 0.34, 2.2], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "SupplyCrate", "color": "Brown03", "p": [-0.6, 0.72, 2.5], "s": [1.1, 1.15, 1.1], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "CrateBand", "color": "Brown01", "p": [-0.6, 0.72, 1.92], "s": [1.13, 0.14, 0.08], "r": [0.0, 0.0, 0.0], "collider": false},
+        {"name": "ColdFireA", "color": "Brown01", "p": [1.0, 0.14, -3.1], "s": [2.1, 0.28, 0.35], "r": [0.0, 29.0, 0.0], "collider": false},
+        {"name": "ColdFireB", "color": "Brown02", "p": [1.0, 0.18, -3.1], "s": [1.8, 0.3, 0.35], "r": [0.0, -34.0, 0.0], "collider": false},
+        {"name": "Moss", "color": "Moss02", "p": [-4.85, 9.07, 3.0], "s": [2.0, 0.2, 2.3], "r": [0.0, -12.0, -5.0], "collider": false}
+      ]
+    },
+    {
+      "name": "Landmark_Conifer_01_WaterfallCave",
+      "biome": "Conifer",
+      "category": "Landmarks",
+      "parts": [
+        {"name": "LeftCliff", "color": "Stone02", "p": [-4.2, 4.5, 1.7], "s": [2.5, 9.0, 5.5], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "RightCliff", "color": "Stone03", "p": [4.2, 5.0, 1.7], "s": [2.5, 10.0, 5.5], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "Lintel", "color": "Stone03", "p": [0.0, 7.8, 1.7], "s": [10.9, 1.4, 5.5], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "RearWall", "color": "Stone01", "p": [0.0, 3.8, 4.6], "s": [8.5, 7.6, 1.1], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "UpperCrag", "color": "Stone02", "p": [3.7, 11.0, 2.3], "s": [3.2, 2.7, 3.6], "r": [0.0, 12.0, -8.0], "collider": true},
+        {"name": "Waterfall", "color": "Water02", "p": [3.45, 5.25, -1.16], "s": [1.25, 9.3, 0.28], "r": [0.0, 0.0, 0.0], "collider": false},
+        {"name": "WaterfallGlint", "color": "Water03", "p": [3.75, 5.15, -1.34], "s": [0.26, 8.95, 0.12], "r": [0.0, 0.0, 0.0], "collider": false},
+        {"name": "WaterfallLip", "color": "Water01", "p": [3.45, 9.8, -0.4], "s": [1.5, 0.23, 1.9], "r": [0.0, 0.0, 0.0], "collider": false},
+        {"name": "Pool", "color": "Water01", "p": [3.5, 0.08, -2.7], "s": [4.6, 0.16, 3.1], "r": [0.0, 0.0, 0.0], "collider": false},
+        {"name": "PoolGlint", "color": "Water03", "p": [3.1, 0.17, -2.8], "s": [1.2, 0.035, 1.5], "r": [0.0, 18.0, 0.0], "collider": false},
+        {"name": "LeftFoot", "color": "Stone03", "p": [-5.6, 1.0, -0.9], "s": [2.2, 2.0, 3.0], "r": [0.0, -17.0, 0.0], "collider": true},
+        {"name": "RightFoot", "color": "Stone02", "p": [5.5, 0.6, -2.0], "s": [2.0, 1.2, 2.0], "r": [0.0, 21.0, 6.0], "collider": true},
+        {"name": "MossRoof", "color": "Moss01", "p": [-1.2, 8.62, 1.9], "s": [6.0, 0.23, 3.3], "r": [0.0, 0.0, 0.0], "collider": false},
+        {"name": "MossLeft", "color": "Moss02", "p": [-4.2, 9.14, 1.6], "s": [2.3, 0.23, 4.9], "r": [0.0, 0.0, 0.0], "collider": false}
+      ]
+    },
+    {
+      "name": "Landmark_Conifer_02_TimberWatchtower",
+      "biome": "Conifer",
+      "category": "Landmarks",
+      "parts": [
+        {"name": "Leg0", "color": "Brown02", "p": [-2.9, 2.85, -2.9], "s": [0.65, 5.7, 0.65], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "Leg1", "color": "Brown02", "p": [2.9, 2.85, -2.9], "s": [0.65, 5.7, 0.65], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "Leg2", "color": "Brown02", "p": [-2.9, 2.85, 2.9], "s": [0.65, 5.7, 0.65], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "Leg3", "color": "Brown02", "p": [2.9, 2.85, 2.9], "s": [0.65, 5.7, 0.65], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "Deck", "color": "Brown04", "p": [0.0, 5.8, 0.0], "s": [7.0, 0.4, 7.0], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "UpperPostLeft", "color": "Brown02", "p": [-2.9, 7.65, 0.0], "s": [0.45, 3.4, 0.45], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "UpperPostRight", "color": "Brown03", "p": [2.9, 7.65, 0.0], "s": [0.45, 3.4, 0.45], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "RoofLeft", "color": "Brown03", "p": [-1.55, 9.6, 0.0], "s": [3.8, 0.45, 7.8], "r": [0.0, 0.0, -12.0], "collider": true},
+        {"name": "RoofRight", "color": "Brown04", "p": [1.55, 9.6, 0.0], "s": [3.8, 0.45, 7.8], "r": [0.0, 0.0, 12.0], "collider": true},
+        {"name": "Ridge", "color": "Brown01", "p": [0.0, 10.0, 0.0], "s": [0.5, 0.5, 8.0], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "RailBack", "color": "Brown02", "p": [0.0, 6.9, 3.2], "s": [6.4, 0.3, 0.3], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "RailLeft", "color": "Brown02", "p": [-3.2, 6.9, 0.0], "s": [0.3, 0.3, 6.4], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "RailRight", "color": "Brown02", "p": [3.2, 6.9, 0.0], "s": [0.3, 0.3, 6.4], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "LeftBrace", "color": "Brown03", "p": [-2.9, 3.55, 0.0], "s": [0.3, 7.14282, 0.3], "r": [-54.74364, 0.0, -0.0], "collider": true},
+        {"name": "RightBrace", "color": "Brown03", "p": [2.9, 3.55, 0.0], "s": [0.3, 7.14282, 0.3], "r": [-54.74364, 0.0, -0.0], "collider": true},
+        {"name": "RockAnchor", "color": "Stone03", "p": [-4.6, 0.5, 2.0], "s": [1.7, 1.0, 2.0], "r": [0.0, 15.0, 6.0], "collider": true},
+        {"name": "BannerBoard", "color": "Fir02", "p": [0.0, 8.2, 3.5], "s": [2.2, 1.1, 0.15], "r": [0.0, 0.0, 0.0], "collider": false}
+      ]
+    },
+    {
+      "name": "Landmark_Conifer_03_SplitNeedleRidge",
+      "biome": "Conifer",
+      "category": "Landmarks",
+      "parts": [
+        {"name": "LeftNeedle", "color": "Stone02", "p": [-4.8, 5.3, 0.8], "s": [3.1, 10.6, 3.2], "r": [0.0, -13.0, -7.0], "collider": true},
+        {"name": "LeftCrown", "color": "Stone03", "p": [-5.1, 10.6, 0.8], "s": [2.0, 3.0, 2.2], "r": [0.0, -13.0, -7.0], "collider": true},
+        {"name": "RightNeedle", "color": "Stone03", "p": [4.9, 6.0, 1.0], "s": [3.0, 12.0, 3.4], "r": [0.0, 11.0, 6.0], "collider": true},
+        {"name": "RightCrown", "color": "Stone04", "p": [5.2, 12.0, 1.0], "s": [1.5, 2.2, 2.0], "r": [0.0, 11.0, 6.0], "collider": true},
+        {"name": "RearLeftShoulder", "color": "Stone01", "p": [-5.1, 2.4, 3.2], "s": [4.3, 4.8, 3.0], "r": [0.0, 8.0, 0.0], "collider": true},
+        {"name": "RearRightShoulder", "color": "Stone02", "p": [5.5, 2.8, 3.2], "s": [4.0, 5.6, 3.1], "r": [0.0, -9.0, 0.0], "collider": true},
+        {"name": "LeftFoot", "color": "Stone03", "p": [-6.6, 0.7, -1.5], "s": [2.0, 1.4, 2.4], "r": [0.0, -19.0, 5.0], "collider": true},
+        {"name": "RightFoot", "color": "Stone04", "p": [6.2, 0.6, -1.4], "s": [2.2, 1.2, 2.5], "r": [0.0, 25.0, -7.0], "collider": true},
+        {"name": "Waystone", "color": "Stone02", "p": [0.0, 0.45, 3.6], "s": [1.5, 0.9, 1.7], "r": [0.0, 14.0, 0.0], "collider": true},
+        {"name": "LeftMoss", "color": "Moss01", "p": [-5.1, 4.94, 3.2], "s": [3.7, 0.23, 2.8], "r": [0.0, 8.0, 0.0], "collider": false},
+        {"name": "RightMoss", "color": "Moss02", "p": [5.5, 5.74, 3.2], "s": [3.3, 0.23, 2.6], "r": [0.0, -9.0, 0.0], "collider": false},
+        {"name": "NeedlePlant", "color": "Fir01", "p": [-6.1, 2.1, 3.4], "s": [0.3, 1.8, 0.3], "r": [0.0, 0.0, -14.0], "collider": false}
+      ]
+    },
+    {
+      "name": "Landmark_Conifer_04_MountainBellShrine",
+      "biome": "Conifer",
+      "category": "Landmarks",
+      "parts": [
+        {"name": "Platform", "color": "Stone03", "p": [0.0, 0.15, 1.0], "s": [8.0, 0.3, 7.0], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "InnerPlatform", "color": "Stone04", "p": [0.0, 0.42, 1.7], "s": [6.6, 0.24, 4.8], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "FrontStep", "color": "Stone03", "p": [0.0, 0.1, -2.9], "s": [4.0, 0.2, 1.0], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "LeftPylon", "color": "Stone02", "p": [-3.2, 4.2, 0.8], "s": [1.0, 8.4, 1.25], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "RightPylon", "color": "Stone03", "p": [3.2, 4.2, 0.8], "s": [1.0, 8.4, 1.25], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "Beam", "color": "Stone04", "p": [0.0, 8.4, 0.8], "s": [8.0, 1.0, 2.2], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "Roof", "color": "Stone02", "p": [0.0, 9.15, 0.8], "s": [9.0, 0.55, 3.0], "r": [0.0, 0.0, -3.0], "collider": true},
+        {"name": "Suspension", "color": "Brown02", "p": [0.0, 7.3, 0.8], "s": [0.25, 1.4, 0.25], "r": [0.0, 0.0, 0.0], "collider": false},
+        {"name": "Bell", "color": "Gold02", "p": [0.0, 6.4, 0.8], "s": [1.3, 1.2, 1.25], "r": [0.0, 0.0, 0.0], "collider": false},
+        {"name": "BellLip", "color": "Gold03", "p": [0.0, 5.78, 0.8], "s": [1.8, 0.2, 1.7], "r": [0.0, 0.0, 0.0], "collider": false},
+        {"name": "Altar", "color": "Stone02", "p": [0.0, 1.1, 2.7], "s": [2.5, 1.1, 1.6], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "Table", "color": "Stone05", "p": [0.0, 1.76, 2.7], "s": [3.2, 0.3, 2.1], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "LeftCrag", "color": "Stone02", "p": [-5.1, 1.4, 2.2], "s": [2.1, 2.8, 2.5], "r": [0.0, 14.0, 5.0], "collider": true},
+        {"name": "Moss", "color": "Moss01", "p": [-5.1, 2.89, 2.2], "s": [1.9, 0.23, 2.3], "r": [0.0, 14.0, 5.0], "collider": false}
+      ]
+    },
+    {
+      "name": "Landmark_Dead_01_SkeletalGiant",
+      "biome": "Dead",
+      "category": "Landmarks",
+      "parts": [
+        {"name": "TrunkBase", "color": "Brown01", "p": [0.075, 3.75, 0.1], "s": [1.8, 7.54417, 1.8], "r": [1.52753, 0.0, -1.14536], "collider": true},
+        {"name": "TrunkTop", "color": "Brown02", "p": [-0.25, 10.4, 0.2], "s": [1.15, 6.8869, 1.15], "r": [0.0, 0.0, 6.70984], "collider": true},
+        {"name": "RootLeft", "color": "Brown01", "p": [-2.6, 0.3, -1.15], "s": [0.8, 5.20236, 0.8], "r": [-90.0, 0.0, 58.46521], "collider": true},
+        {"name": "RootRight", "color": "Brown02", "p": [2.6, 0.3, -0.8], "s": [0.75, 4.87322, 0.75], "r": [-90.0, 0.0, -65.55605], "collider": true},
+        {"name": "RootBack", "color": "Brown01", "p": [0.9, 0.3, 2.55], "s": [0.7, 4.51772, 0.7], "r": [90.0, 0.0, -23.70265], "collider": true},
+        {"name": "BoughLeft", "color": "Brown02", "p": [-2.35, 7.2, 0.25], "s": [0.85, 5.34094, 0.85], "r": [11.76829, 0.0, 62.45336], "collider": true},
+        {"name": "TwigLeft", "color": "Brown03", "p": [-5.3, 9.7, 0.5], "s": [0.4, 2.90356, 0.4], "r": [0.0, 0.0, 24.77514], "collider": true},
+        {"name": "ForkLeft", "color": "Brown02", "p": [-3.6, 8.95, -0.75], "s": [0.45, 3.40155, 0.45], "r": [-40.03026, 0.0, 13.76768], "collider": true},
+        {"name": "BoughRight", "color": "Brown02", "p": [2.6, 8.75, -0.15], "s": [0.75, 5.63821, 0.75], "r": [-6.84277, 0.0, -63.27076], "collider": true},
+        {"name": "TwigRight", "color": "Brown03", "p": [5.55, 11.3, -0.3], "s": [0.35, 2.79136, 0.35], "r": [0.0, 0.0, -19.09349], "collider": true},
+        {"name": "BoughRear", "color": "Brown01", "p": [0.85, 10.1, 1.85], "s": [0.6, 4.35509, 0.6], "r": [56.30993, 0.0, -23.20152], "collider": true},
+        {"name": "TwigRear", "color": "Brown03", "p": [1.2, 12.15, 3.9], "s": [0.3, 2.33129, 0.3], "r": [22.83365, 0.0, 25.87669], "collider": true},
+        {"name": "PaleBreak", "color": "Cream01", "p": [-0.65, 13.9, 0.2], "s": [1.05, 0.15, 1.05], "r": [0.0, 0.0, 0.0], "collider": false},
+        {"name": "WaystoneA", "color": "Stone01", "p": [-4.5, 0.8, 2.7], "s": [1.2, 1.6, 0.65], "r": [0.0, 18.0, -9.0], "collider": true},
+        {"name": "WaystoneB", "color": "Stone02", "p": [3.8, 1.2, 3.2], "s": [1.1, 2.4, 0.65], "r": [0.0, -17.0, 8.0], "collider": true}
+      ]
+    },
+    {
+      "name": "Landmark_Dead_02_BrokenProcessionArch",
+      "biome": "Dead",
+      "category": "Landmarks",
+      "parts": [
+        {"name": "LeftFoot", "color": "Stone02", "p": [-3.5, 0.45, 0.0], "s": [2.1, 0.9, 2.2], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "RightFoot", "color": "Stone02", "p": [3.5, 0.45, 0.0], "s": [2.1, 0.9, 2.2], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "LeftPillar", "color": "Stone01", "p": [-3.5, 3.8, 0.0], "s": [1.7, 6.7, 1.9], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "RightPillar", "color": "Stone02", "p": [3.5, 3.4, 0.0], "s": [1.7, 5.9, 1.9], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "LeftLintel", "color": "Stone03", "p": [-1.9, 7.3, 0.0], "s": [4.7, 1.0, 2.2], "r": [0.0, 0.0, -3.0], "collider": true},
+        {"name": "RightLintel", "color": "Stone02", "p": [2.4, 6.75, 0.0], "s": [3.5, 1.1, 2.2], "r": [0.0, 0.0, 6.0], "collider": true},
+        {"name": "Keystone", "color": "Stone04", "p": [0.25, 7.55, 0.0], "s": [1.0, 1.6, 2.4], "r": [0.0, 0.0, 8.0], "collider": true},
+        {"name": "BrokenPillar", "color": "Stone02", "p": [-5.1, 0.65, 2.6], "s": [1.5, 1.3, 3.1], "r": [0.0, 24.0, 4.0], "collider": true},
+        {"name": "FallenCap", "color": "Stone03", "p": [5.4, 0.4, 1.1], "s": [2.0, 0.8, 1.7], "r": [0.0, -21.0, 0.0], "collider": true},
+        {"name": "Marker", "color": "Purple01", "p": [-3.5, 3.7, -0.99], "s": [0.5, 1.4, 0.1], "r": [0.0, 0.0, 0.0], "collider": false},
+        {"name": "Root", "color": "Brown01", "p": [-5.4, 0.18, -1.4], "s": [3.1, 0.36, 0.4], "r": [0.0, 32.0, 0.0], "collider": true},
+        {"name": "BareStem", "color": "Brown02", "p": [5.5, 1.5, -1.3], "s": [0.23, 3.09941, 0.23], "r": [0.0, 0.0, -11.30993], "collider": true},
+        {"name": "BareTwig", "color": "Brown03", "p": [6.15, 2.25, -1.2], "s": [0.14, 1.63374, 0.14], "r": [12.52881, 0.0, -54.6559], "collider": true}
+      ]
+    },
+    {
+      "name": "Landmark_Dead_03_OssuaryAltar",
+      "biome": "Dead",
+      "category": "Landmarks",
+      "parts": [
+        {"name": "Dais", "color": "Stone01", "p": [0.0, 0.16, 1.5], "s": [8.0, 0.32, 7.0], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "Altar", "color": "Stone02", "p": [0.0, 0.95, 2.5], "s": [2.3, 1.3, 2.1], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "Table", "color": "Stone04", "p": [0.0, 1.76, 2.5], "s": [3.7, 0.32, 2.9], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "Relic", "color": "Purple02", "p": [0.0, 2.6, 2.5], "s": [0.65, 1.35, 0.65], "r": [0.0, 28.0, 0.0], "collider": false},
+        {"name": "RibLF", "color": "Stone03", "p": [-3.6, 2.75, -0.3], "s": [0.65, 5.59788, 0.65], "r": [0.0, 0.0, -8.27589], "collider": true},
+        {"name": "CrownLF", "color": "Stone04", "p": [-1.9, 6.45, -0.3], "s": [0.55, 3.26025, 0.55], "r": [0.0, 0.0, -53.84181], "collider": true},
+        {"name": "RibRF", "color": "Stone02", "p": [3.6, 2.75, -0.3], "s": [0.65, 5.59788, 0.65], "r": [0.0, 0.0, 8.27589], "collider": true},
+        {"name": "CrownRF", "color": "Stone04", "p": [1.9, 6.45, -0.3], "s": [0.55, 3.26025, 0.55], "r": [0.0, 0.0, 53.84181], "collider": true},
+        {"name": "RibLR", "color": "Stone02", "p": [-3.6, 3.25, 3.2], "s": [0.65, 6.58905, 0.65], "r": [0.0, 0.0, -7.0165], "collider": true},
+        {"name": "CrownLR", "color": "Stone04", "p": [-1.9, 7.45, 3.2], "s": [0.55, 3.26025, 0.55], "r": [0.0, 0.0, -53.84181], "collider": true},
+        {"name": "RibRR", "color": "Stone03", "p": [3.6, 3.25, 3.2], "s": [0.65, 6.58905, 0.65], "r": [0.0, 0.0, 7.0165], "collider": true},
+        {"name": "CrownRR", "color": "Stone04", "p": [1.9, 7.45, 3.2], "s": [0.55, 3.26025, 0.55], "r": [0.0, 0.0, 53.84181], "collider": true},
+        {"name": "ScatteredBone", "color": "Stone04", "p": [-5.2, 0.2, 2.6], "s": [2.0, 0.4, 0.6], "r": [0.0, 24.0, 0.0], "collider": true},
+        {"name": "BrokenTablet", "color": "Stone02", "p": [4.8, 0.5, 1.4], "s": [1.0, 1.0, 1.6], "r": [0.0, -14.0, 10.0], "collider": true}
+      ]
+    },
+    {
+      "name": "Landmark_Dead_04_HollowStumpRefuge",
+      "biome": "Dead",
+      "category": "Landmarks",
+      "parts": [
+        {"name": "LeftWall", "color": "Brown01", "p": [-3.8, 3.7, 1.4], "s": [1.5, 7.4, 5.6], "r": [0.0, 0.0, -3.0], "collider": true},
+        {"name": "RightWall", "color": "Brown02", "p": [3.8, 3.2, 1.4], "s": [1.5, 6.4, 5.6], "r": [0.0, 0.0, 3.0], "collider": true},
+        {"name": "BackWall", "color": "Brown01", "p": [0.0, 3.4, 4.0], "s": [7.0, 6.8, 1.2], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "LeftLip", "color": "Brown03", "p": [-3.7, 7.7, 1.5], "s": [1.3, 1.0, 5.5], "r": [0.0, 0.0, -3.0], "collider": true},
+        {"name": "RightLip", "color": "Brown03", "p": [3.7, 6.8, 1.5], "s": [1.3, 0.9, 5.5], "r": [0.0, 0.0, 3.0], "collider": true},
+        {"name": "BackLip", "color": "Brown02", "p": [-0.4, 7.2, 4.0], "s": [6.0, 0.8, 1.4], "r": [0.0, 0.0, -6.0], "collider": true},
+        {"name": "RootLeft", "color": "Brown01", "p": [-5.1, 0.3, 0.3], "s": [3.4, 0.6, 0.8], "r": [0.0, -21.0, 0.0], "collider": true},
+        {"name": "RootRight", "color": "Brown02", "p": [5.1, 0.3, -0.2], "s": [3.3, 0.6, 0.8], "r": [0.0, 22.0, 0.0], "collider": true},
+        {"name": "RootRear", "color": "Brown01", "p": [1.5, 0.3, 5.0], "s": [0.8, 0.6, 3.0], "r": [0.0, -12.0, 0.0], "collider": true},
+        {"name": "Bough", "color": "Brown02", "p": [-4.85, 7.15, 2.45], "s": [0.65, 4.24833, 0.65], "r": [16.18921, 0.0, 39.91014], "collider": true},
+        {"name": "Spur", "color": "Brown03", "p": [-6.55, 9.4, 2.6], "s": [0.3, 1.71631, 0.3], "r": [-23.19859, 0.0, 24.68221], "collider": true},
+        {"name": "RefugeSeat", "color": "Brown03", "p": [-1.8, 0.5, 2.8], "s": [1.7, 1.0, 1.1], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "PaleFungus", "color": "Cream01", "p": [-3.05, 2.1, 1.0], "s": [1.15, 0.24, 1.1], "r": [0.0, 10.0, 0.0], "collider": false}
+      ]
+    },
+    {
+      "name": "Landmark_Autumn_01_HarvestSunShrine",
+      "biome": "Autumn",
+      "category": "Landmarks",
+      "parts": [
+        {"name": "Dais", "color": "Stone03", "p": [0.0, 0.16, 1.3], "s": [8.5, 0.32, 7.0], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "FrontStep", "color": "Stone04", "p": [0.0, 0.1, -2.7], "s": [4.2, 0.2, 1.0], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "LeftPillar", "color": "Stone03", "p": [-3.3, 3.9, 0.7], "s": [1.0, 7.8, 1.1], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "RightPillar", "color": "Stone02", "p": [3.3, 3.9, 0.7], "s": [1.0, 7.8, 1.1], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "Lintel", "color": "Brown02", "p": [0.0, 8.2, 0.7], "s": [8.0, 0.6, 1.4], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "SunDiamond", "color": "Amber04", "p": [0.0, 9.2, 0.7], "s": [2.6, 2.6, 0.55], "r": [0.0, 0.0, 45.0], "collider": false},
+        {"name": "SunHeart", "color": "Gold03", "p": [0.0, 9.2, 0.35], "s": [1.05, 1.05, 0.23], "r": [0.0, 0.0, 45.0], "collider": false},
+        {"name": "Altar", "color": "Stone02", "p": [0.0, 1.1, 2.6], "s": [2.8, 1.5, 1.6], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "Table", "color": "Stone05", "p": [0.0, 1.94, 2.6], "s": [3.6, 0.25, 2.3], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "OfferingA", "color": "Rust03", "p": [-0.6, 2.3, 2.6], "s": [0.5, 0.5, 0.5], "r": [0.0, 18.0, 0.0], "collider": false},
+        {"name": "OfferingB", "color": "Amber03", "p": [0.6, 2.25, 2.6], "s": [0.4, 0.4, 0.4], "r": [0.0, -17.0, 0.0], "collider": false},
+        {"name": "LeafPileLeft", "color": "Rust02", "p": [-4.1, 0.18, -0.2], "s": [2.7, 0.36, 2.1], "r": [0.0, 19.0, 0.0], "collider": false},
+        {"name": "LeafPileRight", "color": "Amber03", "p": [4.1, 0.17, 0.4], "s": [2.8, 0.34, 2.0], "r": [0.0, -22.0, 0.0], "collider": false},
+        {"name": "BrokenStone", "color": "Stone03", "p": [-5.2, 0.7, 2.6], "s": [1.7, 1.4, 1.7], "r": [0.0, 13.0, -8.0], "collider": true}
+      ]
+    },
+    {
+      "name": "Landmark_Autumn_02_LeafCrownGateway",
+      "biome": "Autumn",
+      "category": "Landmarks",
+      "parts": [
+        {"name": "LeftTrunk", "color": "Brown02", "p": [-4.1, 3.5, 0.0], "s": [1.3, 7.06567, 1.3], "r": [0.0, 0.0, -4.89909], "collider": true},
+        {"name": "RightTrunk", "color": "Brown03", "p": [4.1, 3.5, 0.0], "s": [1.3, 7.06567, 1.3], "r": [0.0, 0.0, 4.89909], "collider": true},
+        {"name": "LeftCrown", "color": "Brown03", "p": [-2.0, 8.0, 0.1], "s": [0.85, 4.16311, 0.85], "r": [5.71059, 0.0, -60.82422], "collider": true},
+        {"name": "RightCrown", "color": "Brown04", "p": [1.8, 8.0, 0.1], "s": [0.85, 4.51661, 0.85], "r": [5.71059, 0.0, 63.32076], "collider": true},
+        {"name": "LeftLeaves", "color": "Rust02", "p": [-4.8, 8.3, 0.2], "s": [4.0, 1.8, 3.7], "r": [0.0, 14.0, -5.0], "collider": false},
+        {"name": "MiddleLeaves", "color": "Amber03", "p": [-0.6, 10.0, 0.2], "s": [4.5, 1.6, 3.8], "r": [0.0, -18.0, 3.0], "collider": false},
+        {"name": "RightLeaves", "color": "Rust04", "p": [4.1, 8.7, 0.2], "s": [3.7, 1.8, 3.7], "r": [0.0, 27.0, 4.0], "collider": false},
+        {"name": "TopLeaves", "color": "Amber05", "p": [-0.2, 10.9, 0.2], "s": [2.5, 0.9, 2.7], "r": [0.0, 9.0, 2.0], "collider": false},
+        {"name": "LeftRoot", "color": "Brown02", "p": [-5.1, 0.25, -0.5], "s": [3.4, 0.5, 0.7], "r": [0.0, 32.0, 0.0], "collider": true},
+        {"name": "RightRoot", "color": "Brown01", "p": [5.0, 0.22, -0.3], "s": [3.1, 0.44, 0.7], "r": [0.0, -28.0, 0.0], "collider": true},
+        {"name": "LeafCarpetLeft", "color": "Amber02", "p": [-3.7, 0.08, -2.2], "s": [2.7, 0.16, 2.0], "r": [0.0, 14.0, 0.0], "collider": false},
+        {"name": "LeafCarpetRight", "color": "Rust03", "p": [3.8, 0.08, -2.2], "s": [2.4, 0.16, 1.9], "r": [0.0, -21.0, 0.0], "collider": false}
+      ]
+    },
+    {
+      "name": "Landmark_Autumn_03_GiantChanterelle",
+      "biome": "Autumn",
+      "category": "Landmarks",
+      "parts": [
+        {"name": "Stem", "color": "Cream02", "p": [-0.5, 3.8, 0.2], "s": [1.8, 7.6, 1.9], "r": [0.0, 0.0, -7.0], "collider": true},
+        {"name": "Undercap", "color": "Rust02", "p": [-0.8, 7.3, 0.2], "s": [9.7, 0.8, 7.3], "r": [0.0, 17.0, -4.0], "collider": true},
+        {"name": "CapCrown", "color": "Amber03", "p": [-0.8, 8.1, 0.2], "s": [9.2, 1.0, 6.9], "r": [0.0, 17.0, -4.0], "collider": true},
+        {"name": "CapCrest", "color": "Amber05", "p": [-1.4, 8.7, 0.4], "s": [5.5, 0.5, 4.7], "r": [0.0, 17.0, -4.0], "collider": true},
+        {"name": "LobeLeft", "color": "Amber04", "p": [-5.1, 7.9, 0.4], "s": [3.1, 0.8, 4.4], "r": [0.0, -7.0, 9.0], "collider": true},
+        {"name": "LobeRight", "color": "Rust03", "p": [3.4, 7.7, -0.3], "s": [3.5, 0.75, 4.1], "r": [0.0, 31.0, -11.0], "collider": true},
+        {"name": "SmallStemA", "color": "Cream01", "p": [4.0, 1.4, 3.2], "s": [0.7, 2.8, 0.7], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "SmallCapA", "color": "Amber03", "p": [4.0, 2.9, 3.2], "s": [3.4, 0.6, 2.8], "r": [0.0, -19.0, 0.0], "collider": true},
+        {"name": "SmallStemB", "color": "Cream02", "p": [-4.5, 1.0, -2.6], "s": [0.55, 2.0, 0.55], "r": [0.0, 0.0, 7.0], "collider": true},
+        {"name": "SmallCapB", "color": "Rust03", "p": [-4.5, 2.15, -2.6], "s": [2.7, 0.55, 2.4], "r": [0.0, 22.0, 0.0], "collider": true},
+        {"name": "StemRidge", "color": "Cream03", "p": [-1.35, 3.0, -0.74], "s": [0.25, 4.4, 0.2], "r": [0.0, 0.0, -7.0], "collider": false},
+        {"name": "LeafBank", "color": "Rust02", "p": [1.9, 0.14, 3.0], "s": [4.2, 0.28, 3.0], "r": [0.0, 17.0, 0.0], "collider": false},
+        {"name": "RockBase", "color": "Stone03", "p": [-2.0, 0.6, 2.7], "s": [2.8, 1.2, 2.3], "r": [0.0, -14.0, 6.0], "collider": true}
+      ]
+    },
+    {
+      "name": "Landmark_Autumn_04_CoveredTrailBridge",
+      "biome": "Autumn",
+      "category": "Landmarks",
+      "parts": [
+        {"name": "Deck", "color": "Brown04", "p": [0.0, 0.14, 0.0], "s": [4.4, 0.28, 10.0], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "Post0", "color": "Brown02", "p": [-2.2, 3.0, -3.6], "s": [0.5, 6.0, 0.5], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "Post1", "color": "Brown02", "p": [2.2, 3.0, -3.6], "s": [0.5, 6.0, 0.5], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "Post2", "color": "Brown02", "p": [-2.2, 3.0, 3.6], "s": [0.5, 6.0, 0.5], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "Post3", "color": "Brown02", "p": [2.2, 3.0, 3.6], "s": [0.5, 6.0, 0.5], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "RoofLeft", "color": "Brown03", "p": [-1.3, 6.35, 0.0], "s": [3.0, 0.35, 9.2], "r": [0.0, 0.0, -13.0], "collider": true},
+        {"name": "RoofRight", "color": "Brown04", "p": [1.3, 6.35, 0.0], "s": [3.0, 0.35, 9.2], "r": [0.0, 0.0, 13.0], "collider": true},
+        {"name": "Ridge", "color": "Brown02", "p": [0.0, 6.75, 0.0], "s": [0.45, 0.45, 9.5], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "RailLeft", "color": "Brown02", "p": [-2.2, 1.2, 0.0], "s": [0.25, 0.25, 8.4], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "RailRight", "color": "Brown02", "p": [2.2, 1.2, 0.0], "s": [0.25, 0.25, 8.4], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "RoofLeaves", "color": "Amber03", "p": [-1.4, 6.65, 1.6], "s": [2.5, 0.16, 3.1], "r": [0.0, 0.0, -13.0], "collider": false},
+        {"name": "Waystone", "color": "Stone03", "p": [4.2, 3.7, 3.0], "s": [1.8, 7.4, 2.1], "r": [0.0, 11.0, -5.0], "collider": true},
+        {"name": "WaystoneCrown", "color": "Rust03", "p": [4.2, 7.45, 3.0], "s": [2.1, 0.3, 2.4], "r": [0.0, 11.0, -5.0], "collider": false},
+        {"name": "LeafBank", "color": "Amber02", "p": [-3.5, 0.15, -3.6], "s": [1.7, 0.3, 2.8], "r": [0.0, 16.0, 0.0], "collider": false}
+      ]
+    },
+    {
+      "name": "Landmark_Winter_01_FrozenWaterfall",
+      "biome": "Winter",
+      "category": "Landmarks",
+      "parts": [
+        {"name": "LeftCliff", "color": "Stone02", "p": [-4.7, 4.5, 1.8], "s": [2.6, 9.0, 5.5], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "RightCliff", "color": "Stone03", "p": [4.4, 5.4, 1.8], "s": [2.8, 10.8, 5.5], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "RearWall", "color": "Stone02", "p": [0.0, 4.2, 4.2], "s": [8.0, 8.4, 1.1], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "UpperShelf", "color": "Stone03", "p": [0.5, 10.5, 2.3], "s": [10.2, 0.85, 4.2], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "FrozenSheet", "color": "Ice02", "p": [1.6, 5.3, 2.6], "s": [3.6, 9.8, 0.65], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "FrozenRidge", "color": "Ice03", "p": [2.5, 5.0, 2.14], "s": [0.65, 9.6, 0.6], "r": [0.0, 0.0, 3.0], "collider": true},
+        {"name": "FrozenSpur", "color": "Ice01", "p": [0.0, 4.7, 2.3], "s": [0.8, 8.7, 0.8], "r": [0.0, 0.0, -4.0], "collider": true},
+        {"name": "Pool", "color": "Ice01", "p": [1.3, 0.14, -0.4], "s": [7.5, 0.28, 5.5], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "PoolSheen", "color": "Ice03", "p": [1.8, 0.29, -1.0], "s": [4.6, 0.06, 2.6], "r": [0.0, 14.0, 0.0], "collider": false},
+        {"name": "SnowLeft", "color": "Snow03", "p": [-4.7, 9.14, 1.8], "s": [2.8, 0.23, 5.7], "r": [0.0, 0.0, 0.0], "collider": false},
+        {"name": "SnowRight", "color": "Snow03", "p": [4.4, 10.94, 1.8], "s": [3.0, 0.23, 5.7], "r": [0.0, 0.0, 0.0], "collider": false},
+        {"name": "ShelfSnow", "color": "Snow03", "p": [0.5, 11.07, 2.3], "s": [10.4, 0.23, 4.4], "r": [0.0, 0.0, 0.0], "collider": false},
+        {"name": "SnowBank", "color": "Snow02", "p": [-4.7, 0.5, -2.1], "s": [3.4, 1.0, 3.1], "r": [0.0, -16.0, 4.0], "collider": true},
+        {"name": "IceShard", "color": "Ice02", "p": [4.2, 1.8, -2.5], "s": [0.7, 3.4, 0.8], "r": [0.0, 18.0, -12.0], "collider": true}
+      ]
+    },
+    {
+      "name": "Landmark_Winter_02_GlacialArch",
+      "biome": "Winter",
+      "category": "Landmarks",
+      "parts": [
+        {"name": "LeftPillar", "color": "Ice01", "p": [-4.2, 4.1, 0.0], "s": [2.1, 8.2, 2.8], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "RightPillar", "color": "Ice02", "p": [4.2, 4.1, 0.0], "s": [2.1, 8.2, 2.8], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "Lintel", "color": "Ice02", "p": [0.0, 8.2, 0.0], "s": [10.8, 1.2, 3.3], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "CrownShard", "color": "Ice03", "p": [-2.1, 10.1, 0.2], "s": [1.5, 3.1, 1.8], "r": [0.0, 17.0, -9.0], "collider": true},
+        {"name": "SideShard", "color": "Ice02", "p": [5.3, 5.6, 0.5], "s": [1.1, 5.3, 1.6], "r": [0.0, -14.0, -7.0], "collider": true},
+        {"name": "LeftFoot", "color": "Stone02", "p": [-4.5, 0.6, 0.7], "s": [3.1, 1.2, 3.5], "r": [0.0, 15.0, 0.0], "collider": true},
+        {"name": "RightFoot", "color": "Stone03", "p": [4.5, 0.6, 0.7], "s": [3.1, 1.2, 3.5], "r": [0.0, -12.0, 0.0], "collider": true},
+        {"name": "LeftSnow", "color": "Snow03", "p": [-4.2, 8.34, 0.0], "s": [2.2, 0.23, 2.9], "r": [0.0, 0.0, 0.0], "collider": false},
+        {"name": "LintelSnow", "color": "Snow03", "p": [0.3, 8.94, 0.0], "s": [10.4, 0.23, 3.35], "r": [0.0, 0.0, 0.0], "collider": false},
+        {"name": "LongIcicle", "color": "Ice03", "p": [-2.7, 6.8, -0.7], "s": [0.35, 1.65, 0.4], "r": [0.0, 0.0, 0.0], "collider": false},
+        {"name": "ShortIcicle", "color": "Ice03", "p": [2.7, 7.05, -0.7], "s": [0.3, 1.15, 0.35], "r": [0.0, 0.0, 0.0], "collider": false},
+        {"name": "SnowDrift", "color": "Snow02", "p": [-5.2, 0.55, -1.2], "s": [3.0, 1.1, 2.7], "r": [0.0, 14.0, 6.0], "collider": true},
+        {"name": "IceScatter", "color": "Ice02", "p": [5.7, 0.3, -1.4], "s": [1.4, 0.6, 1.3], "r": [0.0, -23.0, 9.0], "collider": true}
+      ]
+    },
+    {
+      "name": "Landmark_Winter_03_SnowboundElder",
+      "biome": "Winter",
+      "category": "Landmarks",
+      "parts": [
+        {"name": "Trunk", "color": "Brown01", "p": [0.075, 3.75, 0.05], "s": [1.8, 7.54217, 1.8], "r": [0.7639, 0.0, -1.14566], "collider": true},
+        {"name": "TopTrunk", "color": "Brown02", "p": [-0.175, 10.3, 0.1], "s": [1.1, 6.67193, 1.1], "r": [0.0, 0.0, 5.62463], "collider": true},
+        {"name": "RootLeft", "color": "Brown01", "p": [-2.65, 0.3, -1.1], "s": [0.8, 5.22941, 0.8], "r": [-90.0, 0.0, 64.91641], "collider": true},
+        {"name": "RootRight", "color": "Brown02", "p": [2.45, 0.3, -0.9], "s": [0.7, 4.70154, 0.7], "r": [-90.0, 0.0, -67.28559], "collider": true},
+        {"name": "BoughLeft", "color": "Brown02", "p": [-2.35, 7.1, 0.05], "s": [0.8, 5.41215, 0.8], "r": [2.60256, 0.0, 65.79879], "collider": true},
+        {"name": "TwigLeft", "color": "Brown03", "p": [-5.2, 9.6, 0.1], "s": [0.35, 2.95204, 0.35], "r": [0.0, 0.0, 15.9454], "collider": true},
+        {"name": "BoughRight", "color": "Brown02", "p": [2.4, 8.5, -0.1], "s": [0.7, 5.15468, 0.7], "r": [-10.30485, 0.0, -64.07553], "collider": true},
+        {"name": "TwigRight", "color": "Brown03", "p": [5.15, 10.9, -0.3], "s": [0.32, 2.79136, 0.32], "r": [0.0, 0.0, -19.09349], "collider": true},
+        {"name": "BoughBack", "color": "Brown02", "p": [0.65, 9.9, 1.8], "s": [0.6, 4.29323, 0.6], "r": [57.09476, 0.0, -17.79726], "collider": true},
+        {"name": "SnowLeft", "color": "Snow03", "p": [-2.7, 7.65, 0.1], "s": [4.0, 0.28, 0.95], "r": [0.0, 0.0, -24.0], "collider": false},
+        {"name": "SnowRight", "color": "Snow03", "p": [2.7, 9.1, -0.15], "s": [3.7, 0.25, 0.85], "r": [0.0, 0.0, 25.0], "collider": false},
+        {"name": "SnowTop", "color": "Snow03", "p": [-0.5, 13.7, 0.1], "s": [1.2, 0.3, 1.2], "r": [0.0, 0.0, 0.0], "collider": false},
+        {"name": "SnowRootLeft", "color": "Snow02", "p": [-2.6, 0.62, -1.1], "s": [4.8, 0.3, 1.1], "r": [0.0, -24.0, 0.0], "collider": false},
+        {"name": "SnowRootRight", "color": "Snow03", "p": [2.5, 0.57, -0.9], "s": [4.6, 0.25, 1.0], "r": [0.0, 22.0, 0.0], "collider": false},
+        {"name": "SnowBank", "color": "Snow02", "p": [0.0, 0.25, 2.5], "s": [4.2, 0.5, 3.2], "r": [0.0, 17.0, 0.0], "collider": true},
+        {"name": "Waystone", "color": "Stone02", "p": [-4.8, 1.2, 2.8], "s": [1.4, 2.4, 1.1], "r": [0.0, -14.0, 5.0], "collider": true},
+        {"name": "WaystoneSnow", "color": "Snow03", "p": [-4.8, 2.5, 2.8], "s": [1.5, 0.23, 1.2], "r": [0.0, -14.0, 5.0], "collider": false}
+      ]
+    },
+    {
+      "name": "Landmark_Winter_04_IceObservatory",
+      "biome": "Winter",
+      "category": "Landmarks",
+      "parts": [
+        {"name": "Leg0", "color": "Ice01", "p": [-3.4, 4.0, -3.4], "s": [1.0, 8.0, 1.0], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "Leg1", "color": "Ice01", "p": [3.4, 4.0, -3.4], "s": [1.0, 8.0, 1.0], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "Leg2", "color": "Ice01", "p": [-3.4, 4.0, 3.4], "s": [1.0, 8.0, 1.0], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "Leg3", "color": "Ice01", "p": [3.4, 4.0, 3.4], "s": [1.0, 8.0, 1.0], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "RoofFront", "color": "Ice02", "p": [0.0, 8.1, -3.4], "s": [8.0, 0.7, 1.3], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "RoofBack", "color": "Ice02", "p": [0.0, 8.1, 3.4], "s": [8.0, 0.7, 1.3], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "RoofLeft", "color": "Ice03", "p": [-3.4, 8.1, 0.0], "s": [1.3, 0.7, 5.5], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "RoofRight", "color": "Ice03", "p": [3.4, 8.1, 0.0], "s": [1.3, 0.7, 5.5], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "Pedestal", "color": "Stone03", "p": [0.0, 1.2, 2.8], "s": [2.7, 2.4, 2.0], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "StarDiamond", "color": "Ice03", "p": [0.0, 3.6, 2.8], "s": [1.65, 2.4, 1.65], "r": [0.0, 45.0, 0.0], "collider": false},
+        {"name": "CrownSpire", "color": "Ice02", "p": [-3.4, 10.3, 3.4], "s": [1.1, 3.7, 1.1], "r": [0.0, 16.0, -5.0], "collider": true},
+        {"name": "SpireTop", "color": "Ice03", "p": [-3.6, 12.3, 3.4], "s": [0.65, 0.9, 0.65], "r": [0.0, 16.0, -5.0], "collider": true},
+        {"name": "SnowFront", "color": "Snow03", "p": [0.0, 8.59, -3.4], "s": [8.1, 0.23, 1.4], "r": [0.0, 0.0, 0.0], "collider": false},
+        {"name": "SnowBack", "color": "Snow03", "p": [0.0, 8.59, 3.4], "s": [8.1, 0.23, 1.4], "r": [0.0, 0.0, 0.0], "collider": false},
+        {"name": "SnowLeft", "color": "Snow03", "p": [-3.4, 8.59, 0.0], "s": [1.4, 0.23, 5.5], "r": [0.0, 0.0, 0.0], "collider": false},
+        {"name": "SnowRight", "color": "Snow03", "p": [3.4, 8.59, 0.0], "s": [1.4, 0.23, 5.5], "r": [0.0, 0.0, 0.0], "collider": false},
+        {"name": "SnowDriftLeft", "color": "Snow02", "p": [-4.3, 0.55, -2.3], "s": [2.7, 1.1, 3.2], "r": [0.0, 12.0, 3.0], "collider": true},
+        {"name": "SnowDriftBack", "color": "Snow03", "p": [2.4, 0.45, 4.3], "s": [3.0, 0.9, 2.6], "r": [0.0, -14.0, 2.0], "collider": true}
+      ]
+    },
+    {
+      "name": "Landmark_Volcanic_01_LavafallChasm",
+      "biome": "Volcanic",
+      "category": "Landmarks",
+      "parts": [
+        {"name": "LeftBasalt", "color": "Basalt01", "p": [-4.5, 5.1, 2.0], "s": [3.0, 10.2, 4.8], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "RightBasalt", "color": "Basalt02", "p": [4.6, 6.1, 2.0], "s": [2.7, 12.2, 4.8], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "RearBasalt", "color": "Basalt01", "p": [0.0, 4.6, 4.0], "s": [8.0, 9.2, 1.4], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "Overhang", "color": "Basalt02", "p": [0.6, 10.4, 2.4], "s": [9.3, 1.1, 3.6], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "LavaFall", "color": "Lava02", "p": [1.4, 5.4, 2.9], "s": [2.6, 10.3, 0.35], "r": [0.0, 0.0, 0.0], "collider": false},
+        {"name": "LavaHotCore", "color": "Lava03", "p": [1.65, 5.3, 2.66], "s": [0.5, 9.8, 0.13], "r": [0.0, 0.0, 0.0], "collider": false},
+        {"name": "LavaLip", "color": "Lava01", "p": [1.4, 10.7, 2.3], "s": [2.8, 0.22, 1.8], "r": [0.0, 0.0, 0.0], "collider": false},
+        {"name": "LavaPool", "color": "Lava01", "p": [1.2, 0.12, -0.2], "s": [7.1, 0.24, 5.8], "r": [0.0, 0.0, 0.0], "collider": false},
+        {"name": "PoolCore", "color": "Lava02", "p": [1.2, 0.25, -0.6], "s": [4.6, 0.07, 3.8], "r": [0.0, 0.0, 0.0], "collider": false},
+        {"name": "DarkIsland", "color": "Basalt02", "p": [0.1, 0.5, -1.4], "s": [2.0, 1.0, 1.7], "r": [0.0, 23.0, 5.0], "collider": true},
+        {"name": "LeftCrag", "color": "Basalt03", "p": [-5.9, 1.5, -0.8], "s": [2.0, 3.0, 2.8], "r": [0.0, -14.0, 6.0], "collider": true},
+        {"name": "RightCrag", "color": "Basalt01", "p": [5.6, 1.0, -1.0], "s": [2.2, 2.0, 2.5], "r": [0.0, 18.0, -5.0], "collider": true},
+        {"name": "UpperTooth", "color": "Basalt01", "p": [-4.4, 11.3, 2.2], "s": [1.5, 2.4, 1.8], "r": [0.0, 9.0, 7.0], "collider": true},
+        {"name": "LavaVein", "color": "Lava01", "p": [-4.5, 4.4, -0.46], "s": [0.18, 4.3, 0.08], "r": [0.0, 0.0, 0.0], "collider": false}
+      ]
+    },
+    {
+      "name": "Landmark_Volcanic_02_AncientForge",
+      "biome": "Volcanic",
+      "category": "Landmarks",
+      "parts": [
+        {"name": "LeftPillar", "color": "Basalt02", "p": [-3.5, 4.2, 0.0], "s": [1.3, 8.4, 1.8], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "RightPillar", "color": "Basalt01", "p": [3.5, 4.2, 0.0], "s": [1.3, 8.4, 1.8], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "Lintel", "color": "Basalt03", "p": [0.0, 8.5, 0.0], "s": [8.8, 1.1, 2.4], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "Crown", "color": "Basalt01", "p": [-0.7, 9.5, 0.0], "s": [4.9, 0.9, 2.1], "r": [0.0, 0.0, -4.0], "collider": true},
+        {"name": "Furnace", "color": "Basalt01", "p": [-3.5, 3.5, 3.3], "s": [2.8, 7.0, 2.8], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "FurnaceMouth", "color": "Lava02", "p": [-3.5, 2.9, 1.85], "s": [1.5, 2.5, 0.12], "r": [0.0, 0.0, 0.0], "collider": false},
+        {"name": "FurnaceSill", "color": "Basalt03", "p": [-3.5, 1.65, 1.65], "s": [2.0, 0.3, 0.6], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "Chimney", "color": "Basalt02", "p": [-3.5, 8.1, 3.3], "s": [1.4, 3.0, 1.4], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "AnvilFoot", "color": "Basalt02", "p": [0.8, 0.6, 2.1], "s": [2.0, 1.2, 1.7], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "AnvilWaist", "color": "Basalt01", "p": [0.8, 1.45, 2.1], "s": [1.3, 0.5, 1.2], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "AnvilTop", "color": "Basalt03", "p": [0.9, 1.9, 2.1], "s": [3.3, 0.4, 1.6], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "AnvilHorn", "color": "Basalt02", "p": [2.5, 1.9, 2.1], "s": [1.0, 0.28, 0.7], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "EmberChannel", "color": "Lava01", "p": [-1.7, 0.1, 3.2], "s": [1.1, 0.2, 3.3], "r": [0.0, 0.0, 0.0], "collider": false},
+        {"name": "Emblem", "color": "Lava03", "p": [0.0, 8.5, -1.24], "s": [0.8, 0.65, 0.12], "r": [0.0, 0.0, 45.0], "collider": false},
+        {"name": "BrokenBlock", "color": "Basalt02", "p": [5.1, 0.7, 1.9], "s": [1.8, 1.4, 2.0], "r": [0.0, 17.0, 12.0], "collider": true}
+      ]
+    },
+    {
+      "name": "Landmark_Volcanic_03_BasaltCrown",
+      "biome": "Volcanic",
+      "category": "Landmarks",
+      "parts": [
+        {"name": "SpireLF", "color": "Basalt01", "p": [-5.0, 4.0, -2.0], "s": [1.7, 8.0, 2.0], "r": [0.0, 11.0, -5.0], "collider": true},
+        {"name": "SpireLB", "color": "Basalt02", "p": [-4.2, 5.8, 3.0], "s": [2.0, 11.6, 1.8], "r": [0.0, -13.0, -4.0], "collider": true},
+        {"name": "SpireBack", "color": "Basalt01", "p": [0.0, 6.3, 5.0], "s": [2.3, 12.6, 2.1], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "SpireRB", "color": "Basalt03", "p": [4.4, 5.0, 3.1], "s": [1.9, 10.0, 2.0], "r": [0.0, 17.0, 5.0], "collider": true},
+        {"name": "SpireRF", "color": "Basalt02", "p": [5.0, 3.4, -2.1], "s": [1.7, 6.8, 2.0], "r": [0.0, -9.0, 7.0], "collider": true},
+        {"name": "ShoulderLeft", "color": "Basalt01", "p": [-2.4, 2.3, 4.4], "s": [3.4, 4.6, 2.7], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "ShoulderRight", "color": "Basalt02", "p": [2.4, 1.9, 4.4], "s": [3.3, 3.8, 2.8], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "Pedestal", "color": "Basalt02", "p": [0.0, 0.7, 1.7], "s": [2.4, 1.4, 2.4], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "HeartCrystal", "color": "Lava01", "p": [0.0, 3.5, 1.7], "s": [1.4, 4.4, 1.4], "r": [0.0, 38.0, 0.0], "collider": true},
+        {"name": "CrystalCrest", "color": "Lava03", "p": [0.0, 5.8, 1.7], "s": [0.85, 0.8, 0.85], "r": [0.0, 38.0, 0.0], "collider": false},
+        {"name": "ShardLeft", "color": "Lava02", "p": [-1.3, 1.5, 1.7], "s": [0.6, 2.4, 0.7], "r": [0.0, -18.0, 14.0], "collider": true},
+        {"name": "ShardRight", "color": "Lava01", "p": [1.5, 1.2, 1.7], "s": [0.65, 1.8, 0.65], "r": [0.0, 17.0, -15.0], "collider": true},
+        {"name": "LavaFootLeft", "color": "Lava01", "p": [-4.8, 0.1, -1.1], "s": [1.2, 0.2, 2.7], "r": [0.0, 12.0, 0.0], "collider": false},
+        {"name": "LavaFootRight", "color": "Lava02", "p": [4.8, 0.1, -1.1], "s": [0.9, 0.2, 2.7], "r": [0.0, -12.0, 0.0], "collider": false}
+      ]
+    },
+    {
+      "name": "Landmark_Volcanic_04_CrackedTempleGate",
+      "biome": "Volcanic",
+      "category": "Landmarks",
+      "parts": [
+        {"name": "LeftFoot", "color": "Basalt02", "p": [-3.8, 0.5, 0.0], "s": [2.4, 1.0, 2.5], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "RightFoot", "color": "Basalt02", "p": [3.8, 0.5, 0.0], "s": [2.4, 1.0, 2.5], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "LeftColumn", "color": "Basalt01", "p": [-3.8, 4.2, 0.0], "s": [1.5, 7.4, 1.7], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "RightColumn", "color": "Basalt03", "p": [3.8, 4.2, 0.0], "s": [1.5, 7.4, 1.7], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "LintelLeft", "color": "Basalt02", "p": [-2.0, 8.5, 0.0], "s": [5.0, 1.2, 2.3], "r": [0.0, 0.0, -3.0], "collider": true},
+        {"name": "LintelRight", "color": "Basalt01", "p": [2.5, 8.3, 0.0], "s": [3.7, 1.1, 2.3], "r": [0.0, 0.0, 5.0], "collider": true},
+        {"name": "BrokenCrown", "color": "Basalt01", "p": [-2.0, 9.5, 0.1], "s": [3.0, 1.3, 1.8], "r": [0.0, 0.0, -5.0], "collider": true},
+        {"name": "Altar", "color": "Basalt01", "p": [0.0, 1.0, 3.0], "s": [3.0, 2.0, 2.0], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "AltarCrown", "color": "Basalt03", "p": [0.0, 2.2, 3.0], "s": [4.1, 0.4, 2.8], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "HotRelic", "color": "Lava02", "p": [0.0, 3.2, 3.0], "s": [1.0, 1.6, 1.0], "r": [0.0, 45.0, 0.0], "collider": false},
+        {"name": "LeftVein", "color": "Lava01", "p": [-3.8, 4.1, -0.9], "s": [0.17, 4.4, 0.1], "r": [0.0, 0.0, 0.0], "collider": false},
+        {"name": "RightVein", "color": "Lava02", "p": [3.8, 4.1, -0.9], "s": [0.18, 3.8, 0.1], "r": [0.0, 0.0, 0.0], "collider": false},
+        {"name": "FallenColumn", "color": "Basalt02", "p": [-5.5, 0.65, 2.8], "s": [1.6, 1.3, 3.0], "r": [0.0, 24.0, 6.0], "collider": true},
+        {"name": "Rubble", "color": "Basalt03", "p": [5.6, 0.5, 2.1], "s": [2.0, 1.0, 2.1], "r": [0.0, -16.0, -7.0], "collider": true},
+        {"name": "AshPatch", "color": "Basalt03", "p": [-4.6, 0.06, -2.2], "s": [2.5, 0.12, 2.2], "r": [0.0, 17.0, 0.0], "collider": false}
+      ]
+    },
+    {
+      "name": "Prop_Universal_01_WoodBridge",
+      "biome": "Universal",
+      "category": "Props",
+      "parts": [
+        {"name": "Deck", "color": "Brown04", "p": [0.0, 0.14, 0.0], "s": [3.6, 0.28, 8.0], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "Post0", "color": "Brown02", "p": [-1.92, 0.7, -3.6], "s": [0.24, 1.4, 0.24], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "Post1", "color": "Brown02", "p": [1.92, 0.7, -3.6], "s": [0.24, 1.4, 0.24], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "Post2", "color": "Brown02", "p": [-1.92, 0.7, 3.6], "s": [0.24, 1.4, 0.24], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "Post3", "color": "Brown02", "p": [1.92, 0.7, 3.6], "s": [0.24, 1.4, 0.24], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "LeftRail", "color": "Brown03", "p": [-1.92, 1.1, 0.0], "s": [0.18, 0.2, 7.6], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "RightRail", "color": "Brown03", "p": [1.92, 1.1, 0.0], "s": [0.18, 0.2, 7.6], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "LeftToeRail", "color": "Brown02", "p": [-1.92, 0.35, 0.0], "s": [0.16, 0.18, 7.6], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "RightToeRail", "color": "Brown02", "p": [1.92, 0.35, 0.0], "s": [0.16, 0.18, 7.6], "r": [0.0, 0.0, 0.0], "collider": true}
+      ]
+    },
+    {
+      "name": "Prop_Universal_02_ShortStairs",
+      "biome": "Universal",
+      "category": "Props",
+      "parts": [
+        {"name": "Step1", "color": "Stone04", "p": [0.0, 0.125, 0.0], "s": [3.6, 0.25, 0.52], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "Step2", "color": "Stone03", "p": [0.0, 0.25, 0.5], "s": [3.6, 0.5, 0.52], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "Step3", "color": "Stone04", "p": [0.0, 0.375, 1.0], "s": [3.6, 0.75, 0.52], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "Step4", "color": "Stone03", "p": [0.0, 0.5, 1.5], "s": [3.6, 1.0, 0.52], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "Step5", "color": "Stone04", "p": [0.0, 0.625, 2.0], "s": [3.6, 1.25, 0.52], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "Step6", "color": "Stone03", "p": [0.0, 0.75, 2.5], "s": [3.6, 1.5, 0.52], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "LeftNewel", "color": "Stone02", "p": [-2.0, 0.8, 2.55], "s": [0.4, 1.6, 0.5], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "RightNewel", "color": "Stone02", "p": [2.0, 0.8, 2.55], "s": [0.4, 1.6, 0.5], "r": [0.0, 0.0, 0.0], "collider": true}
+      ]
+    },
+    {
+      "name": "Prop_Universal_03_TimberFence",
+      "biome": "Universal",
+      "category": "Props",
+      "parts": [
+        {"name": "LeftPost", "color": "Brown02", "p": [-1.9, 0.8, 0.0], "s": [0.3, 1.6, 0.3], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "RightPost", "color": "Brown03", "p": [1.9, 0.8, 0.0], "s": [0.3, 1.6, 0.3], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "LowerRail", "color": "Brown03", "p": [0.0, 0.45, 0.0], "s": [4.0, 0.22, 0.18], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "UpperRail", "color": "Brown04", "p": [0.0, 1.12, 0.0], "s": [4.0, 0.24, 0.18], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "LeftCap", "color": "Brown04", "p": [-1.9, 1.64, 0.0], "s": [0.4, 0.15, 0.4], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "RightCap", "color": "Brown04", "p": [1.9, 1.64, 0.0], "s": [0.4, 0.15, 0.4], "r": [0.0, 0.0, 0.0], "collider": true}
+      ]
+    },
+    {
+      "name": "Prop_Universal_04_TrailSignpost",
+      "biome": "Universal",
+      "category": "Props",
+      "parts": [
+        {"name": "Post", "color": "Brown02", "p": [0.0, 1.6, 0.0], "s": [0.22, 3.2, 0.22], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "UpperBoard", "color": "Brown04", "p": [0.5, 2.75, 0.0], "s": [2.3, 0.45, 0.18], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "LowerBoard", "color": "Brown03", "p": [-0.4, 2.12, 0.0], "s": [1.8, 0.4, 0.2], "r": [0.0, 0.0, -5.0], "collider": true},
+        {"name": "UpperTip", "color": "Brown04", "p": [1.68, 2.75, 0.0], "s": [0.34, 0.34, 0.18], "r": [0.0, 0.0, 45.0], "collider": true},
+        {"name": "LowerTip", "color": "Brown03", "p": [-1.35, 2.2, 0.0], "s": [0.29, 0.29, 0.2], "r": [0.0, 0.0, 40.0], "collider": true},
+        {"name": "NailA", "color": "Stone02", "p": [0.05, 2.75, -0.12], "s": [0.065, 0.065, 0.05], "r": [0.0, 0.0, 0.0], "collider": false},
+        {"name": "NailB", "color": "Stone02", "p": [0.02, 2.12, -0.13], "s": [0.065, 0.065, 0.05], "r": [0.0, 0.0, 0.0], "collider": false}
+      ]
+    },
+    {
+      "name": "Prop_Universal_05_ClosedTreasureChest",
+      "biome": "Universal",
+      "category": "Props",
+      "parts": [
+        {"name": "Body", "color": "Brown02", "p": [0.0, 0.45, 0.0], "s": [1.8, 0.9, 1.15], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "Lid", "color": "Brown04", "p": [0.0, 1.0, 0.0], "s": [1.85, 0.3, 1.2], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "LeftBand", "color": "Gold01", "p": [-0.62, 0.6, 0.0], "s": [0.12, 1.2, 1.22], "r": [0.0, 0.0, 0.0], "collider": false},
+        {"name": "RightBand", "color": "Gold02", "p": [0.62, 0.6, 0.0], "s": [0.12, 1.2, 1.22], "r": [0.0, 0.0, 0.0], "collider": false},
+        {"name": "Latch", "color": "Gold03", "p": [0.0, 0.85, -0.63], "s": [0.25, 0.4, 0.1], "r": [0.0, 0.0, 0.0], "collider": false},
+        {"name": "LowerTrim", "color": "Brown01", "p": [0.0, 0.12, 0.0], "s": [1.9, 0.15, 1.25], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "HingeA", "color": "Basalt02", "p": [-0.6, 0.9, 0.64], "s": [0.25, 0.14, 0.1], "r": [0.0, 0.0, 0.0], "collider": false},
+        {"name": "HingeB", "color": "Basalt02", "p": [0.6, 0.9, 0.64], "s": [0.25, 0.14, 0.1], "r": [0.0, 0.0, 0.0], "collider": false}
+      ]
+    },
+    {
+      "name": "Prop_Universal_06_StoneAltar",
+      "biome": "Universal",
+      "category": "Props",
+      "parts": [
+        {"name": "Base", "color": "Stone02", "p": [0.0, 0.17, 0.0], "s": [3.5, 0.34, 2.8], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "Pedestal", "color": "Stone03", "p": [0.0, 0.95, 0.0], "s": [2.4, 1.25, 1.8], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "Table", "color": "Stone04", "p": [0.0, 1.75, 0.0], "s": [3.8, 0.35, 3.0], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "Inset", "color": "Purple01", "p": [0.0, 1.95, 0.0], "s": [1.4, 0.08, 1.1], "r": [0.0, 0.0, 0.0], "collider": false},
+        {"name": "Offering", "color": "Purple03", "p": [0.0, 2.3, 0.0], "s": [0.5, 0.65, 0.5], "r": [0.0, 30.0, 0.0], "collider": false}
+      ]
+    },
+    {
+      "name": "Prop_Universal_07_PortalGate",
+      "biome": "Universal",
+      "category": "Props",
+      "parts": [
+        {"name": "LeftFoot", "color": "Stone02", "p": [-3.1, 0.3, 0.0], "s": [1.7, 0.6, 1.8], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "RightFoot", "color": "Stone02", "p": [3.1, 0.3, 0.0], "s": [1.7, 0.6, 1.8], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "LeftPillar", "color": "Stone03", "p": [-3.1, 3.0, 0.0], "s": [1.2, 5.4, 1.3], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "RightPillar", "color": "Stone03", "p": [3.1, 3.0, 0.0], "s": [1.2, 5.4, 1.3], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "Header", "color": "Stone04", "p": [0.0, 6.0, 0.0], "s": [7.8, 1.0, 1.6], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "Crown", "color": "Stone02", "p": [0.0, 6.85, 0.0], "s": [2.6, 0.7, 1.7], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "RuneLeft", "color": "Blue02", "p": [-2.46, 3.2, -0.1], "s": [0.12, 3.5, 0.35], "r": [0.0, 0.0, 0.0], "collider": false},
+        {"name": "RuneRight", "color": "Blue03", "p": [2.46, 3.2, -0.1], "s": [0.12, 3.5, 0.35], "r": [0.0, 0.0, 0.0], "collider": false},
+        {"name": "RuneTop", "color": "Blue03", "p": [0.0, 5.45, -0.1], "s": [4.9, 0.12, 0.35], "r": [0.0, 0.0, 0.0], "collider": false},
+        {"name": "Gem", "color": "Purple03", "p": [0.0, 6.85, -0.91], "s": [0.65, 0.65, 0.15], "r": [0.0, 0.0, 45.0], "collider": false}
+      ]
+    },
+    {
+      "name": "Prop_Universal_08_LanternPost",
+      "biome": "Universal",
+      "category": "Props",
+      "parts": [
+        {"name": "Post", "color": "Brown02", "p": [0.0, 1.7, 0.0], "s": [0.24, 3.4, 0.24], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "Arm", "color": "Brown03", "p": [0.55, 3.3, 0.0], "s": [1.3, 0.2, 0.2], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "Hanger", "color": "Basalt02", "p": [1.1, 3.0, 0.0], "s": [0.1, 0.5, 0.1], "r": [0.0, 0.0, 0.0], "collider": false},
+        {"name": "LanternBase", "color": "Basalt02", "p": [1.1, 2.33, 0.0], "s": [0.7, 0.15, 0.7], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "LanternTop", "color": "Basalt02", "p": [1.1, 2.95, 0.0], "s": [0.78, 0.16, 0.78], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "WarmCore", "color": "Gold03", "p": [1.1, 2.63, 0.0], "s": [0.43, 0.43, 0.43], "r": [0.0, 0.0, 0.0], "collider": false},
+        {"name": "BarLeft", "color": "Basalt02", "p": [0.8, 2.64, 0.0], "s": [0.08, 0.5, 0.65], "r": [0.0, 0.0, 0.0], "collider": false},
+        {"name": "BarRight", "color": "Basalt02", "p": [1.4, 2.64, 0.0], "s": [0.08, 0.5, 0.65], "r": [0.0, 0.0, 0.0], "collider": false}
+      ]
+    },
+    {
+      "name": "Prop_Universal_09_Campfire",
+      "biome": "Universal",
+      "category": "Props",
+      "parts": [
+        {"name": "LogA", "color": "Brown01", "p": [0.0, 0.15, 0.0], "s": [2.0, 0.3, 0.35], "r": [0.0, 28.0, 0.0], "collider": false},
+        {"name": "LogB", "color": "Brown02", "p": [0.0, 0.2, 0.0], "s": [1.9, 0.3, 0.35], "r": [0.0, -32.0, 0.0], "collider": false},
+        {"name": "Coals", "color": "Basalt01", "p": [0.0, 0.14, 0.0], "s": [1.1, 0.28, 1.0], "r": [0.0, 0.0, 0.0], "collider": false},
+        {"name": "FlameCore", "color": "Lava03", "p": [0.0, 0.65, 0.0], "s": [0.45, 0.9, 0.45], "r": [0.0, 22.0, 0.0], "collider": false},
+        {"name": "FlameLeft", "color": "Lava02", "p": [-0.35, 0.5, 0.05], "s": [0.35, 0.65, 0.4], "r": [0.0, 8.0, -12.0], "collider": false},
+        {"name": "FlameRight", "color": "Lava01", "p": [0.35, 0.5, -0.1], "s": [0.35, 0.7, 0.35], "r": [0.0, -12.0, 14.0], "collider": false},
+        {"name": "FireRing0", "color": "Stone03", "p": [-0.9, 0.15, 0.0], "s": [0.38, 0.3, 0.45], "r": [0.0, 0.0, 0.0], "collider": false},
+        {"name": "FireRing1", "color": "Stone03", "p": [0.9, 0.15, 0.0], "s": [0.38, 0.3, 0.45], "r": [0.0, 0.0, 0.0], "collider": false},
+        {"name": "FireRing2", "color": "Stone03", "p": [0.0, 0.15, -0.8], "s": [0.38, 0.3, 0.45], "r": [0.0, 90.0, 0.0], "collider": false},
+        {"name": "FireRing3", "color": "Stone03", "p": [0.0, 0.15, 0.8], "s": [0.38, 0.3, 0.45], "r": [0.0, 90.0, 0.0], "collider": false}
+      ]
+    },
+    {
+      "name": "Prop_Universal_10_BrokenColumn",
+      "biome": "Universal",
+      "category": "Props",
+      "parts": [
+        {"name": "Foot", "color": "Stone02", "p": [0.0, 0.2, 0.0], "s": [1.7, 0.4, 1.7], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "Shaft", "color": "Stone03", "p": [0.0, 1.65, 0.0], "s": [1.1, 2.5, 1.1], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "BrokenTop", "color": "Stone04", "p": [0.05, 2.98, 0.0], "s": [1.05, 0.3, 1.1], "r": [0.0, 0.0, 8.0], "collider": true},
+        {"name": "FallenDrum", "color": "Stone03", "p": [1.6, 0.5, 0.4], "s": [1.2, 1.0, 1.1], "r": [0.0, 22.0, 11.0], "collider": true},
+        {"name": "FallenCap", "color": "Stone02", "p": [-1.6, 0.22, 0.7], "s": [1.7, 0.44, 1.7], "r": [0.0, -17.0, 0.0], "collider": true}
+      ]
+    },
+    {
+      "name": "Prop_Universal_11_SmallTrailCamp",
+      "biome": "Universal",
+      "category": "Props",
+      "parts": [
+        {"name": "LeftPost", "color": "Brown02", "p": [-1.6, 1.7, 1.0], "s": [0.2, 3.4, 0.2], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "RightPost", "color": "Brown02", "p": [1.6, 1.7, 1.0], "s": [0.2, 3.4, 0.2], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "BackPost", "color": "Brown03", "p": [0.0, 1.8, 3.2], "s": [0.2, 3.6, 0.2], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "Awning", "color": "Earth02", "p": [0.0, 3.55, 2.0], "s": [3.8, 0.14, 3.3], "r": [0.0, 0.0, -4.0], "collider": false},
+        {"name": "Bedroll", "color": "Earth03", "p": [0.65, 0.15, 2.3], "s": [1.0, 0.3, 2.0], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "Crate", "color": "Brown03", "p": [-0.9, 0.5, 2.5], "s": [0.9, 1.0, 0.9], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "CrateTop", "color": "Brown04", "p": [-0.9, 1.03, 2.5], "s": [1.0, 0.1, 1.0], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "ColdFireA", "color": "Brown01", "p": [0.0, 0.13, -0.5], "s": [1.5, 0.26, 0.28], "r": [0.0, 30.0, 0.0], "collider": false},
+        {"name": "ColdFireB", "color": "Brown02", "p": [0.0, 0.18, -0.5], "s": [1.4, 0.26, 0.28], "r": [0.0, -25.0, 0.0], "collider": false}
+      ]
+    },
+    {
+      "name": "Prop_Universal_12_RuinedStoneArch",
+      "biome": "Universal",
+      "category": "Props",
+      "parts": [
+        {"name": "LeftBase", "color": "Stone02", "p": [-3.0, 0.3, 0.0], "s": [1.7, 0.6, 1.8], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "RightBase", "color": "Stone02", "p": [3.0, 0.3, 0.0], "s": [1.7, 0.6, 1.8], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "LeftColumn", "color": "Stone03", "p": [-3.0, 3.0, 0.0], "s": [1.2, 5.4, 1.3], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "RightColumn", "color": "Stone04", "p": [3.0, 3.0, 0.0], "s": [1.2, 5.4, 1.3], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "Lintel", "color": "Stone03", "p": [0.0, 6.0, 0.0], "s": [7.5, 1.0, 1.7], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "Keystone", "color": "Stone05", "p": [0.0, 6.55, -0.05], "s": [1.1, 1.25, 1.9], "r": [0.0, 0.0, 0.0], "collider": true},
+        {"name": "FallenCap", "color": "Stone02", "p": [-4.4, 0.3, 1.3], "s": [1.9, 0.6, 1.6], "r": [0.0, 18.0, 0.0], "collider": true},
+        {"name": "Rubble", "color": "Stone04", "p": [4.3, 0.45, 0.7], "s": [1.1, 0.9, 1.2], "r": [0.0, -13.0, 9.0], "collider": true}
+      ]
+    }
+  ]
+}

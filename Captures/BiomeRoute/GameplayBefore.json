@@ -1,0 +1,157 @@
+{
+  "player": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::SoloLeveling.Combat.PlayerController\",\"cameraRig\":{\"instanceID\":0},\"runSpeed\":7.199999809265137,\"maximumRunSpeed\":25.0,\"attackMovementFraction\":0.3499999940395355,\"maximumAttackMoveSpeed\":3.799999952316284,\"baseSpeedMode\":false,\"acceleration\":26.0,\"braking\":32.0,\"turnSpeed\":820.0,\"jumpHeight\":1.25,\"gravity\":-25.0,\"fallGravityMultiplier\":1.4500000476837159,\"coyoteTime\":0.10000000149011612,\"jumpBuffer\":0.11999999731779099}}",
+  "camera": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::SoloLeveling.Combat.CameraController\",\"player\":{\"instanceID\":0},\"sensitivity\":0.12999999523162843,\"distance\":5.5,\"followSmoothTime\":0.06499999761581421,\"pitchLimits\":{\"x\":-15.0,\"y\":65.0},\"collisionRadius\":0.23000000417232514,\"obstacleMask\":{\"serializedVersion\":\"2\",\"m_Bits\":1024},\"lockRange\":15.0,\"lockBreakDistance\":15.0,\"movementAccents\":true,\"sprintFov\":1.2000000476837159,\"sprintDistance\":0.07999999821186066,\"movementLookAhead\":0.10000000149011612,\"movementAccentSmoothTime\":0.30000001192092898,\"airborneVerticalSmoothTime\":0.10999999940395355}}",
+  "spawner": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::SoloLeveling.Combat.BrainrotSpawner\",\"zones\":[{\"instanceID\":0},{\"instanceID\":0},{\"instanceID\":0}],\"player\":{\"instanceID\":0},\"populationReviewInterval\":30.0,\"spawnInterval\":2.0,\"interestReviewInterval\":1.0,\"wakeDistance\":75.0,\"sleepDistance\":100.0,\"startupPopulation\":8,\"startupSpawnInterval\":0.20000000298023225}}",
+  "zones": [
+    {
+      "name": "Forest - Depths Lv13-20",
+      "json": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::SoloLeveling.Combat.BrainrotSpawnZone\",\"prefabs\":[{\"fileID\":1601302639271863093,\"guid\":\"b7be5bbdd724f56478a0d72486db6122\",\"type\":3},{\"fileID\":8345610799011535307,\"guid\":\"a311b658caeccf34086911a0cdfe172f\",\"type\":3},{\"fileID\":6349193174744024480,\"guid\":\"3b7ada853559af14caa0863a8aa1dbed\",\"type\":3},{\"fileID\":18089734036712081,\"guid\":\"e37cc0593438f09438e8fb8c6037ed52\",\"type\":3},{\"fileID\":2850658917524507895,\"guid\":\"89e436ba76308224eb975e1c1eb3b4af\",\"type\":3},{\"fileID\":4513978509238162058,\"guid\":\"70fb8a02299964443b96c8790d3c42e2\",\"type\":3},{\"fileID\":7725264272795502440,\"guid\":\"f4d11eaa9df6cc54f8df2a3483e81a7e\",\"type\":3},{\"fileID\":3324662148288112932,\"guid\":\"1e0068cb347b4fc4aa901368de1dfce6\",\"type\":3},{\"fileID\":6252602703140519471,\"guid\":\"cd57f94cf27c1e64e9375bf9fbd0ae4f\",\"type\":3}],\"spawnPoints\":[{\"instanceID\":0},{\"instanceID\":0},{\"instanceID\":0},{\"instanceID\":0},{\"instanceID\":0},{\"instanceID\":0},{\"instanceID\":0},{\"instanceID\":0},{\"instanceID\":0},{\"instanceID\":0}],\"population\":8,\"maximumGroupSize\":1,\"pairChance\":0.0,\"tripleChance\":0.0,\"groupSpacing\":3.0,\"spawnActivationDistance\":65.0,\"minimumLevel\":13,\"maximumLevel\":20,\"regionMaximumLevel\":20,\"minimumOrdinaryExperienceScale\":0.05000000074505806,\"allowEmpowered\":true,\"empoweredPopulationFraction\":0.5,\"empoweredUnlockOffset\":5,\"empoweredMinimumPlayerLevelRatio\":0.699999988079071,\"minimumPlayerDistance\":8.0,\"groundMask\":{\"serializedVersion\":\"2\",\"m_Bits\":1024},\"clearanceMask\":{\"serializedVersion\":\"2\",\"m_Bits\":1536}}}",
+      "points": [
+        {
+          "name": "Spawn 23",
+          "p": "(-44.0000, 0.1800, 199.0000)"
+        },
+        {
+          "name": "Spawn 24",
+          "p": "(-27.0000, 0.0600, 203.0000)"
+        },
+        {
+          "name": "Spawn 25",
+          "p": "(-16.0000, 0.0600, 208.0000)"
+        },
+        {
+          "name": "Spawn 26",
+          "p": "(-4.0000, 0.1800, 218.0000)"
+        },
+        {
+          "name": "Spawn 27",
+          "p": "(-39.0000, 0.0600, 237.0000)"
+        },
+        {
+          "name": "Spawn 28",
+          "p": "(-23.0000, 0.0600, 239.0000)"
+        },
+        {
+          "name": "Spawn 29",
+          "p": "(-19.0000, 0.0600, 248.0000)"
+        },
+        {
+          "name": "Spawn 30",
+          "p": "(-40.0000, 0.1800, 252.0000)"
+        },
+        {
+          "name": "Spawn 32",
+          "p": "(-1.0000, 0.0600, 255.0000)"
+        },
+        {
+          "name": "Spawn 31",
+          "p": "(-39.0000, 0.1800, 260.0000)"
+        }
+      ]
+    },
+    {
+      "name": "Forest - Edge Lv1-5",
+      "json": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::SoloLeveling.Combat.BrainrotSpawnZone\",\"prefabs\":[{\"fileID\":1601302639271863093,\"guid\":\"b7be5bbdd724f56478a0d72486db6122\",\"type\":3},{\"fileID\":8345610799011535307,\"guid\":\"a311b658caeccf34086911a0cdfe172f\",\"type\":3},{\"fileID\":6349193174744024480,\"guid\":\"3b7ada853559af14caa0863a8aa1dbed\",\"type\":3},{\"fileID\":18089734036712081,\"guid\":\"e37cc0593438f09438e8fb8c6037ed52\",\"type\":3},{\"fileID\":2850658917524507895,\"guid\":\"89e436ba76308224eb975e1c1eb3b4af\",\"type\":3},{\"fileID\":4513978509238162058,\"guid\":\"70fb8a02299964443b96c8790d3c42e2\",\"type\":3},{\"fileID\":7725264272795502440,\"guid\":\"f4d11eaa9df6cc54f8df2a3483e81a7e\",\"type\":3},{\"fileID\":3324662148288112932,\"guid\":\"1e0068cb347b4fc4aa901368de1dfce6\",\"type\":3},{\"fileID\":6252602703140519471,\"guid\":\"cd57f94cf27c1e64e9375bf9fbd0ae4f\",\"type\":3}],\"spawnPoints\":[{\"instanceID\":0},{\"instanceID\":0},{\"instanceID\":0},{\"instanceID\":0},{\"instanceID\":0},{\"instanceID\":0},{\"instanceID\":0},{\"instanceID\":0},{\"instanceID\":0},{\"instanceID\":0},{\"instanceID\":0},{\"instanceID\":0}],\"population\":8,\"maximumGroupSize\":1,\"pairChance\":0.0,\"tripleChance\":0.0,\"groupSpacing\":3.0,\"spawnActivationDistance\":65.0,\"minimumLevel\":1,\"maximumLevel\":5,\"regionMaximumLevel\":20,\"minimumOrdinaryExperienceScale\":0.05000000074505806,\"allowEmpowered\":false,\"empoweredPopulationFraction\":0.5,\"empoweredUnlockOffset\":5,\"empoweredMinimumPlayerLevelRatio\":0.699999988079071,\"minimumPlayerDistance\":8.0,\"groundMask\":{\"serializedVersion\":\"2\",\"m_Bits\":1024},\"clearanceMask\":{\"serializedVersion\":\"2\",\"m_Bits\":1536}}}",
+      "points": [
+        {
+          "name": "Spawn 03",
+          "p": "(25.0000, 0.0600, 29.0000)"
+        },
+        {
+          "name": "Spawn 01",
+          "p": "(5.0000, 0.0600, 33.0000)"
+        },
+        {
+          "name": "Spawn 02",
+          "p": "(-22.0000, 0.1800, 42.0000)"
+        },
+        {
+          "name": "Spawn 04",
+          "p": "(-3.0000, 0.0600, 47.0000)"
+        },
+        {
+          "name": "Spawn 05",
+          "p": "(23.0000, 0.1800, 54.0000)"
+        },
+        {
+          "name": "Spawn 06",
+          "p": "(-4.0000, 0.0600, 60.0000)"
+        },
+        {
+          "name": "Spawn 08",
+          "p": "(-20.0000, 0.0600, 65.0000)"
+        },
+        {
+          "name": "Spawn 07",
+          "p": "(13.0000, 0.0600, 68.0000)"
+        },
+        {
+          "name": "Spawn 10",
+          "p": "(15.0000, 0.0600, 80.0000)"
+        },
+        {
+          "name": "Spawn 09",
+          "p": "(-3.0000, 0.1800, 81.0000)"
+        },
+        {
+          "name": "Spawn 11",
+          "p": "(-14.0000, 0.0600, 89.0000)"
+        },
+        {
+          "name": "Spawn 12",
+          "p": "(5.0000, 0.0600, 98.0000)"
+        }
+      ]
+    },
+    {
+      "name": "Forest - Middle Lv6-12",
+      "json": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"Assembly-CSharp::SoloLeveling.Combat.BrainrotSpawnZone\",\"prefabs\":[{\"fileID\":1601302639271863093,\"guid\":\"b7be5bbdd724f56478a0d72486db6122\",\"type\":3},{\"fileID\":8345610799011535307,\"guid\":\"a311b658caeccf34086911a0cdfe172f\",\"type\":3},{\"fileID\":6349193174744024480,\"guid\":\"3b7ada853559af14caa0863a8aa1dbed\",\"type\":3},{\"fileID\":18089734036712081,\"guid\":\"e37cc0593438f09438e8fb8c6037ed52\",\"type\":3},{\"fileID\":2850658917524507895,\"guid\":\"89e436ba76308224eb975e1c1eb3b4af\",\"type\":3},{\"fileID\":4513978509238162058,\"guid\":\"70fb8a02299964443b96c8790d3c42e2\",\"type\":3},{\"fileID\":7725264272795502440,\"guid\":\"f4d11eaa9df6cc54f8df2a3483e81a7e\",\"type\":3},{\"fileID\":3324662148288112932,\"guid\":\"1e0068cb347b4fc4aa901368de1dfce6\",\"type\":3},{\"fileID\":6252602703140519471,\"guid\":\"cd57f94cf27c1e64e9375bf9fbd0ae4f\",\"type\":3}],\"spawnPoints\":[{\"instanceID\":0},{\"instanceID\":0},{\"instanceID\":0},{\"instanceID\":0},{\"instanceID\":0},{\"instanceID\":0},{\"instanceID\":0},{\"instanceID\":0},{\"instanceID\":0},{\"instanceID\":0}],\"population\":8,\"maximumGroupSize\":1,\"pairChance\":0.0,\"tripleChance\":0.0,\"groupSpacing\":3.0,\"spawnActivationDistance\":65.0,\"minimumLevel\":6,\"maximumLevel\":12,\"regionMaximumLevel\":20,\"minimumOrdinaryExperienceScale\":0.05000000074505806,\"allowEmpowered\":false,\"empoweredPopulationFraction\":0.5,\"empoweredUnlockOffset\":5,\"empoweredMinimumPlayerLevelRatio\":0.699999988079071,\"minimumPlayerDistance\":8.0,\"groundMask\":{\"serializedVersion\":\"2\",\"m_Bits\":1024},\"clearanceMask\":{\"serializedVersion\":\"2\",\"m_Bits\":1536}}}",
+      "points": [
+        {
+          "name": "Spawn 14",
+          "p": "(23.0000, 0.0600, 113.0000)"
+        },
+        {
+          "name": "Spawn 13",
+          "p": "(-6.0000, 0.0600, 114.0000)"
+        },
+        {
+          "name": "Spawn 16",
+          "p": "(-6.0000, 0.0600, 129.0000)"
+        },
+        {
+          "name": "Spawn 15",
+          "p": "(-24.0000, 0.1800, 132.0000)"
+        },
+        {
+          "name": "Spawn 17",
+          "p": "(0.0000, 0.0600, 136.0000)"
+        },
+        {
+          "name": "Spawn 18",
+          "p": "(25.0000, 0.1800, 147.0000)"
+        },
+        {
+          "name": "Spawn 19",
+          "p": "(-24.0000, 0.0600, 153.0000)"
+        },
+        {
+          "name": "Spawn 20",
+          "p": "(-22.0000, 0.0600, 164.0000)"
+        },
+        {
+          "name": "Spawn 21",
+          "p": "(-22.0000, 0.0600, 177.0000)"
+        },
+        {
+          "name": "Spawn 22",
+          "p": "(-27.0000, 0.0600, 188.0000)"
+        }
+      ]
+    }
+  ],
+  "playerPos": "(0.0000, 0.0800, -3.0000)",
+  "playerRotation": "(0.0000, 0.0000, 0.0000, 1.0000)",
+  "cameraPos": "(0.0000, 3.3000, -8.2000)",
+  "cameraRotation": "(0.1650, 0.0000, 0.0000, 0.9863)"
+}

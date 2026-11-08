@@ -1,0 +1,10 @@
+Unity Editor Play Mode smoke check, ForestTest.
+Scene saved before entering Play Mode; returned to Edit Mode afterwards.
+BrainrotSpawner.SpawnedTotal=8; active BrainrotEnemy count=8.
+Forest Edge Lv1-5: active=8, planned=8. Other two retained zones: active=0, planned=8 each, consistent with nearby streaming.
+9 active CharacterControllers (player + 8 enemies).
+Forest_PlayMode.png captured through ScreenCapture: gameplay camera, HUD, weapon and enemy health/posture visible; player HP115/120, active combat animation visible.
+Console read in Play Mode and after exit: 0 errors, 0 warnings.
+After exit, player restored to (0,0.08,-3), scene dirty=false; gameplay preservation snapshot PASS.
+This is a smoke check, not a complete combat regression or WebGL performance measurement.
+PASS

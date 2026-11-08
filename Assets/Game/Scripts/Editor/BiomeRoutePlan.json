@@ -1,0 +1,1418 @@
+{
+  "scene": "Assets/Game/Scenes/ForestTest.unity",
+  "startZ": 13,
+  "zoneLength": 250,
+  "width": 112,
+  "groundY": 0,
+  "trailWidth": 6.5,
+  "zones": [
+    {
+      "biome": "Forest",
+      "index": 0,
+      "startZ": 13,
+      "length": 250,
+      "path": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          35
+        ],
+        [
+          -6,
+          72
+        ],
+        [
+          8,
+          114
+        ],
+        [
+          0,
+          155
+        ],
+        [
+          -10,
+          196
+        ],
+        [
+          0,
+          230
+        ],
+        [
+          0,
+          250
+        ]
+      ],
+      "floor": "Green03",
+      "plot": "Green04",
+      "soil": "Earth02",
+      "trail": "Green02",
+      "plots": [
+        {
+          "name": "Forest_RaisedBed_01",
+          "p": [
+            -35,
+            34
+          ],
+          "size": [
+            20,
+            24
+          ],
+          "height": 0.12,
+          "color": "Green04"
+        },
+        {
+          "name": "Forest_RaisedBed_02",
+          "p": [
+            35,
+            31
+          ],
+          "size": [
+            22,
+            22
+          ],
+          "height": 0.12,
+          "color": "Green04"
+        },
+        {
+          "name": "Forest_RaisedBed_03",
+          "p": [
+            -34,
+            85
+          ],
+          "size": [
+            22,
+            30
+          ],
+          "height": 0.12,
+          "color": "Green04"
+        },
+        {
+          "name": "Forest_RaisedBed_04",
+          "p": [
+            36,
+            102
+          ],
+          "size": [
+            20,
+            24
+          ],
+          "height": 0.12,
+          "color": "Green04"
+        },
+        {
+          "name": "Forest_RaisedBed_05",
+          "p": [
+            -35,
+            137
+          ],
+          "size": [
+            22,
+            30
+          ],
+          "height": 0.12,
+          "color": "Green04"
+        },
+        {
+          "name": "Forest_RaisedBed_06",
+          "p": [
+            37,
+            128
+          ],
+          "size": [
+            18,
+            22
+          ],
+          "height": 0.12,
+          "color": "Green04"
+        },
+        {
+          "name": "Forest_RaisedBed_07",
+          "p": [
+            -36,
+            202
+          ],
+          "size": [
+            20,
+            30
+          ],
+          "height": 0.12,
+          "color": "Green04"
+        },
+        {
+          "name": "Forest_RaisedBed_08",
+          "p": [
+            36,
+            184
+          ],
+          "size": [
+            20,
+            22
+          ],
+          "height": 0.12,
+          "color": "Green04"
+        }
+      ],
+      "landmarks": [
+        {
+          "prefab": "Assets/Prefabs/Nature/CubeBiomes/Forest/Landmarks/Landmark_Forest_01_MushroomGrotto.prefab",
+          "name": "MushroomGrotto",
+          "p": [
+            36,
+            64
+          ],
+          "scale": 0.95,
+          "yaw": 90
+        },
+        {
+          "prefab": "Assets/Prefabs/Nature/CubeBiomes/Forest/Landmarks/Landmark_Forest_03_AncientGroveAltar.prefab",
+          "name": "AncientGroveAltar",
+          "p": [
+            35,
+            158
+          ],
+          "scale": 1.15,
+          "yaw": 90
+        },
+        {
+          "prefab": "Assets/Prefabs/Nature/CubeBiomes/Forest/Landmarks/Landmark_Forest_04_ForgottenRangerCamp.prefab",
+          "name": "ForgottenRangerCamp",
+          "p": [
+            35,
+            210
+          ],
+          "scale": 1,
+          "yaw": 90
+        }
+      ],
+      "branches": [
+        {
+          "name": "MushroomGrotto_Approach",
+          "width": 5,
+          "points": [
+            [
+              -3.405,
+              56
+            ],
+            [
+              10.797,
+              61
+            ],
+            [
+              25,
+              64
+            ]
+          ]
+        },
+        {
+          "name": "AncientGroveAltar_Approach",
+          "width": 5,
+          "points": [
+            [
+              0.976,
+              150
+            ],
+            [
+              12.488,
+              155
+            ],
+            [
+              24,
+              158
+            ]
+          ]
+        },
+        {
+          "name": "ForgottenRangerCamp_Approach",
+          "width": 5,
+          "points": [
+            [
+              -8.235,
+              202
+            ],
+            [
+              7.882,
+              207
+            ],
+            [
+              24,
+              210
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "biome": "Conifer",
+      "index": 1,
+      "startZ": 263,
+      "length": 250,
+      "path": [
+        [
+          0,
+          0
+        ],
+        [
+          -10,
+          32
+        ],
+        [
+          -20,
+          76
+        ],
+        [
+          12,
+          120
+        ],
+        [
+          16,
+          165
+        ],
+        [
+          -10,
+          208
+        ],
+        [
+          0,
+          250
+        ]
+      ],
+      "floor": "Moss02",
+      "plot": "Moss03",
+      "soil": "Stone02",
+      "trail": "Moss01",
+      "plots": [
+        {
+          "name": "Conifer_RaisedBed_01",
+          "p": [
+            -37,
+            35
+          ],
+          "size": [
+            18,
+            24
+          ],
+          "height": 0.12,
+          "color": "Moss03"
+        },
+        {
+          "name": "Conifer_RaisedBed_02",
+          "p": [
+            35,
+            29
+          ],
+          "size": [
+            20,
+            24
+          ],
+          "height": 0.12,
+          "color": "Moss03"
+        },
+        {
+          "name": "Conifer_RaisedBed_03",
+          "p": [
+            -38,
+            91
+          ],
+          "size": [
+            18,
+            22
+          ],
+          "height": 0.12,
+          "color": "Moss03"
+        },
+        {
+          "name": "Conifer_RaisedBed_04",
+          "p": [
+            36,
+            99
+          ],
+          "size": [
+            20,
+            26
+          ],
+          "height": 0.12,
+          "color": "Moss03"
+        },
+        {
+          "name": "Conifer_RaisedBed_05",
+          "p": [
+            38,
+            155
+          ],
+          "size": [
+            18,
+            24
+          ],
+          "height": 0.12,
+          "color": "Moss03"
+        },
+        {
+          "name": "Conifer_RaisedBed_06",
+          "p": [
+            -34,
+            170
+          ],
+          "size": [
+            22,
+            28
+          ],
+          "height": 0.12,
+          "color": "Moss03"
+        },
+        {
+          "name": "Conifer_RaisedBed_07",
+          "p": [
+            34,
+            210
+          ],
+          "size": [
+            22,
+            26
+          ],
+          "height": 0.12,
+          "color": "Moss03"
+        },
+        {
+          "name": "Conifer_RaisedBed_08",
+          "p": [
+            -36,
+            236
+          ],
+          "size": [
+            20,
+            12
+          ],
+          "height": 0.12,
+          "color": "Moss03"
+        }
+      ],
+      "landmarks": [
+        {
+          "prefab": "Assets/Prefabs/Nature/CubeBiomes/Conifer/Landmarks/Landmark_Conifer_02_TimberWatchtower.prefab",
+          "name": "TimberWatchtower",
+          "p": [
+            36,
+            62
+          ],
+          "scale": 1.15,
+          "yaw": 90
+        },
+        {
+          "prefab": "Assets/Prefabs/Nature/CubeBiomes/Conifer/Landmarks/Landmark_Conifer_01_WaterfallCave.prefab",
+          "name": "WaterfallCave",
+          "p": [
+            -36,
+            132
+          ],
+          "scale": 1.1,
+          "yaw": -90
+        },
+        {
+          "prefab": "Assets/Prefabs/Nature/CubeBiomes/Conifer/Landmarks/Landmark_Conifer_04_MountainBellShrine.prefab",
+          "name": "MountainBellShrine",
+          "p": [
+            -35,
+            208
+          ],
+          "scale": 1.05,
+          "yaw": -90
+        }
+      ],
+      "branches": [
+        {
+          "name": "TimberWatchtower_Approach",
+          "width": 5,
+          "points": [
+            [
+              -15.0,
+              54
+            ],
+            [
+              5.0,
+              59
+            ],
+            [
+              25,
+              62
+            ]
+          ]
+        },
+        {
+          "name": "WaterfallCave_Approach",
+          "width": 5,
+          "points": [
+            [
+              12.356,
+              124
+            ],
+            [
+              -6.322,
+              129
+            ],
+            [
+              -25,
+              132
+            ]
+          ]
+        },
+        {
+          "name": "MountainBellShrine_Approach",
+          "width": 5,
+          "points": [
+            [
+              -5.163,
+              200
+            ],
+            [
+              -14.581,
+              205
+            ],
+            [
+              -24,
+              208
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "biome": "Autumn",
+      "index": 2,
+      "startZ": 513,
+      "length": 250,
+      "path": [
+        [
+          0,
+          0
+        ],
+        [
+          12,
+          36
+        ],
+        [
+          18,
+          78
+        ],
+        [
+          -8,
+          122
+        ],
+        [
+          -18,
+          168
+        ],
+        [
+          0,
+          210
+        ],
+        [
+          0,
+          250
+        ]
+      ],
+      "floor": "Earth02",
+      "plot": "Moss02",
+      "soil": "Earth01",
+      "trail": "Earth03",
+      "plots": [
+        {
+          "name": "Autumn_RaisedBed_01",
+          "p": [
+            -36,
+            33
+          ],
+          "size": [
+            20,
+            26
+          ],
+          "height": 0.12,
+          "color": "Moss02"
+        },
+        {
+          "name": "Autumn_RaisedBed_02",
+          "p": [
+            37,
+            29
+          ],
+          "size": [
+            18,
+            24
+          ],
+          "height": 0.12,
+          "color": "Moss02"
+        },
+        {
+          "name": "Autumn_RaisedBed_03",
+          "p": [
+            -36,
+            87
+          ],
+          "size": [
+            20,
+            28
+          ],
+          "height": 0.12,
+          "color": "Moss02"
+        },
+        {
+          "name": "Autumn_RaisedBed_04",
+          "p": [
+            38,
+            113
+          ],
+          "size": [
+            18,
+            26
+          ],
+          "height": 0.12,
+          "color": "Moss02"
+        },
+        {
+          "name": "Autumn_RaisedBed_05",
+          "p": [
+            36,
+            157
+          ],
+          "size": [
+            20,
+            26
+          ],
+          "height": 0.12,
+          "color": "Moss02"
+        },
+        {
+          "name": "Autumn_RaisedBed_06",
+          "p": [
+            -37,
+            184
+          ],
+          "size": [
+            18,
+            22
+          ],
+          "height": 0.12,
+          "color": "Moss02"
+        },
+        {
+          "name": "Autumn_RaisedBed_07",
+          "p": [
+            35,
+            233
+          ],
+          "size": [
+            22,
+            14
+          ],
+          "height": 0.12,
+          "color": "Moss02"
+        },
+        {
+          "name": "Autumn_RaisedBed_08",
+          "p": [
+            -35,
+            225
+          ],
+          "size": [
+            22,
+            22
+          ],
+          "height": 0.12,
+          "color": "Moss02"
+        }
+      ],
+      "landmarks": [
+        {
+          "prefab": "Assets/Prefabs/Nature/CubeBiomes/Autumn/Landmarks/Landmark_Autumn_03_GiantChanterelle.prefab",
+          "name": "GiantChanterelle",
+          "p": [
+            37,
+            66
+          ],
+          "scale": 1.15,
+          "yaw": 90
+        },
+        {
+          "prefab": "Assets/Prefabs/Nature/CubeBiomes/Autumn/Landmarks/Landmark_Autumn_01_HarvestSunShrine.prefab",
+          "name": "HarvestSunShrine",
+          "p": [
+            -35,
+            143
+          ],
+          "scale": 1.15,
+          "yaw": -90
+        },
+        {
+          "prefab": "Assets/Prefabs/Nature/CubeBiomes/Autumn/Landmarks/Landmark_Autumn_04_CoveredTrailBridge.prefab",
+          "name": "CoveredTrailBridge",
+          "p": [
+            34,
+            207
+          ],
+          "scale": 1,
+          "yaw": 90
+        }
+      ],
+      "branches": [
+        {
+          "name": "GiantChanterelle_Approach",
+          "width": 5,
+          "points": [
+            [
+              15.143,
+              58
+            ],
+            [
+              20.571,
+              63
+            ],
+            [
+              26,
+              66
+            ]
+          ]
+        },
+        {
+          "name": "HarvestSunShrine_Approach",
+          "width": 5,
+          "points": [
+            [
+              -10.826,
+              135
+            ],
+            [
+              -17.413,
+              140
+            ],
+            [
+              -24,
+              143
+            ]
+          ]
+        },
+        {
+          "name": "CoveredTrailBridge_Approach",
+          "width": 5,
+          "points": [
+            [
+              -4.714,
+              199
+            ],
+            [
+              9.143,
+              204
+            ],
+            [
+              23,
+              207
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "biome": "Winter",
+      "index": 3,
+      "startZ": 763,
+      "length": 250,
+      "path": [
+        [
+          0,
+          0
+        ],
+        [
+          -12,
+          36
+        ],
+        [
+          -18,
+          80
+        ],
+        [
+          4,
+          128
+        ],
+        [
+          18,
+          174
+        ],
+        [
+          10,
+          215
+        ],
+        [
+          0,
+          250
+        ]
+      ],
+      "floor": "Snow01",
+      "plot": "Snow02",
+      "soil": "Stone03",
+      "trail": "Ice01",
+      "plots": [
+        {
+          "name": "Winter_RaisedBed_01",
+          "p": [
+            -36,
+            29
+          ],
+          "size": [
+            22,
+            24
+          ],
+          "height": 0.12,
+          "color": "Snow02"
+        },
+        {
+          "name": "Winter_RaisedBed_02",
+          "p": [
+            36,
+            28
+          ],
+          "size": [
+            22,
+            22
+          ],
+          "height": 0.12,
+          "color": "Snow02"
+        },
+        {
+          "name": "Winter_RaisedBed_03",
+          "p": [
+            -37,
+            78
+          ],
+          "size": [
+            20,
+            28
+          ],
+          "height": 0.12,
+          "color": "Snow02"
+        },
+        {
+          "name": "Winter_RaisedBed_04",
+          "p": [
+            36,
+            110
+          ],
+          "size": [
+            22,
+            24
+          ],
+          "height": 0.12,
+          "color": "Snow02"
+        },
+        {
+          "name": "Winter_RaisedBed_05",
+          "p": [
+            -37,
+            178
+          ],
+          "size": [
+            20,
+            24
+          ],
+          "height": 0.12,
+          "color": "Snow02"
+        },
+        {
+          "name": "Winter_RaisedBed_06",
+          "p": [
+            38,
+            157
+          ],
+          "size": [
+            18,
+            24
+          ],
+          "height": 0.12,
+          "color": "Snow02"
+        },
+        {
+          "name": "Winter_RaisedBed_07",
+          "p": [
+            -35,
+            222
+          ],
+          "size": [
+            22,
+            22
+          ],
+          "height": 0.12,
+          "color": "Snow02"
+        },
+        {
+          "name": "Winter_RaisedBed_08",
+          "p": [
+            37,
+            236
+          ],
+          "size": [
+            18,
+            12
+          ],
+          "height": 0.12,
+          "color": "Snow02"
+        }
+      ],
+      "landmarks": [
+        {
+          "prefab": "Assets/Prefabs/Nature/CubeBiomes/Winter/Landmarks/Landmark_Winter_01_FrozenWaterfall.prefab",
+          "name": "FrozenWaterfall",
+          "p": [
+            36,
+            64
+          ],
+          "scale": 1.1,
+          "yaw": 90
+        },
+        {
+          "prefab": "Assets/Prefabs/Nature/CubeBiomes/Winter/Landmarks/Landmark_Winter_03_SnowboundElder.prefab",
+          "name": "SnowboundElder",
+          "p": [
+            -35,
+            139
+          ],
+          "scale": 1.25,
+          "yaw": -90
+        },
+        {
+          "prefab": "Assets/Prefabs/Nature/CubeBiomes/Winter/Landmarks/Landmark_Winter_04_IceObservatory.prefab",
+          "name": "IceObservatory",
+          "p": [
+            36,
+            203
+          ],
+          "scale": 1.05,
+          "yaw": 90
+        }
+      ],
+      "branches": [
+        {
+          "name": "FrozenWaterfall_Approach",
+          "width": 5,
+          "points": [
+            [
+              -14.727,
+              56
+            ],
+            [
+              5.136,
+              61
+            ],
+            [
+              25,
+              64
+            ]
+          ]
+        },
+        {
+          "name": "SnowboundElder_Approach",
+          "width": 5,
+          "points": [
+            [
+              4.913,
+              131
+            ],
+            [
+              -9.543,
+              136
+            ],
+            [
+              -24,
+              139
+            ]
+          ]
+        },
+        {
+          "name": "IceObservatory_Approach",
+          "width": 5,
+          "points": [
+            [
+              13.902,
+              195
+            ],
+            [
+              19.451,
+              200
+            ],
+            [
+              25,
+              203
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "biome": "Dead",
+      "index": 4,
+      "startZ": 1013,
+      "length": 250,
+      "path": [
+        [
+          0,
+          0
+        ],
+        [
+          6,
+          32
+        ],
+        [
+          20,
+          76
+        ],
+        [
+          12,
+          120
+        ],
+        [
+          -14,
+          162
+        ],
+        [
+          -6,
+          210
+        ],
+        [
+          0,
+          250
+        ]
+      ],
+      "floor": "Earth01",
+      "plot": "Stone01",
+      "soil": "Brown01",
+      "trail": "Stone02",
+      "plots": [
+        {
+          "name": "Dead_RaisedBed_01",
+          "p": [
+            -36,
+            28
+          ],
+          "size": [
+            22,
+            22
+          ],
+          "height": 0.12,
+          "color": "Stone01"
+        },
+        {
+          "name": "Dead_RaisedBed_02",
+          "p": [
+            36,
+            32
+          ],
+          "size": [
+            22,
+            24
+          ],
+          "height": 0.12,
+          "color": "Stone01"
+        },
+        {
+          "name": "Dead_RaisedBed_03",
+          "p": [
+            -37,
+            101
+          ],
+          "size": [
+            20,
+            28
+          ],
+          "height": 0.12,
+          "color": "Stone01"
+        },
+        {
+          "name": "Dead_RaisedBed_04",
+          "p": [
+            38,
+            82
+          ],
+          "size": [
+            18,
+            26
+          ],
+          "height": 0.12,
+          "color": "Stone01"
+        },
+        {
+          "name": "Dead_RaisedBed_05",
+          "p": [
+            -37,
+            155
+          ],
+          "size": [
+            18,
+            22
+          ],
+          "height": 0.12,
+          "color": "Stone01"
+        },
+        {
+          "name": "Dead_RaisedBed_06",
+          "p": [
+            36,
+            181
+          ],
+          "size": [
+            22,
+            28
+          ],
+          "height": 0.12,
+          "color": "Stone01"
+        },
+        {
+          "name": "Dead_RaisedBed_07",
+          "p": [
+            35,
+            225
+          ],
+          "size": [
+            22,
+            22
+          ],
+          "height": 0.12,
+          "color": "Stone01"
+        },
+        {
+          "name": "Dead_RaisedBed_08",
+          "p": [
+            -36,
+            235
+          ],
+          "size": [
+            20,
+            14
+          ],
+          "height": 0.12,
+          "color": "Stone01"
+        }
+      ],
+      "landmarks": [
+        {
+          "prefab": "Assets/Prefabs/Nature/CubeBiomes/Dead/Landmarks/Landmark_Dead_04_HollowStumpRefuge.prefab",
+          "name": "HollowStumpRefuge",
+          "p": [
+            -36,
+            62
+          ],
+          "scale": 1.05,
+          "yaw": -90
+        },
+        {
+          "prefab": "Assets/Prefabs/Nature/CubeBiomes/Dead/Landmarks/Landmark_Dead_01_SkeletalGiant.prefab",
+          "name": "SkeletalGiant",
+          "p": [
+            36,
+            140
+          ],
+          "scale": 1.3,
+          "yaw": 90
+        },
+        {
+          "prefab": "Assets/Prefabs/Nature/CubeBiomes/Dead/Landmarks/Landmark_Dead_03_OssuaryAltar.prefab",
+          "name": "OssuaryAltar",
+          "p": [
+            -36,
+            207
+          ],
+          "scale": 1.1,
+          "yaw": -90
+        }
+      ],
+      "branches": [
+        {
+          "name": "HollowStumpRefuge_Approach",
+          "width": 5,
+          "points": [
+            [
+              13.0,
+              54
+            ],
+            [
+              -6.0,
+              59
+            ],
+            [
+              -25,
+              62
+            ]
+          ]
+        },
+        {
+          "name": "SkeletalGiant_Approach",
+          "width": 5,
+          "points": [
+            [
+              4.571,
+              132
+            ],
+            [
+              14.786,
+              137
+            ],
+            [
+              25,
+              140
+            ]
+          ]
+        },
+        {
+          "name": "OssuaryAltar_Approach",
+          "width": 5,
+          "points": [
+            [
+              -7.833,
+              199
+            ],
+            [
+              -16.417,
+              204
+            ],
+            [
+              -25,
+              207
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "biome": "Volcanic",
+      "index": 5,
+      "startZ": 1263,
+      "length": 250,
+      "path": [
+        [
+          0,
+          0
+        ],
+        [
+          -10,
+          40
+        ],
+        [
+          -16,
+          82
+        ],
+        [
+          12,
+          128
+        ],
+        [
+          16,
+          176
+        ],
+        [
+          0,
+          220
+        ],
+        [
+          0,
+          250
+        ]
+      ],
+      "floor": "Basalt01",
+      "plot": "Basalt02",
+      "soil": "Basalt03",
+      "trail": "Basalt02",
+      "plots": [
+        {
+          "name": "Volcanic_RaisedBed_01",
+          "p": [
+            -36,
+            26
+          ],
+          "size": [
+            22,
+            22
+          ],
+          "height": 0.12,
+          "color": "Basalt02"
+        },
+        {
+          "name": "Volcanic_RaisedBed_02",
+          "p": [
+            36,
+            32
+          ],
+          "size": [
+            20,
+            24
+          ],
+          "height": 0.12,
+          "color": "Basalt02"
+        },
+        {
+          "name": "Volcanic_RaisedBed_03",
+          "p": [
+            -38,
+            99
+          ],
+          "size": [
+            18,
+            24
+          ],
+          "height": 0.12,
+          "color": "Basalt02"
+        },
+        {
+          "name": "Volcanic_RaisedBed_04",
+          "p": [
+            37,
+            83
+          ],
+          "size": [
+            18,
+            24
+          ],
+          "height": 0.12,
+          "color": "Basalt02"
+        },
+        {
+          "name": "Volcanic_RaisedBed_05",
+          "p": [
+            -36,
+            147
+          ],
+          "size": [
+            20,
+            26
+          ],
+          "height": 0.12,
+          "color": "Basalt02"
+        },
+        {
+          "name": "Volcanic_RaisedBed_06",
+          "p": [
+            37,
+            178
+          ],
+          "size": [
+            18,
+            20
+          ],
+          "height": 0.12,
+          "color": "Basalt02"
+        },
+        {
+          "name": "Volcanic_RaisedBed_07",
+          "p": [
+            -38,
+            218
+          ],
+          "size": [
+            16,
+            24
+          ],
+          "height": 0.12,
+          "color": "Basalt02"
+        },
+        {
+          "name": "Volcanic_RaisedBed_08",
+          "p": [
+            39,
+            208
+          ],
+          "size": [
+            14,
+            14
+          ],
+          "height": 0.12,
+          "color": "Basalt02"
+        }
+      ],
+      "landmarks": [
+        {
+          "prefab": "Assets/Prefabs/Nature/CubeBiomes/Volcanic/Landmarks/Landmark_Volcanic_01_LavafallChasm.prefab",
+          "name": "LavafallChasm",
+          "p": [
+            -36,
+            62
+          ],
+          "scale": 1.15,
+          "yaw": -90
+        },
+        {
+          "prefab": "Assets/Prefabs/Nature/CubeBiomes/Volcanic/Landmarks/Landmark_Volcanic_02_AncientForge.prefab",
+          "name": "AncientForge",
+          "p": [
+            35,
+            136
+          ],
+          "scale": 1.2,
+          "yaw": 90
+        },
+        {
+          "prefab": "Assets/Prefabs/Nature/CubeBiomes/Volcanic/Landmarks/Landmark_Volcanic_04_CrackedTempleGate.prefab",
+          "name": "CrackedTempleGate",
+          "p": [
+            35,
+            232
+          ],
+          "scale": 1.25,
+          "yaw": 90
+        }
+      ],
+      "branches": [
+        {
+          "name": "LavafallChasm_Approach",
+          "width": 5,
+          "points": [
+            [
+              -12.0,
+              54
+            ],
+            [
+              -18.5,
+              59
+            ],
+            [
+              -25,
+              62
+            ]
+          ]
+        },
+        {
+          "name": "AncientForge_Approach",
+          "width": 5,
+          "points": [
+            [
+              12.0,
+              128
+            ],
+            [
+              18.0,
+              133
+            ],
+            [
+              24,
+              136
+            ]
+          ]
+        },
+        {
+          "name": "CrackedTempleGate_Approach",
+          "width": 7,
+          "points": [
+            [
+              0.0,
+              224
+            ],
+            [
+              12.0,
+              229
+            ],
+            [
+              24,
+              232
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}
