@@ -1,31 +1,40 @@
 ﻿# Goal
-COMPLETE: author a cozy bright cube-built fantasy hub, level design and visuals only.
+COMPLETE: second vivid Roblox Simulator hub, separate scene; visuals only. Previous StarlightHub and its assets unchanged.
 
 # Delivery
-- New scene Assets/Game/Scenes/StarlightHub.unity saved clean and open in Edit Mode; original ForestTest unchanged (SHA256 matches Captures/StarlightHub/OriginalScene.unity).
--31 authored editable prefabs in Assets/Prefabs/Hub/StarlightGarden.
--8 requested zones: tree/fountain spawn plaza, leaderboard/3 posed statues, merchant, premium pavilion, hourglass source, rebirth ring,6biome portals(4closed),personal garden(8slots+8expansion,4sample echoes).
--Shared existing Imphenzia atlas and Nature prefabs reused. Static cubes retained with disabled renderers; per-material Baked_Geometry. Own nested modules and lock seal groups independently editable.
--Editor recipe files HubSceneBuilder,HubComposition,HubGardenPrefabs,HubMarketPrefabs,HubPortalPrefabs,HubSanctumPrefabs,HubSignAuthoring,HubReview.cs; HubSignText.shader.
--Static native TextMesh Roboto font reuses existing project TTF; baked Cyrillic/ASCII/ruble, correct depth. No TMP imports or packages.
--No new runtime gameplay components, no existing assets,Packages,ProjectSettings changes, no commits/branches.
--Captures/StarlightHub/index.html:15real views,README.md:editing/scope,Validation.txt,PlayMode.txt. OriginalScene.unity is backup only.
+-New scene Assets/Game/Scenes/PrismSimulatorHub.unity, saved clean and open in Edit Mode.
+-33 editable cube-built prefabs in Assets/Prefabs/Hub/PrismCarnival.
+-All8requestedzones:arrivalplaza/crystal,leaderboard3statues,weaponshopNPC,premium3weapons,upgradegauntlet,rebirthreactor,6portals(4sealed),personaltrainingbase.
+-8unique collectible boss projections in8individual slots;8expansionplots.Each station has trainingmat/TrainingStandAnchor,level androt-per-hit placeholders.No passivecollectors,no mechanics.
+-Captures/PrismSimulatorHub/index.html:18real views(17Unitycameras+actualGameView).README.md:editing/scope. Validation.txt,PlayMode.txt,Rendering.txt,ProtectedVerification.txt.
+-New editor-only PrismHubBuilder/Composition/TerrainPrefabs/TrainingPrefabs/MarketPrefabs/ChampionPrefabs/PortalPrefabs/RitualPrefabs/Review/SignBake.cs;new PrismStuds.shader.
+-Palette32colors128x64 PNG,studtile64x64withmipmaps,separatefromoriginalatlas.Oneopaque material withpaletteUV0/energyUV2+onefontmaterial.
+-Editable sourcecubes/TextMesh retained withdisabledRenderer; Baked_Geometry/Baked_Signs displaymeshes.Closed_Seal separatelybaked andswitchable.Own nested modules/projections remainseparateprefabs.
+-Native Animation rotates/bobs crystal;24bounded meshParticleSystems. No custom runtime gameplay scripts or packages.
 
-# Validation completed
--13 native CharacterController routes PASS,2611moves/340.3m,matching existing Player height2.1/radius.39/step.3.
--6portals,4closed,8slots+8expansion verified.0runtime gameplay scripts,0missingglyphs,0mirroredBoxColliders,shader valid.
--180enabledmesh/text renderers,7sharedmaterials,60576renderedtriangles; structural numbers,not draw-call/FPS measurements.
--All key camera views inspected. Facade occlusion,front lamps,tree crown,paving intersections and depth-tested signs corrected.
--Play Mode saved-scene load PASS,frames22782->43263;actualGameView screenshot,Console0errors/0warnings.
--Returned Edit Mode;runInBackground restored false;scene saved clean,temporary objects0.
--4inherited negative-scale decorative rock colliders removed only in new hub prefab instances; source Nature assets untouched.
--No WebGL browser profiling/build or broad gameplay regression.
+# Validation evidence
+-21nativeCharacterController routes PASS,2915moves/380.5m;includes8trainingstandapproaches,height2.1/radius.39/step.3.
+-0gameplay/missing scripts,0missingglyphs,shaderchecked,4Volumeoverrides persisted as subassets,cameraVolume layerchecked.
+-49244static triangles;2sharedmaterials;207activeRenderers(includingparticles).Before signbake365renderers.
+-EditorDX12 sameGameView sample:296drawcalls/281batches ->201drawcalls/186batches afterstaticfontbake. NotbrowserFPS.
+-Particlehardcap309,24emitters;221alive duringstillcaptures;225alive duringPlay.One directionallight,no pointlights.
+-PlayMode savedscenePASS,frames17932->27136,core rotationdelta147.4deg,AnimationisPlaying. Console0errors/0warnings.
+-ReturnedEditMode,runInBackgroundrestoredfalse,scene savedclean,temporaryroots0.
+-ProtectedBaseline.json SHA256:210filesmatchedafterfinalwork(previous StarlightHub scene/library,ForestTest,source ImphenziaPNG).Originalatlas andpreviousvariant untouched.
+-No WebGL build/browserFPS profiling, no ProjectSettings/Packages/buildlist changes, no commits/branches.
 
-# Live tools / editing
--Unity6000.3.6f1URP,healthy existing local MCP restored hidden at127.0.0.1:8080/mcp;instanceNewSoloLeveling@2ea2681444326941.
--Python C:/Users/user/AppData/Local/uv/cache/archive-v0/-tqKc23fq0hhIKWS/Scripts/python.exe Library/visual_mcp.py code Library/StarlightHub/HubCommand.cs.txt.
--Core console helper Library/StarlightHub/hub_mcp.py console. Temporary bridge-reconnect script removed.
--New files require AssetDatabase.Refresh(ForceSynchronousImport),then allow compile/reload; if_dirty refresh missed files in unfocused Editor.
--view_image caches overwritten paths:copy to fresh filename for revised captures.
--Rebake artist workflow:save edited prefab,selectassetinProject,Tools/Starlight Hub/Rebake Selected Prefab From Editable Cubes.
--BuildLibrary/CreateScene guard existing content. RefineSceneVisuals was an explicit authoring pass,do not rerun over later artist edits.
+# Important authoring details
+-Streetmachines movedto(-10,0,-7)yaw-40 and(10,0,-7)yaw40 forfirstcamerareadability;camera(0,3.3,-23.2),pitch16,FOV60.
+-Removedcoplanargrass/bodytopz-fighting; movedplantersoffchampionapproach andlampsoutofstatuesightlines.
+-Signs nativeglyphmesh shadowsmustbakebeforefaces(transparenttext alpha order).SDRRenderTexture screenshots correctlymatchGameView; HDR readback madeincorrectlydarkPNG,notusedfinal.
+-VolumecomponentsmustAddObjectToAsset whencreatedbeforeVolumeProfile asset; finalnewprofilecorrect. Do not alteroldhub/profile.
+-Rebake:selectnewPrism prefabasset,Tools/Prism Simulator Hub/Rebake Selected Editable Cubes.NeverrerunRefineNewLibrary overfutureartist edits.
+-New fontmeshes use existingoldhubstaticRoboto/fontmaterial read-only. No font/TMPimports.
+
+# Live tools
+-Healthy verified existing UnityMCP HTTP127.0.0.1:8080/mcp;instanceNewSoloLeveling@2ea2681444326941,Unity6000.3.6f1URP.
+-Python C:/Users/user/AppData/Local/uv/cache/archive-v0/-tqKc23fq0hhIKWS/Scripts/python.exe Library/visual_mcp.py code Library/PrismHub/Command.cs.txt.
+-Coreconsole helper Library/StarlightHub/hub_mcp.py console.
+-Force importnewfiles AssetDatabase.Refresh(ForceSynchronousImport),allowdomainreload.
+-view_image cachesoverwritten paths;freshcopies in Library/PrismHub.
+-Baseline roughimages preserved in Captures/PrismSimulatorHub/Baseline;finalgallery referencesrootnumbered01..18.

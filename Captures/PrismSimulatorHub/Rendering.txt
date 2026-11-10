@@ -1,0 +1,6 @@
+Editor DX12, same scene and spawn camera.
+Before sign baking: 296 draw calls, 281 batches (RenderingBaseline.txt).
+After sign baking: 201 draw calls, 186 batches in the observed Game View frame.
+Active authored renderers: 365 -> 207.
+2 shared environment materials, 49244 static triangles,309 maximum mesh particles.
+These Editor observations do not establish WebGL browser frame times or FPS. No browser build performed.
