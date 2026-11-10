@@ -380,11 +380,17 @@ namespace SoloLeveling.Combat.Editor
             Check(!p.DeflectReady, "Repeated guard presses cannot immediately rearm deflect");
             yield return .3f;
             Check(Mathf.Approximately(Time.timeScale, 1), "Hit stop restores time scale");
+            float heldGuardHealth = p.Health.Current;
             result = p.ReceiveHit(e, e.weapon.light, p.AimPoint);
-            Check(result == HitResult.Blocked && p.Posture.Current > 0 && p.Health.Current == p.Health.maximum, "Held guard blocks HP damage and builds defender posture");
+            float chipDamage = e.weapon.light.healthDamage * e.WeaponDamageMultiplier * e.outgoingDamageMultiplier
+                * Mathf.Max(p.weapon.blockChipFraction, p.playerBlockChipFraction);
+            Check(result == HitResult.Blocked && p.Posture.Current > 0
+                && Mathf.Approximately(p.Health.Current, heldGuardHealth - chipDamage),
+                "Held guard applies configured chip damage and builds defender posture");
             p.transform.rotation = Quaternion.Euler(0, 180, 0);
             result = p.ReceiveHit(e, e.weapon.light, p.AimPoint);
-            Check(result == HitResult.Hit && p.Health.Current < p.Health.maximum, "Attacks from behind bypass guard");
+            Check(result == HitResult.Blocked && p.Health.Current < heldGuardHealth,
+                "Existing omnidirectional player guard also applies chip to rear strikes");
 
             Reset(p, e); yield return .1f;
             e.TryAttack(true);

@@ -23,66 +23,152 @@ MonoBehaviour:
     clip: {fileID: 7400000, guid: 5b927da4af8db7848837899fe6d0f776, type: 2}
     animatorState: LightAttack
     playbackSpeed: 1
-    activeStart: 0.4
-    activeEnd: 0.52
+    activeStart: 0.34
+    activeEnd: 0.44
+    activeWindows: []
     comboInputFrom: 0
-    comboAcceptFrom: 0.88
+    comboAcceptFrom: 0.8
     healthDamage: 5
     postureDamage: 12
-    forwardTravel: 0.6
+    forwardTravel: 0.8
     areaRadius: 0
     groundWaveHeight: 0
     uninterruptible: 0
-    telegraphColor: {r: 1, g: 0.72, b: 0.22, a: 1}
+    telegraphColor: {r: 1, g: 0.72, b: 0.16, a: 1}
   lightCombo:
   - clip: {fileID: 7400000, guid: a26d06e52a2562246979dd4fd37abb64, type: 2}
     animatorState: RightAttack
     playbackSpeed: 1
-    activeStart: 0.42
-    activeEnd: 0.57
+    activeStart: 0.38
+    activeEnd: 0.49
+    activeWindows: []
     comboInputFrom: 0
-    comboAcceptFrom: 0.9
+    comboAcceptFrom: 0.81
     healthDamage: 5
     postureDamage: 12
-    forwardTravel: 0.6
+    forwardTravel: 0.8
     areaRadius: 0
     groundWaveHeight: 0
     uninterruptible: 0
-    telegraphColor: {r: 1, g: 0.72, b: 0.22, a: 1}
+    telegraphColor: {r: 1, g: 0.72, b: 0.16, a: 1}
   - clip: {fileID: 7400000, guid: b523f51f096cec542a65842417027335, type: 2}
     animatorState: LeftAttack
     playbackSpeed: 1
-    activeStart: 0.42
-    activeEnd: 0.57
+    activeStart: 0.43
+    activeEnd: 0.54
+    activeWindows: []
     comboInputFrom: 0
-    comboAcceptFrom: 0.9
+    comboAcceptFrom: 0.83
     healthDamage: 5
     postureDamage: 12
-    forwardTravel: 0.6
+    forwardTravel: 0.8
     areaRadius: 0
     groundWaveHeight: 0
     uninterruptible: 0
-    telegraphColor: {r: 1, g: 0.72, b: 0.22, a: 1}
+    telegraphColor: {r: 1, g: 0.72, b: 0.16, a: 1}
   - clip: {fileID: 7400000, guid: d9cea79d8a5bd3142958e8d6a493bcf3, type: 2}
     animatorState: AirAttack
     playbackSpeed: 1
     activeStart: 0.64
-    activeEnd: 0.71
+    activeEnd: 0.72
+    activeWindows: []
     comboInputFrom: 0
-    comboAcceptFrom: 0.9
+    comboAcceptFrom: 0.89
     healthDamage: 5
     postureDamage: 12
     forwardTravel: 1.4
     areaRadius: 0
     groundWaveHeight: 0
     uninterruptible: 0
-    telegraphColor: {r: 1, g: 0.72, b: 0.22, a: 1}
+    telegraphColor: {r: 1, g: 0.72, b: 0.16, a: 1}
+  - clip: {fileID: 7400000, guid: 7e0942561c0d24d4aa497001ad0c1150, type: 2}
+    animatorState: TornadoAttack
+    playbackSpeed: 1
+    activeStart: 0.34
+    activeEnd: 0.74
+    activeWindows:
+    - {x: 0.34, y: 0.4}
+    - {x: 0.51, y: 0.57}
+    - {x: 0.68, y: 0.74}
+    comboInputFrom: 0
+    comboAcceptFrom: 0.91
+    healthDamage: 3
+    postureDamage: 8
+    forwardTravel: 0
+    areaRadius: 2.2
+    groundWaveHeight: 0
+    uninterruptible: 0
+    telegraphColor: {r: 1, g: 0.72, b: 0.16, a: 1}
+  - clip: {fileID: 7400000, guid: 1b88b7e39ff717a439659a8a6f8b80f2, type: 2}
+    animatorState: BullRush
+    playbackSpeed: 1
+    activeStart: 0.46
+    activeEnd: 0.74
+    activeWindows: []
+    comboInputFrom: 0
+    comboAcceptFrom: 0.96
+    healthDamage: 9
+    postureDamage: 20
+    forwardTravel: 0
+    areaRadius: 1
+    groundWaveHeight: 0
+    uninterruptible: 0
+    telegraphColor: {r: 1, g: 0.35, b: 0.09, a: 1}
+  - clip: {fileID: 7400000, guid: 7e2b6b641e2b7964d910911fbbdfadd4, type: 2}
+    animatorState: SweepAttack
+    playbackSpeed: 1
+    activeStart: 0.46
+    activeEnd: 0.56
+    activeWindows: []
+    comboInputFrom: 0
+    comboAcceptFrom: 0.83
+    healthDamage: 6
+    postureDamage: 16
+    forwardTravel: 0
+    areaRadius: 3.1
+    groundWaveHeight: 0.45
+    uninterruptible: 0
+    telegraphColor: {r: 1, g: 0.5, b: 0.08, a: 1}
+  - clip: {fileID: 7400000, guid: 8a784bb17bbfbf84e908780257768256, type: 2}
+    animatorState: FrenzyAttack
+    playbackSpeed: 1
+    activeStart: 0.28
+    activeEnd: 0.77
+    activeWindows:
+    - {x: 0.28, y: 0.34}
+    - {x: 0.49, y: 0.55}
+    - {x: 0.7, y: 0.77}
+    comboInputFrom: 0
+    comboAcceptFrom: 0.94
+    healthDamage: 3
+    postureDamage: 9
+    forwardTravel: 0
+    areaRadius: 0
+    groundWaveHeight: 0
+    uninterruptible: 0
+    telegraphColor: {r: 1, g: 0.72, b: 0.16, a: 1}
+  - clip: {fileID: 7400000, guid: aad6ef7b4b90d3d4786bc579ad3da290, type: 2}
+    animatorState: BodySlam
+    playbackSpeed: 1
+    activeStart: 0.67
+    activeEnd: 0.73
+    activeWindows: []
+    comboInputFrom: 0
+    comboAcceptFrom: 0.96
+    healthDamage: 9
+    postureDamage: 20
+    forwardTravel: 0
+    areaRadius: 2.5
+    groundWaveHeight: 0
+    uninterruptible: 0
+    telegraphColor: {r: 1, g: 0.35, b: 0.08, a: 1}
   heavy:
     clip: {fileID: 7400000, guid: 52d4073d5b46a864c925bf8c42b8cad4, type: 2}
     animatorState: HeavyAttack
     playbackSpeed: 1
-    activeStart: 0.7
-    activeEnd: 0.74
+    activeStart: 0.72
+    activeEnd: 0.76
+    activeWindows: []
     comboInputFrom: 0
     comboAcceptFrom: 0.94
     healthDamage: 10
@@ -98,6 +184,7 @@ MonoBehaviour:
     playbackSpeed: 1
     activeStart: 0.25
     activeEnd: 0.57
+    activeWindows: []
     comboInputFrom: 0
     comboAcceptFrom: 0.78
     healthDamage: 18
@@ -113,6 +200,7 @@ MonoBehaviour:
     playbackSpeed: 1
     activeStart: 0.25
     activeEnd: 0.57
+    activeWindows: []
     comboInputFrom: 0
     comboAcceptFrom: 0.78
     healthDamage: 18
@@ -128,10 +216,10 @@ MonoBehaviour:
     left: {fileID: 7400000, guid: a95c441452a608148b1a429bd83d6321, type: 2}
     right: {fileID: 7400000, guid: 63a1630062067e04fbcc7c4da39c1d59, type: 2}
     duration: 0.26
-    distance: 1.4
-    cooldown: 3.2
+    distance: 3.6
+    cooldown: 0.85
     invulnerableStart: 0.12
-    invulnerableEnd: 0.65
+    invulnerableEnd: 0.62
   blockChipFraction: 0
   deflectPostureDamage: 38
   guardHalfAngle: 65

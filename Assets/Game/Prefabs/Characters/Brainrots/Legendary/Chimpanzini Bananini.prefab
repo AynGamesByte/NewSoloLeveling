@@ -1931,6 +1931,7 @@ MonoBehaviour:
   displayName: Chimpanzini Bananini
   level: 1
   balance: {fileID: 11400000, guid: dbbd7526b81355a4689f69d4eb505cc1, type: 2}
+  tuning: {fileID: 11400000, guid: 9cf6cd6787f6acd489828dbddae9ea0e, type: 2}
   spawnInitialized: 0
   isEmpowered: 0
   spawnLevel: 0
@@ -1964,7 +1965,6 @@ MonoBehaviour:
   slamChance: 0.23
   slamCooldown: 5.5
   aerialChance: 0.18
-  combatStyle: 1
   freeflowPressure: 1
   AttackCommitFraction: 0.65
   maximumWindupAdvance: 4.5
@@ -1976,7 +1976,7 @@ MonoBehaviour:
   maxConcurrentAttackers: 2
   supportSpacing: 0.8
   repositionSpeed: 1.35
-  reactiveDodgeChance: 0.18
+  reactiveDodgeChance: 0.4
   reactiveDodgeCooldown: 3.5
   dodgeReactionDelay: {x: 0.08, y: 0.16}
   dodgeThreatRadius: 3

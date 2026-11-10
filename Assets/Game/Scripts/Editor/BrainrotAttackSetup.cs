@@ -118,7 +118,7 @@ namespace SoloLeveling.Combat.Editor
             ApplyFlowTuning();
         }
 
-        [MenuItem("Tools/Brainrots/Author Combat Rhythm and Styles")]
+        [MenuItem("Tools/Brainrots/Author Legacy Combat Rhythm")]
         public static void ApplyFlowTuning()
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode)
@@ -139,7 +139,6 @@ namespace SoloLeveling.Combat.Editor
                 try
                 {
                     var enemy = root.GetComponent<BrainrotEnemy>();
-                    enemy.combatStyle = StyleForName(root.name);
                     enemy.seriesChance = .65f;
                     enemy.seriesGap = new Vector2(.1f, .18f);
                     enemy.seriesRecovery = new Vector2(.55f, .85f);
@@ -151,7 +150,7 @@ namespace SoloLeveling.Combat.Editor
                 }
                 finally { PrefabUtility.UnloadPrefabContents(root); }
             }
-            Debug.Log("Authored short series, coordinated pressure and editable combat styles on " + paths.Length + " brainrots.");
+            Debug.Log("Authored short series and coordinated pressure on " + paths.Length + " brainrots.");
         }
 
         [MenuItem("Tools/Brainrots/Author Readable Attack Poses")]
@@ -246,14 +245,6 @@ namespace SoloLeveling.Combat.Editor
                 AnimationUtility.SetEditorCurve(attack.clip, bindings[i], merged);
             }
             EditorUtility.SetDirty(attack.clip);
-        }
-
-        static BrainrotCombatStyle StyleForName(string name)
-        {
-            // Stable across platforms and Editor sessions; string.GetHashCode is not.
-            uint hash = 2166136261;
-            for (int i = 0; i < name.Length; i++) hash = unchecked((hash ^ name[i]) * 16777619);
-            return (BrainrotCombatStyle)(hash % 4);
         }
 
         static AttackDefinition ExistingVariant(WeaponData weapon, string state)

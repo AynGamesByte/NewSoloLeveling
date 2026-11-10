@@ -83,7 +83,13 @@ namespace SoloLeveling.Combat
         {
             if (!instance || !source || !instance.cameraRig || !instance.cameraRig.player || source.Health.IsDead) return;
             var player = instance.cameraRig.player;
-            if ((source.transform.position - player.transform.position).sqrMagnitude > 8 * 8) return;
+            float warningDistance = 8;
+            if (source.IsBrainrot && source.IsAttacking && source.CurrentAttack.animatorState == "BullRush")
+            {
+                var rush = source.GetComponent<BrainrotEnemy>();
+                warningDistance = rush.tuning ? Mathf.Max(8, rush.tuning.rushWarningDistance) : 16;
+            }
+            if ((source.transform.position - player.transform.position).sqrMagnitude > warningDistance * warningDistance) return;
             int ahead = 0; float distance = (source.transform.position - player.transform.position).sqrMagnitude;
             foreach (var other in CharacterCombat.All)
             {
@@ -333,6 +339,23 @@ namespace SoloLeveling.Combat
             instance.SlamCamera(point, radius);
             // A landing is felt even without damage, but a successful jump never freezes time.
             if (!PlayFeel(instance.slamFeedback, point + Vector3.up * .08f, impact: false)) instance.Burst(point, new Color(.65f, .5f, .25f), 24);
+        }
+        static bool NearbyEnemyAccent(CharacterCombat source)
+            => instance && source && instance.cameraRig && instance.cameraRig.player
+                && (source.transform.position - instance.cameraRig.player.transform.position).sqrMagnitude < 22 * 22;
+        public static void EnemyDash(CharacterCombat source, Vector3 direction)
+        {
+            if (!NearbyEnemyAccent(source)) return;
+            // Existing bounded pool, one ribbon at takeoff; no per-frame trails
+            // or camera accents for the surrounding crowd.
+            instance.Visual(CombatVisualEvent.DodgeBurst, source.transform.position + Vector3.up * .12f,
+                direction, camera: false, size: .65f, source: source);
+        }
+        public static void EnemyImpact(CharacterCombat source)
+        {
+            if (!NearbyEnemyAccent(source)) return;
+            instance.Visual(CombatVisualEvent.PlayerLanding, source.transform.position + Vector3.up * .06f,
+                Vector3.down, camera: false, size: .8f);
         }
         void SlamCamera(Vector3 point, float radius)
         {

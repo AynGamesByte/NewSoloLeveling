@@ -11,6 +11,11 @@ namespace SoloLeveling.Combat
         [Range(.05f, 3)] public float playbackSpeed = 1;
         [Range(0, 1)] public float activeStart = .25f;
         [Range(0, 1)] public float activeEnd = .57f;
+        [Tooltip("Optional separate normalized contact windows. Each window may hit a target once. Empty preserves the single activeStart/activeEnd window.")]
+        public Vector2[] activeWindows = Array.Empty<Vector2>();
+        public int ContactWindowCount => activeWindows != null && activeWindows.Length > 0 ? activeWindows.Length : 1;
+        public Vector2 ContactWindow(int index) => activeWindows != null && activeWindows.Length > 0
+            ? activeWindows[Mathf.Clamp(index, 0, activeWindows.Length - 1)] : new Vector2(activeStart, activeEnd);
         [Tooltip("A fresh press after this point can queue one following attack.")]
         [Range(0, 1)] public float comboInputFrom;
         [Tooltip("Earliest recovery point that can branch to the queued attack or a dodge.")]
@@ -111,6 +116,21 @@ namespace SoloLeveling.Combat
             attack.activeEnd = Mathf.Clamp(attack.activeEnd, attack.activeStart + .01f, 1);
             attack.comboAcceptFrom = Mathf.Clamp(attack.comboAcceptFrom, attack.activeEnd, .98f);
             attack.comboInputFrom = Mathf.Clamp(attack.comboInputFrom, 0, attack.comboAcceptFrom);
+            if (attack.activeWindows != null && attack.activeWindows.Length > 0)
+            {
+                float previousEnd = 0;
+                for (int i = 0; i < attack.activeWindows.Length; i++)
+                {
+                    Vector2 window = attack.activeWindows[i];
+                    window.x = Mathf.Clamp(window.x, previousEnd, .98f);
+                    window.y = Mathf.Clamp(window.y, window.x + .005f, .99f);
+                    attack.activeWindows[i] = window;
+                    previousEnd = window.y;
+                }
+                attack.activeStart = attack.activeWindows[0].x;
+                attack.activeEnd = previousEnd;
+                attack.comboAcceptFrom = Mathf.Max(attack.comboAcceptFrom, previousEnd);
+            }
         }
     }
 }

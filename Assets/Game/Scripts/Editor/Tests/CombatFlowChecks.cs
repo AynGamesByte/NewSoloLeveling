@@ -56,7 +56,7 @@ namespace SoloLeveling.Combat.Editor
                 ai.levelSizing = false; ai.ApplySize();
                 ai.corpseLifetime = 100;
                 ai.Combat.outgoingDamageMultiplier = ai.Combat.outgoingPostureMultiplier = 0;
-                ai.coordinateGroup = true; ai.combatStyle = BrainrotCombatStyle.Bold;
+                ai.coordinateGroup = true;
                 ai.slamChance = ai.aerialChance = ai.reactiveDodgeChance = ai.seriesChance = 0;
                 ai.SetHome(position); return ai;
             };
@@ -66,8 +66,8 @@ namespace SoloLeveling.Combat.Editor
                     .Select(g => AssetDatabase.LoadAssetAtPath<GameObject>(AssetDatabase.GUIDToAssetPath(g)).GetComponent<BrainrotEnemy>()).ToArray();
                 Check(authored.Length == 70 && authored.All(a => a.coordinateGroup && a.maxConcurrentAttackers == 2 && a.seriesChance > 0),
                     "All seventy brainrots have editable short-series and group pressure tuning");
-                Check(authored.Select(a => a.combatStyle).Distinct().Count() == 4,
-                    "All four combat dispositions are represented in the authored roster");
+                Check(authored.All(a => a.tuning && a.tuning == authored[0].tuning),
+                    "All seventy actors share unified combat tuning");
                 var first = spawn(new Vector3(5, .04f, 30.7f)); var enemy = first.Combat;
                 var second = spawn(new Vector3(9, .04f, 30.7f));
                 TacticPositions(player, enemy); yield return .15f;

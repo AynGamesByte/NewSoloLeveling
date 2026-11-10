@@ -24,13 +24,22 @@ namespace SoloLeveling.Combat
         Vector3 previousBase, previousTip;
         Vector3 previousSecondaryBase, previousSecondaryTip;
         bool swinging, groundWaveSampled;
+        int contactWindow = -1;
+        Vector3 previousActorPosition;
+        public bool SwingConnected { get; private set; }
+        public int ContactCount { get; private set; }
         Vector3 lastVisualMotion;
         CharacterCombat cachedOwner;
         void Awake() => cachedOwner = GetComponent<CharacterCombat>();
+        static Vector3 ContactBase(CharacterCombat owner, Vector3 point)
+        {
+            if (owner && owner.IsBrainrot) point.y = Mathf.Max(point.y, owner.transform.position.y + .12f);
+            return point;
+        }
         static Vector3 GroundedTip(CharacterCombat owner, Vector3 start, Vector3 tip)
         {
             float scale = owner ? owner.StrikeFootprintScale : 1;
-            return new Vector3(start.x + (tip.x - start.x) * scale, tip.y, start.z + (tip.z - start.z) * scale);
+            return ContactBase(owner, new Vector3(start.x + (tip.x - start.x) * scale, tip.y, start.z + (tip.z - start.z) * scale));
         }
         struct ContactBox
         {
@@ -67,19 +76,25 @@ namespace SoloLeveling.Combat
         }
         public void BeginSwing()
         {
-            hit.Clear(); swinging = true; groundWaveSampled = false; previousBase = bladeBase.position;
+            hit.Clear(); swinging = true; groundWaveSampled = false; previousBase = ContactBase(cachedOwner, bladeBase.position);
+            SwingConnected = false; ContactCount = 0; contactWindow = -1; previousActorPosition = transform.position;
             previousTip = GroundedTip(cachedOwner, previousBase, bladeTip.position);
             lastVisualMotion = Vector3.zero;
             if (trail) { trail.Clear(); trail.emitting = false; }
-            if (secondaryBase && secondaryTip) { previousSecondaryBase = secondaryBase.position; previousSecondaryTip = GroundedTip(cachedOwner, previousSecondaryBase, secondaryTip.position); }
+            if (secondaryBase && secondaryTip) { previousSecondaryBase = ContactBase(cachedOwner, secondaryBase.position); previousSecondaryTip = GroundedTip(cachedOwner, previousSecondaryBase, secondaryTip.position); }
             if (secondaryTrail) { secondaryTrail.Clear(); secondaryTrail.emitting = false; }
         }
         public void EndSwing() { swinging = false; if (trail) trail.emitting = false; if (secondaryTrail) secondaryTrail.emitting = false; }
+        public void BeginContactWindow(int index)
+        {
+            if (contactWindow == index) return;
+            contactWindow = index; hit.Clear(); groundWaveSampled = false;
+        }
         public bool Obstructed(CharacterCombat owner, CharacterCombat target) => Physics.Linecast(owner.AimPoint, target.AimPoint, environmentMask, QueryTriggerInteraction.Ignore);
-        public void Sample(CharacterCombat owner, bool active, float sweepFrom = 0, float sweepTo = 1)
+        public void Sample(CharacterCombat owner, bool active, float sweepFrom = 0, float sweepTo = 1, bool commitPose = true)
         {
             if (!swinging) return;
-            Vector3 currentBase = bladeBase.position, currentTip = GroundedTip(owner, bladeBase.position, bladeTip.position);
+            Vector3 currentBase = ContactBase(owner, bladeBase.position), currentTip = GroundedTip(owner, currentBase, bladeTip.position);
             Vector3 currentSecondaryTip = secondaryBase && secondaryTip ? GroundedTip(owner, secondaryBase.position, secondaryTip.position) : Vector3.zero;
             lastVisualMotion = currentTip - previousTip;
             if (trail) trail.emitting = active;
@@ -92,8 +107,19 @@ namespace SoloLeveling.Combat
                     {
                         groundWaveSampled = true;
                         Vector3 center = owner.transform.position + Vector3.up * .5f;
-                        Resolve(owner, Physics.OverlapSphereNonAlloc(center, owner.CurrentAreaRadius, overlaps, targetMask,
-                            QueryTriggerInteraction.Ignore), center, center);
+                        if (owner.CurrentAttack.groundWaveHeight > 0)
+                            Resolve(owner, Physics.OverlapSphereNonAlloc(center, owner.CurrentAreaRadius, overlaps, targetMask,
+                                QueryTriggerInteraction.Ignore), center, center);
+                        else
+                        {
+                            // Sweep the actual actor displacement as well as the
+                            // visual contact: a fast rush must not tunnel through
+                            // a defender between rendered frames.
+                            Vector3 from = Vector3.Lerp(previousActorPosition, owner.transform.position, sweepFrom) + Vector3.up * .5f;
+                            Vector3 to = Vector3.Lerp(previousActorPosition, owner.transform.position, sweepTo) + Vector3.up * .5f;
+                            Resolve(owner, Physics.OverlapCapsuleNonAlloc(from, to, owner.CurrentAreaRadius, overlaps, targetMask,
+                                QueryTriggerInteraction.Ignore), from, to);
+                        }
                     }
                 }
                 else
@@ -103,12 +129,21 @@ namespace SoloLeveling.Combat
                     Sweep(owner, Vector3.Lerp(previousBase, currentBase, sweepFrom), Vector3.Lerp(previousTip, currentTip, sweepFrom),
                         Vector3.Lerp(previousBase, currentBase, sweepTo), Vector3.Lerp(previousTip, currentTip, sweepTo));
                     if (secondaryBase && secondaryTip)
-                        Sweep(owner, Vector3.Lerp(previousSecondaryBase, secondaryBase.position, sweepFrom), Vector3.Lerp(previousSecondaryTip, currentSecondaryTip, sweepFrom),
-                            Vector3.Lerp(previousSecondaryBase, secondaryBase.position, sweepTo), Vector3.Lerp(previousSecondaryTip, currentSecondaryTip, sweepTo));
+                        Sweep(owner, Vector3.Lerp(previousSecondaryBase, ContactBase(owner, secondaryBase.position), sweepFrom), Vector3.Lerp(previousSecondaryTip, currentSecondaryTip, sweepFrom),
+                            Vector3.Lerp(previousSecondaryBase, ContactBase(owner, secondaryBase.position), sweepTo), Vector3.Lerp(previousSecondaryTip, currentSecondaryTip, sweepTo));
                 }
             }
-            previousBase = currentBase; previousTip = currentTip;
-            if (secondaryBase && secondaryTip) { previousSecondaryBase = secondaryBase.position; previousSecondaryTip = currentSecondaryTip; }
+            if (commitPose) CommitPose(active);
+        }
+        public void CommitPose(bool active)
+        {
+            if (!swinging) return;
+            previousBase = ContactBase(cachedOwner, bladeBase.position); previousTip = GroundedTip(cachedOwner, previousBase, bladeTip.position);
+            previousActorPosition = transform.position;
+            if (secondaryBase && secondaryTip)
+            { previousSecondaryBase = ContactBase(cachedOwner, secondaryBase.position); previousSecondaryTip = GroundedTip(cachedOwner, previousSecondaryBase, secondaryTip.position); }
+            if (trail) trail.emitting = active;
+            if (secondaryTrail) secondaryTrail.emitting = active;
         }
         void Sweep(CharacterCombat owner, Vector3 fromBase, Vector3 fromTip, Vector3 toBase, Vector3 toTip)
         {
@@ -165,7 +200,11 @@ namespace SoloLeveling.Combat
                 if (extended.HasValue && Physics.Linecast(start, contact, environmentMask, QueryTriggerInteraction.Ignore)) continue;
                 hit.Add(target);
                 var previousFeedbackSource = CombatFeedback.BeginContact(owner);
-                try { target.ReceiveHit(owner, owner.CurrentAttack, contact); }
+                try
+                {
+                    var result = target.ReceiveHit(owner, owner.CurrentAttack, contact);
+                    if (result != HitResult.Ignored) { SwingConnected = true; ContactCount++; }
+                }
                 finally { CombatFeedback.EndContact(previousFeedbackSource); }
             }
         }

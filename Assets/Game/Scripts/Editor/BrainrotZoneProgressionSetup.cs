@@ -32,7 +32,7 @@ namespace SoloLeveling.Combat.Editor
         public static void ConfigurePressure(BrainrotEnemy enemy)
         {
             enemy.freeflowPressure = true;
-            enemy.AttackCommitFraction = enemy.combatStyle == BrainrotCombatStyle.Heavy ? .55f : .65f;
+            enemy.AttackCommitFraction = .6f;
             enemy.maximumWindupAdvance = 4.5f; enemy.minimumContactSpacing = .55f;
         }
 

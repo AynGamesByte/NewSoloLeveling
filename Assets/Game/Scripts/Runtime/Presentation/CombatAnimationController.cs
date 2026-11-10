@@ -42,6 +42,7 @@ namespace SoloLeveling.Combat
         Quaternion initialRotation;
         CharacterCombat combat;
         PlayerController player;
+        bool exaggeratedEnemy;
         Transform lowerTorso, upperTorso;
         Quaternion animatedLowerRotation, animatedUpperRotation;
         Vector3 animatedLowerPosition, animatedLowerScale;
@@ -58,6 +59,7 @@ namespace SoloLeveling.Combat
             initialRotation = visual.localRotation;
             animator.applyRootMotion = false;
             animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+            exaggeratedEnemy = GetComponent<BrainrotEnemy>();
             CachePlayerBones();
         }
         void OnEnable() { CachePlayerBones(); ResetMovementSignals(); }
@@ -272,7 +274,7 @@ namespace SoloLeveling.Combat
             animator.SetBool(Action, true);
             SetAttackSpeed(speed * attack.playbackSpeed * AttackPlaybackMultiplier(attack, 0));
             // State is evaluated immediately, so the first sample cannot read the previous attack.
-            float blend = player ? Mathf.Max(.015f, playerAttackBlend / Mathf.Max(1, speed)) : .055f;
+            float blend = player ? Mathf.Max(.015f, playerAttackBlend / Mathf.Max(1, speed)) : exaggeratedEnemy ? .03f : .055f;
             animator.CrossFadeInFixedTime(attackHash, blend, 0, 0);
         }
         public void SetAttackSpeed(float value) => animator.SetFloat(AttackSpeed, Mathf.Max(.05f, value));
@@ -297,7 +299,7 @@ namespace SoloLeveling.Combat
             RestoreAttackAccent();
             animator.SetFloat(DodgeSpeed, clip.length / Mathf.Max(.15f, duration));
             animator.SetBool(Action, true);
-            animator.CrossFadeInFixedTime(hash, .045f, 0, 0);
+            animator.CrossFadeInFixedTime(hash, exaggeratedEnemy ? .018f : .045f, 0, 0);
             return true;
         }
         public bool TryAttackTime(out float normalized)

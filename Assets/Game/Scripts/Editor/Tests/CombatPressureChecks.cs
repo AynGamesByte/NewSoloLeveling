@@ -86,7 +86,7 @@ namespace SoloLeveling.Combat.Editor
                 }
 
                 resetPlayer(); var actor = spawn(10, true, new Vector3(5, .04f, 31)); var target = actor.Combat;
-                actor.combatStyle = BrainrotCombatStyle.Bold;
+
                 target.Health.SetMaximum(1000, true); target.Posture.SetMaximum(10000);
                 yield return .1f;
                 Check(target.TryAttackVariant(0), "Early-windup probe begins a real enemy attack");
@@ -144,12 +144,12 @@ namespace SoloLeveling.Combat.Editor
                 Check(target.HasAttackArmor && target.IsAttacking, "Existing uninterruptible AoE remains separate from ordinary commitment");
                 target.Respawn(); yield return .1f;
 
-                actor.combatStyle = BrainrotCombatStyle.Agile; target.TryAttackVariant(0);
+                target.TryAttackVariant(0);
                 while (target.IsAttacking && target.AttackNormalizedTime < target.CurrentAttack.activeStart * .8f) yield return null;
                 Check(!target.IsOrdinaryHitCommitted, "The ordinary evasive archetype does not gain commitment armor");
                 target.ReceiveHit(player, player.weapon.light, target.AimPoint);
                 Check(!target.IsAttacking && target.LastHitDisplacementScale == 1, "The ordinary evasive archetype remains easy to interrupt and fling");
-                actor.combatStyle = BrainrotCombatStyle.Bold; levelField.SetValue(player.Progression, 100);
+                levelField.SetValue(player.Progression, 100);
                 target.Respawn(); yield return .1f; target.TryAttackVariant(0);
                 while (target.IsAttacking && !target.IsOrdinaryHitCommitted) yield return null;
                 target.ReceiveHit(player, player.weapon.light, target.AimPoint);
@@ -177,7 +177,7 @@ namespace SoloLeveling.Combat.Editor
                 dex.SetValue(player.Stats, 110);
                 if (input.BaseSpeedModeEnabled) input.ToggleBaseSpeedMode();
                 Check(input.EffectiveRunSpeed == 25, "Enemy approach is checked against the player's capped25m/s run speed");
-                actor = spawn(10, true, new Vector3(5, .04f, 35.3f)); actor.combatStyle = BrainrotCombatStyle.Bold;
+                actor = spawn(10, true, new Vector3(5, .04f, 35.3f));
                 actor.enabled = true; target = actor.Combat; beforeHP = player.Health.Current;
                 float farStart = Time.time, farUntil = Time.time + 3; bool approachCaptured = false;
                 while (player.Health.Current == beforeHP && Time.time < farUntil)
@@ -192,7 +192,7 @@ namespace SoloLeveling.Combat.Editor
                     + " (advance=" + actor.AdvanceTravelled + ", seconds=" + (Time.time - farStart) + ")");
                 Object.Destroy(actor.gameObject); actors.Remove(actor); resetPlayer(); yield return .15f;
 
-                actor = spawn(10, true, new Vector3(5, .04f, 33)); actor.combatStyle = BrainrotCombatStyle.Bold;
+                actor = spawn(10, true, new Vector3(5, .04f, 33));
                 actor.enabled = true; target = actor.Combat; beforeHP = player.Health.Current;
                 float movingUntil = Time.time + 3;
                 while (!target.IsAttacking && Time.time < movingUntil) yield return null;
@@ -213,7 +213,7 @@ namespace SoloLeveling.Combat.Editor
                 Object.Destroy(actor.gameObject); actors.Remove(actor); resetPlayer(); dex.SetValue(player.Stats, 10); yield return .15f;
 
                 // An actual evasive response must beat the fixed late attack line.
-                actor = spawn(10, true, new Vector3(5, .04f, 32.5f)); actor.combatStyle = BrainrotCombatStyle.Bold;
+                actor = spawn(10, true, new Vector3(5, .04f, 32.5f));
                 actor.enabled = true; target = actor.Combat;
                 float lungeUntil = Time.time + 4;
                 while ((!target.IsAttacking || !actor.AttackHeadingLocked) && Time.time < lungeUntil) yield return null;
@@ -280,17 +280,12 @@ namespace SoloLeveling.Combat.Editor
                 camera.transform.SetPositionAndRotation(cameraPosition, cameraRotation); camera.enabled = cameraBefore;
                 resetPlayer(); yield return .15f;
 
-                // Four existing styles, four authored silhouettes, one shared AI.
+                // Four visual silhouettes exercise the same unified AI.
                 var paths = AssetDatabase.FindAssets("t:Prefab", new[] { BrainrotContentSetup.Prefabs });
-                foreach (BrainrotCombatStyle style in Enum.GetValues(typeof(BrainrotCombatStyle)))
+                for (int sample = 0; sample < 4; sample++)
                 {
-                    GameObject selected = null;
-                    foreach (var guid in paths)
-                    {
-                        var candidate = AssetDatabase.LoadAssetAtPath<GameObject>(AssetDatabase.GUIDToAssetPath(guid));
-                        if (candidate.GetComponent<BrainrotEnemy>().combatStyle == style) { selected = candidate; break; }
-                    }
-                    Check(selected, "An authored silhouette represents existing archetype" + style);
+                    var selected = AssetDatabase.LoadAssetAtPath<GameObject>(AssetDatabase.GUIDToAssetPath(paths[sample]));
+                    Check(selected, "Authored silhouette " + sample);
                     resetPlayer(); actor = Object.Instantiate(selected).GetComponent<BrainrotEnemy>(); actors.Add(actor);
                     actor.enabled = false; actor.freeflowPressure = true; actor.ApplyLevel(10);
                     actor.slamChance = actor.aerialChance = actor.reactiveDodgeChance = actor.seriesChance = 0;
@@ -298,7 +293,7 @@ namespace SoloLeveling.Combat.Editor
                     Place(actor.Combat, new Vector3(5, .04f, 32.4f), Quaternion.Euler(0, 180, 0)); actor.SetHome(actor.transform.position);
                     beforeHP = player.Health.Current; actor.enabled = true; float until = Time.time + 4;
                     while (player.Health.Current == beforeHP && Time.time < until) yield return null;
-                    Check(player.Health.Current < beforeHP, "Archetype" + style + " uses an actual advancing attack to threaten an idle player");
+                    Check(player.Health.Current < beforeHP, "Silhouette " + sample + " uses unified advancing attacks");
                     Object.Destroy(actor.gameObject); actors.Remove(actor); resetPlayer(); yield return .15f;
                 }
 

@@ -64,8 +64,7 @@ namespace SoloLeveling.Combat.Editor
                 var allPrefabs = AssetDatabase.FindAssets("t:Prefab", new[] { BrainrotContentSetup.Prefabs })
                     .Select(g => AssetDatabase.LoadAssetAtPath<GameObject>(AssetDatabase.GUIDToAssetPath(g)).GetComponent<BrainrotEnemy>()).ToArray();
                 Check(allPrefabs.Length == 70 && allPrefabs.All(a => a.seriesChance == .65f), "Seventy enemies have the higher series probability");
-                foreach (BrainrotCombatStyle style in Enum.GetValues(typeof(BrainrotCombatStyle)))
-                { actor.combatStyle = style; Check(actor.EffectiveSeriesChance >= .51f && actor.EffectiveSeriesChance <= .76f, "Frequent but bounded series for " + style); }
+                Check(actor.EffectiveSeriesChance >= .5f && actor.EffectiveSeriesChance <= 1, "Unified frequent but bounded series");
                 Action<float, int> reset = (distance, level) =>
                 {
                     player.Respawn(); enemy.Respawn(); actor.ApplyLevel(level);

@@ -15,6 +15,7 @@ namespace SoloLeveling.Combat
         MaterialPropertyBlock colors;
         bool wasVisible;
         uint cueSequence, pressureSequence;
+        int pressureWindow = -1;
         bool preparationCue, commitmentCue;
         float preparationCueAt;
         CharacterController capsule;
@@ -31,27 +32,31 @@ namespace SoloLeveling.Combat
             if (combat && combat.IsAttacking && !combat.Health.IsDead)
             {
                 var attack = combat.CurrentAttack;
-                float remaining = (attack.activeStart - combat.AttackNormalizedTime) * attack.Duration(combat.EffectiveAttackSpeed);
+                int windowIndex = 0;
+                while (windowIndex + 1 < attack.ContactWindowCount && combat.AttackNormalizedTime > attack.ContactWindow(windowIndex).y)
+                    windowIndex++;
+                Vector2 contact = attack.ContactWindow(windowIndex);
+                float remaining = (contact.x - combat.AttackNormalizedTime) * attack.Duration(combat.EffectiveAttackSpeed);
                 if (enemy && enemy.freeflowPressure)
                 {
-                    if (pressureSequence != combat.AttackSequence)
+                    if (pressureSequence != combat.AttackSequence || pressureWindow != windowIndex)
                     {
                         pressureSequence = combat.AttackSequence;
+                        pressureWindow = windowIndex;
                         preparationCue = commitmentCue = false;
                     }
                     // The small first glint announces the windup. A separate stronger
                     // beat identifies commitment without suggesting an unblockable hit.
                     if (!preparationCue && remaining >= 0)
                     { preparationCue = true; preparationCueAt = Time.time; ShowCue(.8f); }
-                    bool committed = combat.IsOrdinaryHitCommitted || combat.HasAttackArmor
-                        && remaining >= 0 && remaining <= .3f;
+                    bool committed = remaining >= 0 && remaining <= (combat.HasAttackArmor ? .3f : .18f);
                     if (!commitmentCue && committed && Time.time - preparationCueAt >= .06f)
                     { commitmentCue = true; ShowCue(1.3f); }
                 }
                 else if (cueSequence != combat.AttackSequence && remaining >= 0 && remaining <= (combat.IsHeavyAttack ? .3f : .24f))
                 { cueSequence = combat.AttackSequence; ShowCue(combat.IsHeavyAttack ? 1.4f : 1.15f); }
             }
-            else { preparationCue = commitmentCue = false; pressureSequence = 0; }
+            else { preparationCue = commitmentCue = false; pressureSequence = 0; pressureWindow = -1; }
             bool active = combat && !combat.Health.IsDead && combat.IsAttacking &&
                 combat.CurrentAttack.areaRadius > 0 && combat.Animation.TryAttackTime(out _);
             float time = 0;
@@ -68,8 +73,12 @@ namespace SoloLeveling.Combat
             }
             if (!active) return;
             float radius = combat.CurrentAreaRadius;
-            float windupEnd = Mathf.Max(.01f, combat.CurrentAttack.activeStart);
-            float progress = Mathf.Clamp01(time / windupEnd);
+            var current = combat.CurrentAttack;
+            int pulse = 0;
+            while (pulse + 1 < current.ContactWindowCount && time > current.ContactWindow(pulse).y) pulse++;
+            Vector2 pulseWindow = current.ContactWindow(pulse);
+            float previousEnd = pulse > 0 ? current.ContactWindow(pulse - 1).y : 0;
+            float progress = Mathf.InverseLerp(previousEnd, Mathf.Max(previousEnd + .01f, pulseWindow.x), time);
             dangerArea.localScale = Vector3.one * radius;
             // The outside boundary never grows. The inner countdown reaches it just
             // before impact and holds, matching the enemy's suspended preparation.
@@ -78,7 +87,7 @@ namespace SoloLeveling.Combat
             float release = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(.78f, 1, progress));
             Color color = Color.Lerp(new Color(1, .6f, .08f, .7f), new Color(1, .16f, .025f, .9f), progress);
             color = Color.Lerp(color, new Color(1, .86f, .36f, .98f), release * .65f);
-            float fade = 1 - Mathf.InverseLerp(combat.CurrentAttack.activeStart, combat.CurrentAttack.activeEnd, time);
+            float fade = 1 - Mathf.InverseLerp(pulseWindow.x, pulseWindow.y, time);
             color.a *= fade;
             colors.SetColor(BaseColor, color);
             dangerRenderer.SetPropertyBlock(colors);
@@ -102,6 +111,7 @@ namespace SoloLeveling.Combat
             if (progressArea) progressArea.gameObject.SetActive(false);
             wasVisible = false;
             cueSequence = pressureSequence = 0;
+            pressureWindow = -1;
             preparationCue = commitmentCue = false;
         }
     }

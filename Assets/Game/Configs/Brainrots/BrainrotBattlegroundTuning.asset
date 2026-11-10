@@ -1,0 +1,126 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c698989eda2e1c43923fd8116a4a84f, type: 3}
+  m_Name: BrainrotBattlegroundTuning
+  m_EditorClassIdentifier: Assembly-CSharp::SoloLeveling.Combat.BrainrotCombatTuning
+  difficulty: 1
+  easy:
+    attackPauseMultiplier: 2.5
+    additionalAttackPause: {x: 0.7, y: 1}
+    maximumComboLength: 1
+    comboChanceMultiplier: 0.25
+    recoveryMultiplier: 1.6
+    specialCooldownMultiplier: 1.8
+    specialWeightMultiplier: 0.45
+    reactionChanceMultiplier: 0.15
+    reactionDelayMultiplier: 2.2
+    maximumAttackers: 1
+    contactSpacingMultiplier: 2
+  normal:
+    attackPauseMultiplier: 1.5
+    additionalAttackPause: {x: 0.25, y: 0.45}
+    maximumComboLength: 2
+    comboChanceMultiplier: 0.6
+    recoveryMultiplier: 1.3
+    specialCooldownMultiplier: 1.35
+    specialWeightMultiplier: 0.75
+    reactionChanceMultiplier: 0.5
+    reactionDelayMultiplier: 1.5
+    maximumAttackers: 1
+    contactSpacingMultiplier: 1.5
+  hard:
+    attackPauseMultiplier: 1
+    additionalAttackPause: {x: 0, y: 0}
+    maximumComboLength: 3
+    comboChanceMultiplier: 1
+    recoveryMultiplier: 1
+    specialCooldownMultiplier: 1
+    specialWeightMultiplier: 1
+    reactionChanceMultiplier: 1
+    reactionDelayMultiplier: 1
+    maximumAttackers: 2
+    contactSpacingMultiplier: 1
+  nightmare:
+    attackPauseMultiplier: 0.85
+    additionalAttackPause: {x: 0, y: 0}
+    maximumComboLength: 3
+    comboChanceMultiplier: 1.12
+    recoveryMultiplier: 0.9
+    specialCooldownMultiplier: 0.85
+    specialWeightMultiplier: 1.15
+    reactionChanceMultiplier: 1.25
+    reactionDelayMultiplier: 0.85
+    maximumAttackers: 2
+    contactSpacingMultiplier: 0.9
+  decisionInterval: 0.12
+  attackPause: {x: 0.14, y: 0.32}
+  comboChance: 0.82
+  maximumComboLength: 3
+  comboGap: {x: 0.12, y: 0.19}
+  comboRecovery: {x: 0.28, y: 0.46}
+  interruptedRecovery: 0.52
+  minimumContactSpacing: 0.34
+  maximumAttackers: 2
+  supportSpeed: 2.3
+  supportSpacing: 0.7
+  windupAdvance: 3.8
+  headingLockFraction: 0.6
+  rushWarningDistance: 16
+  dashDistance: 3.6
+  dashDuration: 0.26
+  dashCooldown: 0.85
+  reactiveDashChance: 0.4
+  reactionDelay: {x: 0.09, y: 0.17}
+  dashThreatRadius: 4
+  mobilityDashChance: 0.38
+  mobilityDashCooldown: 1.35
+  approachDashMinimumDistance: 5.5
+  airCooldown: 3.2
+  heavyCooldown: 5.2
+  tornadoCooldown: 5.8
+  bullRushCooldown: 8
+  sweepCooldown: 4.2
+  frenzyCooldown: 4.8
+  bodySlamCooldown: 6.2
+  ordinaryWeight: 1
+  airWeight: 1.3
+  heavyWeight: 1.2
+  tornadoWeight: 1.35
+  bullRushWeight: 1.05
+  sweepWeight: 1.15
+  frenzyWeight: 1.3
+  bodySlamWeight: 1.2
+  recentActionWeight: 0.12
+  airTravel: 4.6
+  airLandingClearance: 1.25
+  tornadoTravel: 4.5
+  tornadoRecoveryTravel: 1.2
+  frenzyTravel: 2.4
+  bodySlamTravel: 5
+  lightOvershoot: 0.35
+  meleeBodyClearance: 1.75
+  bullRetreatDistance: 3.2
+  bullRetreatDuration: 0.26
+  bullRetreatPause: 0.12
+  bullRetreatSearchAngle: 30
+  bullRushDistance: 10.5
+  bullRushRecoveryTravel: 1.3
+  wallStagger: 0.35
+  heldGuardTime: 1
+  playerChainInterval: 1.5
+  playerChainThreshold: 3
+  missedAttackPunishWindow: 0.85
+  retreatSpeedThreshold: 1.6
+  animationAmplitude: 1
+  squashHeight: 0.62
+  stretchHeight: 1.4
+  jumpHeightMultiplier: 1
