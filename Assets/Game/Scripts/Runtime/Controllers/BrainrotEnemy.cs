@@ -114,7 +114,7 @@ namespace SoloLeveling.Combat
         float nextReactiveDodge, dodgeReactionAt, nextMobilityDash, comboReadyAt, comboExpiresAt;
         float lastPressureContactAt = -100, rushPauseUntil, rushExpiresAt, pendingDashDistance;
         float guardHeldSince = -1, lastPlayerAttackAt = -100, punishMissUntil, retreatSpeed, observedDistanceAt, observedDistance;
-        float advanceDistance, previousPlannedTravel;
+        float advanceDistance, previousPlannedTravel, advanceTargetRadius;
         int lastAttackVariant = -1, previousAttackVariant = -1, orbitSign, comboCount, comboNext, playerChainCount;
         int pendingDashAttack = NoAttack, pressureContactWindow = -1;
         uint observedAttackSequence, observedCompletedSequence, startedSequence, advanceSequence, pressureContactSequence, pendingDodgeSequence;
@@ -835,6 +835,31 @@ namespace SoloLeveling.Combat
             return viewport.z > 0 && viewport.x >= .02f && viewport.x <= .98f && viewport.y >= .02f && viewport.y <= .98f;
         }
         static float Envelope(float normalized, float from, float to) => Mathf.SmoothStep(0, 1, Mathf.InverseLerp(from, to, normalized));
+
+        internal float ContactCueNormalizedTime(Vector2 window)
+        {
+            if (!combat || !combat.IsAttacking || combat.IsHeavyAttack || combat.ComboIndex != 5 || !target) return window.x;
+            Vector3 delta = target.transform.position - transform.position; delta.y = 0;
+            Vector3 heading = advanceHeading.sqrMagnitude > .001f ? advanceHeading : transform.forward;
+            float along = Vector3.Dot(delta, heading);
+            float radius = combat.CurrentAreaRadius + advanceTargetRadius;
+            float sidewaysSquared = Mathf.Max(0, delta.sqrMagnitude - along * along);
+            if (sidewaysSquared >= radius * radius) return window.x; // Target has left the straight charge path.
+
+            float needed = Mathf.Max(0, along - Mathf.Sqrt(radius * radius - sidewaysSquared));
+            float travel = Mathf.Max(.01f, tuning ? tuning.bullRushDistance : 10.5f);
+            float progress = Mathf.Clamp01(Envelope(combat.AttackNormalizedTime, window.x, window.y) + needed / travel);
+            float low = window.x, high = window.y;
+            // Invert the same acceleration envelope used for real actor travel.
+            // Eight bounded steps cost little and do not sample or modify Animator poses.
+            for (int i = 0; i < 8; i++)
+            {
+                float middle = (low + high) * .5f;
+                if (Envelope(middle, window.x, window.y) < progress) low = middle;
+                else high = middle;
+            }
+            return (low + high) * .5f;
+        }
         public bool MoveAttack(float normalized, float previousNormalized)
         {
             if (!combat || !combat.IsAttacking || !controller || !controller.enabled) return true;
@@ -848,6 +873,9 @@ namespace SoloLeveling.Combat
                 delta.y = 0;
                 advanceHeading = delta.sqrMagnitude > .001f ? delta.normalized : transform.forward;
                 advanceDistance = freeflowPressure ? Mathf.Min(AdvanceBudget, Mathf.Max(0, delta.magnitude - MeleeDistance)) : 0;
+                var targetCapsule = target ? target.GetComponent<CharacterController>() : null;
+                advanceTargetRadius = targetCapsule ? targetCapsule.radius * Mathf.Max(Mathf.Abs(target.transform.lossyScale.x),
+                    Mathf.Abs(target.transform.lossyScale.z)) : .4f;
             }
             if (knockback && knockback.BlocksActions) return true;
             float commit = attack.activeStart * (tuning ? tuning.headingLockFraction : AttackCommitFraction);

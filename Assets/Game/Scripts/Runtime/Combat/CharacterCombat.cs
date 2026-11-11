@@ -20,7 +20,10 @@ namespace SoloLeveling.Combat
         [Header("Deflect")]
         [Range(.05f, .4f)] public float deflectWindow = .18f;
         [Min(.1f)] public float deflectCooldown = .48f;
+        [Tooltip("NPC release debounce. Player fresh presses are limited by deflectCooldown instead.")]
         [Min(0)] public float deflectReleaseToRearm = .18f;
+        [Tooltip("Maximum closing-frame allowance for swept hit contacts; holding guard never rearms it.")]
+        [Range(0, .05f)] public float deflectContactGrace = 1f / 30f;
         [Tooltip("Minimum fraction of incoming HP damage through a player's held guard. A timed deflect takes no HP damage.")]
         [Range(0, 1)] public float playerBlockChipFraction = .1f;
         [Min(0)] public float inputBuffer = .3f;
@@ -322,7 +325,8 @@ namespace SoloLeveling.Combat
                 LastResult = "Guard cancel";
                 Animation.GuardImmediately();
             }
-            if (CanAct && !IsAttacking && !IsDodging && Time.time >= nextDeflect && Time.time - guardReleased >= deflectReleaseToRearm)
+            if (CanAct && !IsAttacking && !IsDodging && Time.time >= nextDeflect
+                && (player || Time.time - guardReleased >= deflectReleaseToRearm))
             { deflectUntil = Time.time + deflectWindow; nextDeflect = Time.time + deflectCooldown; }
             if (player && CanAct && !IsAttacking && !IsDodging && !player.UIInputBlocked)
                 FaceGuardThreat(player.SelectGuardThreat(Mathf.Max(assistRange, 8)));
@@ -469,7 +473,11 @@ namespace SoloLeveling.Combat
             bool frontal = Vector3.Dot(transform.forward, incoming.normalized) >= Mathf.Cos(weapon.guardHalfAngle * Mathf.Deg2Rad);
             if (IsGuarding && (player || frontal))
             {
-                if (DeflectReady)
+                // Weapon/actor contacts sweep the traversed frame, including a
+                // window crossed between samples. Give a player's closing parry
+                // frame the same treatment; release/consumption clears this clock.
+                bool closingFrame = player && Time.time - Mathf.Min(Time.deltaTime, deflectContactGrace) <= deflectUntil;
+                if (DeflectReady || closingFrame)
                 {
                     // A fresh timed guard may counter a rear strike without requiring
                     // the camera to spin. Holding guard after this window never tracks.
@@ -481,11 +489,16 @@ namespace SoloLeveling.Combat
                     if (!attacker.HasAttackArmor) attacker.Feel?.Parried(point);
                     Feel?.Parried(point);
                     Animation.Reaction(true);
-                    // Recover the ready pose sooner; the separate deflect clock, attack
-                    // playback speed and guard-release requirement remain unchanged.
+                    // Keep the guard reaction brief so the player can answer the
+                    // next threat with another deliberate fresh press.
                     reactionUntil = Time.time + (player ? .1f : .22f);
                     if (player)
-                    { parryFollowupUntil = Time.time + parryFollowupWindow; parryTarget = attacker; }
+                    {
+                        // A successful counter must not leave a hidden lockout
+                        // longer than the next coordinated enemy's response gap.
+                        nextDeflect = Mathf.Min(nextDeflect, reactionUntil);
+                        parryFollowupUntil = Time.time + parryFollowupWindow; parryTarget = attacker;
+                    }
                     Posture.Pressure();
                     CombatFeedback.Emit(HitResult.Deflected, point, -incoming);
                     return HitResult.Deflected;

@@ -36,7 +36,8 @@ namespace SoloLeveling.Combat
                 while (windowIndex + 1 < attack.ContactWindowCount && combat.AttackNormalizedTime > attack.ContactWindow(windowIndex).y)
                     windowIndex++;
                 Vector2 contact = attack.ContactWindow(windowIndex);
-                float remaining = (contact.x - combat.AttackNormalizedTime) * attack.Duration(combat.EffectiveAttackSpeed);
+                float cueTime = enemy ? enemy.ContactCueNormalizedTime(contact) : contact.x;
+                float remaining = (cueTime - combat.AttackNormalizedTime) * attack.Duration(combat.EffectiveAttackSpeed);
                 if (enemy && enemy.freeflowPressure)
                 {
                     if (pressureSequence != combat.AttackSequence || pressureWindow != windowIndex)
@@ -49,7 +50,7 @@ namespace SoloLeveling.Combat
                     // beat identifies commitment without suggesting an unblockable hit.
                     if (!preparationCue && remaining >= 0)
                     { preparationCue = true; preparationCueAt = Time.time; ShowCue(.8f); }
-                    bool committed = remaining >= 0 && remaining <= (combat.HasAttackArmor ? .3f : .18f);
+                    bool committed = remaining >= 0 && remaining <= .18f;
                     if (!commitmentCue && committed && Time.time - preparationCueAt >= .06f)
                     { commitmentCue = true; ShowCue(1.3f); }
                 }

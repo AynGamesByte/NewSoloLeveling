@@ -74,13 +74,16 @@ namespace SoloLeveling.Combat.Editor
                 deadline = EditorApplication.timeSinceStartup + 200;
                 bool presentation = SessionState.GetBool(Pending + ".Presentation", false);
                 bool difficulty = SessionState.GetBool(Pending + ".Difficulty", false);
+                bool parry = SessionState.GetBool(Pending + ".ParryAudit", false);
                 activeReport = presentation ? "Library/BrainrotPolish/" + SessionState.GetString(Pending + ".Label", "Review") + "/Report.txt"
-                    : difficulty ? "Library/BrainrotDifficulty/PlayMode.txt" : Report;
-                routine = presentation ? ReviewPresentation() : difficulty ? DifficultyExercise()
+                    : difficulty ? "Library/BrainrotDifficulty/PlayMode.txt"
+                    : parry ? "Library/ParryReliability/" + SessionState.GetString(Pending + ".ParryLabel", "Review") + ".txt" : Report;
+                routine = presentation ? ReviewPresentation() : difficulty ? DifficultyExercise() : parry ? ParryAudit()
                     : SessionState.GetBool(Pending + ".RushOnly", false) ? RushExercise() : Exercise();
                 SessionState.SetBool(Pending + ".Presentation", false);
                 SessionState.SetBool(Pending + ".RushOnly", false);
                 SessionState.SetBool(Pending + ".Difficulty", false);
+                SessionState.SetBool(Pending + ".ParryAudit", false);
             }
             if (state == PlayModeStateChange.EnteredEditMode && SessionState.GetBool(Pending + ".Restore", false))
             {
