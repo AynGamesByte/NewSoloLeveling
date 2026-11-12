@@ -1,0 +1,6 @@
+Actual Unity Play Mode observations:
+Initial session frames 92496 -> 391448; timeScale=1; live particles=1384.
+Final Game View captured at frame340830; timeScale=1; live particles=1400.
+11_ActualGameView.png is an actual Game View returning from the forest.
+Editor had already returned to Edit Mode before the final exit request (frame34/particles0); that Edit Mode reading is not a runtime result.
+No temporary camera/player changes were saved. runInBackground restored=false.
