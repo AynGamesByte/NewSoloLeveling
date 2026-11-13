@@ -4,13 +4,15 @@ using UnityEngine.InputSystem;
 
 namespace SoloLeveling.Combat
 {
-    // The editable hierarchy is authored by CharacterProgressionSetup, never built at runtime.
+    // Editable hierarchies are authored in the Editor, never built at runtime.
     public sealed class CharacterProgressionUI : MonoBehaviour
     {
         public CharacterCombat player;
         public GameObject panel;
         public UnityEngine.UI.Text summary, strengthValue, dexterityValue, postureValue, vitalityValue, equipment;
         public UnityEngine.UI.Button strengthButton, dexterityButton, postureButton, vitalityButton, closeButton;
+        [Header("Optional styled progression view")]
+        public RobloxProgressionView styledView;
         [Header("Prototype progression test")]
         public bool enableTestProgression;
         public UnityEngine.UI.Button testProgressionButton;
@@ -45,8 +47,8 @@ namespace SoloLeveling.Combat
         }
         void Bind()
         {
-            if (bound || !player || !panel || !summary || !strengthValue || !dexterityValue || !postureValue
-                || !vitalityValue || !equipment || !strengthButton
+            if (bound || !player || !panel || (styledView ? !styledView.Ready : !summary || !strengthValue || !dexterityValue || !postureValue
+                || !vitalityValue || !equipment) || !strengthButton
                 || !dexterityButton || !postureButton || !vitalityButton || !closeButton) return;
             stats = player.GetComponent<CharacterStats>();
             progression = player.GetComponent<CharacterProgression>();
@@ -93,10 +95,14 @@ namespace SoloLeveling.Combat
             }
         }
         void Close() => SetOpen(false);
-        void SpendStrength() => progression.TrySpendPoint(CharacterAttribute.Strength);
-        void SpendDexterity() => progression.TrySpendPoint(CharacterAttribute.Dexterity);
-        void SpendPosture() => progression.TrySpendPoint(CharacterAttribute.Posture);
-        void SpendVitality() => progression.TrySpendPoint(CharacterAttribute.Vitality);
+        void SpendStrength() => Spend(CharacterAttribute.Strength);
+        void SpendDexterity() => Spend(CharacterAttribute.Dexterity);
+        void SpendPosture() => Spend(CharacterAttribute.Posture);
+        void SpendVitality() => Spend(CharacterAttribute.Vitality);
+        void Spend(CharacterAttribute attribute)
+        {
+            if (progression.TrySpendPoint(attribute) && styledView) styledView.PlayUpgrade(attribute);
+        }
         public void GrantTestLevels()
         {
             if (!Application.isPlaying || !enableTestProgression || !bound || !progression) return;
@@ -115,22 +121,32 @@ namespace SoloLeveling.Combat
         void Refresh()
         {
             if (!bound) return;
-            summary.text = $"LEVEL {progression.Level}    XP {progression.Experience}/{progression.ExperienceToNextLevel}\nPOINTS AVAILABLE  {progression.UnspentPoints}";
-            strengthValue.text = $"STRENGTH     {stats.Strength}  / DAMAGE";
-            dexterityValue.text = $"DEXTERITY    {stats.Dexterity}  / SPEED";
-            postureValue.text = $"POSTURE      {stats.Posture}";
-            vitalityValue.text = $"VITALITY     {stats.Vitality}";
-            var weapon = player.weapon;
-            equipment.text = $"MAX HP {stats.MaximumHealth:0}    MAX POSTURE {stats.MaximumPosture:0}\n"
-                + (input ? $"RUN {input.EffectiveRunSpeed:0.0}{(input.BaseSpeedModeEnabled ? " BASE [T]" : "")}   DODGE x{stats.DodgeSpeedMultiplier:0.00}\n" : "")
-                + (weapon ? $"WEAPON REQUIRES STR {weapon.requiredStrength:0} / DEX {weapon.requiredDexterity:0}\n"
-                    + $"DAMAGE x{player.WeaponDamageMultiplier:0.00}    ATTACK SPEED x{player.EffectiveAttackSpeed:0.00}"
-                    + (weapon.MeetsRequirements(player.Strength, player.Dexterity) ? "" : "\nREQUIREMENTS NOT MET — PENALTIES ACTIVE") : "");
+            if (styledView) styledView.Present(player, stats, progression, input);
+            else
+            {
+                summary.text = $"LEVEL {progression.Level}    XP {progression.Experience}/{progression.ExperienceToNextLevel}\nPOINTS AVAILABLE  {progression.UnspentPoints}";
+                strengthValue.text = $"STRENGTH     {stats.Strength}  / DAMAGE";
+                dexterityValue.text = $"DEXTERITY    {stats.Dexterity}  / SPEED";
+                postureValue.text = $"POSTURE      {stats.Posture}";
+                vitalityValue.text = $"VITALITY     {stats.Vitality}";
+                var weapon = player.weapon;
+                equipment.text = $"MAX HP {stats.MaximumHealth:0}    MAX POSTURE {stats.MaximumPosture:0}\n"
+                    + (input ? $"RUN {input.EffectiveRunSpeed:0.0}{(input.BaseSpeedModeEnabled ? " BASE [T]" : "")}   DODGE x{stats.DodgeSpeedMultiplier:0.00}\n" : "")
+                    + (weapon ? $"WEAPON REQUIRES STR {weapon.requiredStrength:0} / DEX {weapon.requiredDexterity:0}\n"
+                        + $"DAMAGE x{player.WeaponDamageMultiplier:0.00}    ATTACK SPEED x{player.EffectiveAttackSpeed:0.00}"
+                        + (weapon.MeetsRequirements(player.Strength, player.Dexterity) ? "" : "\nREQUIREMENTS NOT MET — PENALTIES ACTIVE") : "");
+            }
             bool available = progression.UnspentPoints > 0;
             strengthButton.interactable = available && stats.Strength < int.MaxValue;
             dexterityButton.interactable = available && stats.Dexterity < int.MaxValue;
             postureButton.interactable = available && stats.Posture < int.MaxValue;
             vitalityButton.interactable = available && stats.Vitality < int.MaxValue;
+            if (styledView && IsOpen && EventSystem.current)
+            {
+                var focused = EventSystem.current.currentSelectedGameObject;
+                var selected = focused ? focused.GetComponent<UnityEngine.UI.Selectable>() : null;
+                if (!focused || selected && !selected.IsInteractable()) EventSystem.current.SetSelectedGameObject(closeButton.gameObject);
+            }
             if (testProgressionButton)
             {
                 testProgressionButton.gameObject.SetActive(enableTestProgression);

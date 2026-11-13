@@ -9,6 +9,11 @@ namespace SoloLeveling.Combat
         public BrainrotEnemy[] prefabs;
         public Transform[] spawnPoints;
         [Min(0)] public int population = 12;
+        [Header("Biome window")]
+        [Tooltip("Ordered biome shared by all of its local level bands. Used when the spawner enables whole-biome streaming.")]
+        [Min(0)] public int biomeIndex;
+        // Null uses legacy distance streaming; true fills the entire biome; false keeps it outside the window.
+        internal bool? BiomeWindowInterest { get; set; }
         [Header("Local encounters")]
         [Range(1, 3)] public int maximumGroupSize = 1;
         [Range(0, 1)] public float pairChance;
@@ -27,6 +32,7 @@ namespace SoloLeveling.Combat
         [Range(0, 1)] public float empoweredPopulationFraction = .5f;
         [Min(0)] public int empoweredUnlockOffset = 5;
         [Range(.1f, 1)] public float empoweredMinimumPlayerLevelRatio = .7f;
+        [Tooltip("No new residents inside this horizontal radius around the player, including initial fill and replacements.")]
         [Min(0)] public float minimumPlayerDistance = 8;
         public LayerMask groundMask = 1 << 10;
         public LayerMask clearanceMask = (1 << 10) | (1 << 9);
@@ -152,12 +158,21 @@ namespace SoloLeveling.Combat
 
         bool Nearby(Encounter encounter, CharacterCombat player)
         {
-            return NearbyPoint(encounter.point, player);
+            if (NearbyPoint(encounter.point, player)) return true;
+            // A first-time encounter can use another authored home in its band.
+            // Established encounters retain their home while waiting for the player to leave.
+            if (encounter.spawnedMask != 0) return false;
+            for (int i = encounter.firstPoint; i < encounter.endPoint; i++)
+                if (NearbyPoint(validPoints[i], player)) return true;
+            return false;
         }
 
         bool NearbyPoint(Transform point, CharacterCombat player)
         {
             if (!point) return false;
+            if (player && HorizontalDistanceSquared(point.position, player.transform.position)
+                < minimumPlayerDistance * minimumPlayerDistance) return false;
+            if (BiomeWindowInterest.HasValue) return BiomeWindowInterest.Value;
             return !player || spawnActivationDistance <= 0 ||
                 HorizontalDistanceSquared(point.position, player.transform.position) <= spawnActivationDistance * spawnActivationDistance;
         }
@@ -208,6 +223,12 @@ namespace SoloLeveling.Combat
             for (int i = 0; i < residents.Count; i++)
             {
                 var enemy = residents[i].enemy;
+                if (BiomeWindowInterest.HasValue)
+                {
+                    if (BiomeWindowInterest.Value) enemy.SetSimulationSuspended(false);
+                    else if (enemy.CanSuspendSimulation) enemy.SetSimulationSuspended(true);
+                    continue;
+                }
                 float distance = player ? HorizontalDistanceSquared(enemy.transform.position, player.transform.position) : 0;
                 if (!player || spawnActivationDistance <= 0 || distance <= wake * wake)
                 {
@@ -302,7 +323,8 @@ namespace SoloLeveling.Combat
                         if (!Physics.Raycast(candidate + Vector3.up * 3, Vector3.down, out var ground, 8,
                             groundMask, QueryTriggerInteraction.Ignore) || ground.normal.y < .7f) continue;
                         Vector3 position = ground.point + Vector3.up * .06f;
-                        if (player && (position - player.transform.position).sqrMagnitude < minimumPlayerDistance * minimumPlayerDistance) continue;
+                        if (player && HorizontalDistanceSquared(position, player.transform.position)
+                            < minimumPlayerDistance * minimumPlayerDistance) continue;
                         Vector3 capsuleCenter = position + point.rotation * center;
                         if (Physics.CheckCapsule(capsuleCenter - Vector3.up * halfSegment,
                             capsuleCenter + Vector3.up * halfSegment, radius,

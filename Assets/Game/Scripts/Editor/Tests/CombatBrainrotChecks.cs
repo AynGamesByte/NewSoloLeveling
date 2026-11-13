@@ -47,7 +47,7 @@ namespace SoloLeveling.Combat.Editor
             yield return .9f;
             Check(spawner.SpawnedTotal == first, "Startup does not instantiate a population burst inside two seconds");
             yield return 1.2f;
-            Check(spawner.SpawnedTotal == first + 1, "The next queued enemy appears after the global two-second interval");
+            Check(spawner.SpawnedTotal == first + 1, "The next queued enemy appears after its zone's two-second interval");
             spawner.enabled = false;
             input.enabled = false;
             foreach (var existing in Object.FindObjectsByType<BrainrotEnemy>(FindObjectsSortMode.None)) Object.Destroy(existing.gameObject);
@@ -208,16 +208,17 @@ namespace SoloLeveling.Combat.Editor
                     zones[i].spawnPoints = new[] { forestPoints[i * 8], forestPoints[i * 8 + 3], forestPoints[i * 8 + 5] };
                 }
                 var scheduler = queueTest.AddComponent<BrainrotSpawner>(); scheduler.zones = zones; scheduler.player = player;
-                scheduler.startupPopulation = 0; scheduler.spawnInterval = .2f; scheduler.populationReviewInterval = 1;
+                scheduler.startupPopulation = 0; scheduler.startupSpawnInterval = .2f; scheduler.spawnInterval = .2f; scheduler.populationReviewInterval = 1;
                 yield return .08f;
-                Check(scheduler.SpawnedTotal == 1 && scheduler.QueuedCount == 3, "Multiple deficient zones still spawn only one enemy per scheduler tick");
+                Check(scheduler.SpawnedTotal >= 1 && scheduler.SpawnedTotal <= 2 && zones.All(z => z.ActiveCount <= 1)
+                    && scheduler.QueuedCount == 4 - scheduler.SpawnedTotal, "Each zone starts without consuming another zone's spawn interval");
                 scheduler.ReconcilePopulation();
-                Check(scheduler.QueuedCount == 3, "Repeated reviews count queued requests and do not duplicate deficits");
+                Check(scheduler.QueuedCount == 4 - scheduler.SpawnedTotal, "Repeated reviews count queued requests and do not duplicate deficits");
                 yield return .21f;
-                Check(zones[0].ActiveCount == 2 && zones[1].ActiveCount == 0, "Nearest encounter queue fills the nearer zone first");
+                Check(zones[0].ActiveCount == 2 && zones[1].ActiveCount == 2, "Both zones fill on their own intervals");
                 yield return .65f;
                 Check(zones[0].ActiveCount == 2 && zones[1].ActiveCount == 2 && scheduler.QueuedCount == 0,
-                    "Independent zones reach their caps through the shared staggered queue");
+                    "Independent zones retain their own population caps");
                 var victim = zones[0].GetComponentInChildren<BrainrotEnemy>(); victim.Combat.Health.Damage(99999);
                 Check(zones[0].ActiveCount == 1, "A defeated enemy immediately leaves its zone's living population count");
                 scheduler.ReconcilePopulation();
