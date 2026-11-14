@@ -219,7 +219,7 @@ namespace SoloLeveling.Combat.Editor
             foreach(string path in AssetDatabase.FindAssets("t:Prefab",new[]{Library}).Select(AssetDatabase.GUIDToAssetPath))
             {
                 var go=Get(path);prefabs++;
-                if(go.GetComponentsInChildren<Renderer>(true).Any(r=>r.sharedMaterials.Length!=1||r.sharedMaterial!=atlas))problems.Add("Material mismatch: "+path);
+                if(go.GetComponentsInChildren<Renderer>(true).Any(r=>r.sharedMaterials.Length!=1||!r.sharedMaterial||r.sharedMaterial.mainTexture!=atlas.mainTexture||r.sharedMaterial.shader!=atlas.shader))problems.Add("Palette/shader mismatch: "+path);
                 if(go.GetComponentsInChildren<MeshFilter>(true).Any(f=>!f.sharedMesh))problems.Add("Missing mesh: "+path);
             }
             File.WriteAllText(ArtReview+"/ArtValidation.txt","Existing Nature prefab GUIDs preserved="+retained+"\nCubeBiomes prefabs checked="+prefabs+"\n"+

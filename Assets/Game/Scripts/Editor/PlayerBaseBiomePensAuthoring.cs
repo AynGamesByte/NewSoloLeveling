@@ -108,7 +108,7 @@ namespace SoloLeveling.Combat.Editor
 
         static void PreparePalette()
         {
-            surface = AssetDatabase.LoadAssetAtPath<Material>(PaletteRoot + "/Materials/PrismStuds.mat");
+            surface = AssetDatabase.LoadAssetAtPath<Material>(WorldPaletteMigration.BaseMaterialPath);
             font = AssetDatabase.LoadAssetAtPath<Font>(FontRoot + "/HubSigns_RobotoMedium.ttf");
             lettering = AssetDatabase.LoadAssetAtPath<Material>(FontRoot + "/HubSigns_Depth.mat");
             if (!surface || !font || !lettering) throw new InvalidOperationException("Existing hub palette or sign font is missing.");
@@ -129,7 +129,8 @@ namespace SoloLeveling.Combat.Editor
                         if (!source) throw new InvalidOperationException("Missing shared cube geometry.");
                         mesh = Object.Instantiate(source);
                         mesh.name = "PenCube_DarkGreen";
-                        mesh.uv = Enumerable.Repeat(new Vector2(2.5f / 8, 3.5f / 4), mesh.vertexCount).ToArray();
+                        mesh.uv = Enumerable.Repeat(WorldPaletteMigration.ResolveUV("Hub", "DarkGreen",
+                            new Vector2(2.5f / 8, 3.5f / 4)), mesh.vertexCount).ToArray();
                         AssetDatabase.CreateAsset(mesh, path);
                     }
                 }
@@ -152,7 +153,7 @@ namespace SoloLeveling.Combat.Editor
             return result;
         }
 
-        static void Block(Transform parent, string name, string color, Vector3 at, Vector3 scale, bool solid = false)
+        static GameObject Block(Transform parent, string name, string color, Vector3 at, Vector3 scale, bool solid = false)
         {
             var t = Group(parent, name);
             t.localPosition = at;
@@ -164,6 +165,15 @@ namespace SoloLeveling.Combat.Editor
             renderer.reflectionProbeUsage = ReflectionProbeUsage.Off;
             if (solid) t.gameObject.AddComponent<BoxCollider>();
             GameObjectUtility.SetStaticEditorFlags(t.gameObject, StaticEditorFlags.BatchingStatic);
+            return t.gameObject;
+        }
+
+        static void WorldSwatch(GameObject block, string swatch)
+        {
+            var source = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Base/BiomePalette/" + swatch + ".prefab");
+            if (!source) throw new InvalidOperationException("Missing biome swatch: " + swatch);
+            block.GetComponent<MeshFilter>().sharedMesh = source.GetComponent<MeshFilter>().sharedMesh;
+            block.GetComponent<MeshRenderer>().sharedMaterial = source.GetComponent<MeshRenderer>().sharedMaterial;
         }
 
         static void Label(Transform parent, string name, string text, Vector3 at, float size)
@@ -191,7 +201,9 @@ namespace SoloLeveling.Combat.Editor
             {
                 var floor = Group(root, "Ground");
                 Block(floor, "Low square foundation", spec.Edge, new Vector3(0, .06f, 0), new Vector3(HalfWidth * 2, .12f, HalfDepth * 2), true);
-                Block(floor, "Biome ground", spec.Ground, new Vector3(0, .15f, 0), new Vector3(5.22f, .06f, 11.22f), true);
+                var ground = Block(floor, "Biome ground", spec.Ground, new Vector3(0, .15f, 0), new Vector3(5.22f, .06f, 11.22f), true);
+                if (spec.Id == "Forest") WorldSwatch(ground, "Meadow01");
+                else if (spec.Id == "Conifer") WorldSwatch(ground, "PineGround");
                 Fence(root, spec);
                 var scenery = Group(root, "Simple biome shapes - keep centre empty");
                 Dress(scenery, spec.Id);
@@ -228,14 +240,15 @@ namespace SoloLeveling.Combat.Editor
             Block(parent, "Biome colour post cap", spec.Cap, new Vector3(x, 1.3f, z), new Vector3(.46f, .12f, .46f));
         }
 
-        static void Tree(Transform parent, float x, float z, string trunk, string leaves, string top, float scale = 1)
+        static void Tree(Transform parent, float x, float z, string trunk, string leaves, string top, float scale = 1, bool summer = false)
         {
             var tree = Group(parent, "Block tree");
             tree.localPosition = new Vector3(x, .18f, z);
             tree.localScale = Vector3.one * scale;
             Block(tree, "Square trunk", trunk, new Vector3(0, .95f, 0), new Vector3(.36f, 1.9f, .36f), true);
-            Block(tree, "Large cube canopy", leaves, new Vector3(0, 2.05f, 0), new Vector3(1.65f, 1.1f, 1.65f));
-            Block(tree, "Top cube canopy", top, new Vector3(.12f, 2.78f, .08f), new Vector3(1.1f, .4f, 1.1f));
+            var canopy = Block(tree, "Large cube canopy", leaves, new Vector3(0, 2.05f, 0), new Vector3(1.65f, 1.1f, 1.65f));
+            var crown = Block(tree, "Top cube canopy", top, new Vector3(.12f, 2.78f, .08f), new Vector3(1.1f, .4f, 1.1f));
+            if (summer) { WorldSwatch(canopy, "Canopy03"); WorldSwatch(crown, "Canopy04"); }
         }
 
         static void Pine(Transform parent, float x, float z, bool snow, float scale = 1)
@@ -247,7 +260,8 @@ namespace SoloLeveling.Combat.Editor
             for (int tier = 0; tier < 3; tier++)
             {
                 float width = 1.75f - tier * .45f;
-                Block(tree, "Square foliage tier", snow ? "Ice" : "DarkGreen", new Vector3(0, 1.25f + tier * .68f, 0), new Vector3(width, .72f, width));
+                var foliage = Block(tree, "Square foliage tier", snow ? "Ice" : "DarkGreen", new Vector3(0, 1.25f + tier * .68f, 0), new Vector3(width, .72f, width));
+                WorldSwatch(foliage, (snow ? "Fir" : "Pine") + (tier + 2).ToString("00"));
                 if (snow) Block(tree, "Flat snow cap", "White", new Vector3(0, 1.64f + tier * .68f, 0), new Vector3(width + .05f, .12f, width + .05f));
             }
         }
@@ -272,8 +286,8 @@ namespace SoloLeveling.Combat.Editor
             switch (biome)
             {
                 case "Forest":
-                    Tree(parent, -1.55f, 3.9f, "Wood", "Emerald", "Leaf");
-                    Tree(parent, 1.65f, 4.3f, "Wood", "Leaf", "Mint", .73f);
+                    Tree(parent, -1.55f, 3.9f, "Wood", "Emerald", "Leaf", summer: true);
+                    Tree(parent, 1.65f, 4.3f, "Wood", "Leaf", "Mint", .73f, true);
                     Rock(parent, "Stone", new Vector3(-1.9f, .45f, -3.7f), new Vector3(.8f, .55f, .9f));
                     break;
                 case "Conifer":

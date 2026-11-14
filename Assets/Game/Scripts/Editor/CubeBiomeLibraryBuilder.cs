@@ -151,7 +151,7 @@ namespace SoloLeveling.Combat.Editor
                     pb.Refresh();
                     mesh = Object.Instantiate(pb.GetComponent<MeshFilter>().sharedMesh);
                     mesh.name = name + "_Cube";
-                    var uv = new Vector2((x + .5f) / 128f, 1f - (y + .5f) / 128f);
+                    var uv = WorldPaletteMigration.ResolveUV("World", name, new Vector2((x + .5f) / 128f, 1f - (y + .5f) / 128f));
                     mesh.uv = Enumerable.Repeat(uv, mesh.vertexCount).ToArray();
                     AssetDatabase.CreateAsset(mesh, meshPath);
                 }
@@ -161,7 +161,7 @@ namespace SoloLeveling.Combat.Editor
             try
             {
                 go.AddComponent<MeshFilter>().sharedMesh = mesh;
-                go.AddComponent<MeshRenderer>().sharedMaterial = atlas;
+                go.AddComponent<MeshRenderer>().sharedMaterial = WorldPaletteMigration.SwatchMaterial(name, atlas);
                 go.AddComponent<BoxCollider>();
                 Save(go, path);
                 Cubes[name] = AssetDatabase.LoadAssetAtPath<GameObject>(path);
@@ -405,7 +405,8 @@ namespace SoloLeveling.Combat.Editor
                     foreach (var r in rs)
                     {
                         foreach (var mat in r.sharedMaterials) materials.Add(mat);
-                        if (r.sharedMaterials.Length != 1 || r.sharedMaterial != material) errors.Add(path + " material mismatch");
+                        if (r.sharedMaterials.Length != 1 || !r.sharedMaterial || r.sharedMaterial.mainTexture != material.mainTexture
+                            || r.sharedMaterial.shader != material.shader) errors.Add(path + " palette/shader mismatch");
                         var mesh = r.GetComponent<MeshFilter>().sharedMesh;
                         if (!mesh || !AssetDatabase.Contains(mesh) || mesh.vertexCount != 24 || mesh.triangles.Length != 36)
                             errors.Add(path + " nonpersistent/noncube mesh " + r.name);

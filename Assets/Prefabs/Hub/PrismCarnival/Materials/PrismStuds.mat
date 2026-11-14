@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: PrismStuds
-  m_Shader: {fileID: 4800000, guid: 19ff942cfa1d6864db88e8e6261be630, type: 3}
+  m_Shader: {fileID: 4800000, guid: d83aeb9e521a4d645ba82a34002732b5, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -24,17 +24,28 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
     - _BaseMap:
-        m_Texture: {fileID: 2800000, guid: 47db850ce4addad45987d9a55d1e5ea2, type: 3}
+        m_Texture: {fileID: 2800000, guid: ada4b93d0ab6f074da8905a9decaad5c, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _StudNormalMap:
+        m_Texture: {fileID: 2800000, guid: 60c8ff168fcfdeb44aca12069fbeb013, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _StudTex:
-        m_Texture: {fileID: 2800000, guid: de1cc726fd919e8498bdbf2dfeed4eee, type: 3}
+        m_Texture: {fileID: 2800000, guid: 60c8ff168fcfdeb44aca12069fbeb013, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
+    - _Metallic: 0
+    - _Smoothness: 0.15
     - _StudScale: 3.5
+    - _StudSize: 3.12
+    - _StudSpace: 0
+    - _StudStrength: 1
+    - _StudsPerTile: 1
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
+    - _StudOffset: {r: 0, g: 0, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

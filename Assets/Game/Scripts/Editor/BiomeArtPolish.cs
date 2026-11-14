@@ -55,14 +55,15 @@ namespace SoloLeveling.Combat.Editor
 
         static void SetArtSwatches()
         {
-            var paletteText=new StringBuilder("Name,RGB,AtlasX,AtlasY\n");
+            var paletteText=new StringBuilder("Name,LegacyRGB,SharedUVX,SharedUVY\n");
             foreach(var swatch in ArtSwatches)
             {
                 PalettePixel(swatch.name,swatch.x,swatch.y);
                 var mesh=AssetDatabase.LoadAssetAtPath<Mesh>(Palette+"/Meshes/"+swatch.name+".asset");
-                mesh.uv=Enumerable.Repeat(new Vector2((swatch.x+.5f)/128,1-(swatch.y+.5f)/128),mesh.vertexCount).ToArray();
+                var uv=WorldPaletteMigration.ResolveUV("World",swatch.name,new Vector2((swatch.x+.5f)/128,1-(swatch.y+.5f)/128));
+                mesh.uv=Enumerable.Repeat(uv,mesh.vertexCount).ToArray();
                 EditorUtility.SetDirty(mesh);AssetDatabase.SaveAssetIfDirty(mesh);
-                paletteText.AppendLine(swatch.name+",#"+swatch.hex+","+swatch.x+","+swatch.y);
+                paletteText.AppendLine(swatch.name+",#"+swatch.hex+","+uv.x.ToString(System.Globalization.CultureInfo.InvariantCulture)+","+uv.y.ToString(System.Globalization.CultureInfo.InvariantCulture));
             }
             File.WriteAllText(ArtReview+"/Palette.csv",paletteText.ToString());
         }

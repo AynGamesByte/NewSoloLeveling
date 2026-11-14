@@ -52,9 +52,9 @@ namespace SoloLeveling.Combat.Editor
                         AssetDatabase.CreateFolder("Assets/Game/Materials", "WorldStuds");
                     material = new Material(shader) { enableInstancing = true };
                     material.SetTexture("_BaseMap", AssetDatabase.LoadAssetAtPath<Texture2D>(
-                        "Assets/Game/Art/Characters/Brainrots/Textures/ImphenziaPixPal_BaseColor.png"));
+                        WorldPaletteMigration.PalettePath));
                     material.SetTexture("_StudNormalMap", AssetDatabase.LoadAssetAtPath<Texture2D>(
-                        "Assets/Game/Art/ForestExploration/Soft studs normal.png"));
+                        WorldPaletteMigration.StudPath));
                     AssetDatabase.CreateAsset(material, MaterialPath);
                     AssetDatabase.SaveAssetIfDirty(material);
                 }

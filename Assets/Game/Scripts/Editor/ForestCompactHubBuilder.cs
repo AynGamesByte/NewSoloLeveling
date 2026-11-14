@@ -32,8 +32,8 @@ namespace SoloLeveling.Combat.Editor
             var gateway = GameObject.Find("CubeBiomes_World/01_Forest_250m/Borders/Biome gateway - clear width 13.8m");
             if (!gateway || Vector3.Distance(gateway.transform.position, new Vector3(0, 0, 13)) > .1f)
                 throw new InvalidOperationException("Expected the inspected forest gateway at (0,0,13).");
-            sharedSurface = AssetDatabase.LoadAssetAtPath<Material>(Prism + "/Materials/PrismStuds.mat");
-            if (!sharedSurface) throw new InvalidOperationException("Existing Prism surface is missing.");
+            sharedSurface = AssetDatabase.LoadAssetAtPath<Material>(WorldPaletteMigration.BaseMaterialPath);
+            if (!sharedSurface) throw new InvalidOperationException("The shared biome surface material is missing.");
             // Check dependencies before touching any scene object.
             foreach (string color in new[] { "Ink", "Violet", "Lime", "Lavender", "Lilac", "Indigo", "White", "Cyan", "Gold", "DarkBlue" })
                 PaletteMesh(color);

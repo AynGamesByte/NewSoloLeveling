@@ -29,7 +29,7 @@ namespace SoloLeveling.Combat.Editor
         static Color ColorOf(string name)
         {
             int i=Array.IndexOf(Names,name);if(i<0)throw new ArgumentException("Unknown Prism swatch: "+name);
-            ColorUtility.TryParseHtmlString("#"+Hex[i],out var c);return c;
+            ColorUtility.TryParseHtmlString("#"+Hex[i],out var c);return WorldPaletteMigration.ResolveColor("Hub",name,c);
         }
         static void Folder(string path)
         {
@@ -49,34 +49,11 @@ namespace SoloLeveling.Combat.Editor
         static void PreparePalette()
         {
             Folder(Root+"/Meshes");Folder(Root+"/Materials");Folder(Root+"/Animations");
-            string atlasPath=Root+"/Materials/PrismPalette.png";
-            if(!File.Exists(atlasPath))
-            {
-                var t=new Texture2D(128,64,TextureFormat.RGBA32,false);
-                for(int y=0;y<64;y++)for(int x=0;x<128;x++)t.SetPixel(x,y,ColorOf(Names[(y/16)*8+x/16]));
-                File.WriteAllBytes(atlasPath,t.EncodeToPNG());Object.DestroyImmediate(t);AssetDatabase.ImportAsset(atlasPath);
-                var importer=(TextureImporter)AssetImporter.GetAtPath(atlasPath);importer.filterMode=FilterMode.Point;importer.mipmapEnabled=false;importer.textureCompression=TextureImporterCompression.Uncompressed;importer.wrapMode=TextureWrapMode.Clamp;importer.SaveAndReimport();
-            }
-            string studPath=Root+"/Materials/SquareStudTile.png";
-            if(!File.Exists(studPath))
-            {
-                var t=new Texture2D(64,64,TextureFormat.RGBA32,true);
-                for(int y=0;y<64;y++)for(int x=0;x<64;x++)
-                {
-                    float shade=.58f;
-                    if(x>=10&&x<=53&&y>=10&&y<=53){shade=.85f;if(y>=49||x<=13)shade=1;if(y<=13||x>=49)shade=.35f;}
-                    if(x>=13&&x<=50&&y>=5&&y<=9)shade=.23f;
-                    t.SetPixel(x,y,new Color(shade,shade,shade,1));
-                }
-                t.Apply(true);File.WriteAllBytes(studPath,t.EncodeToPNG());Object.DestroyImmediate(t);AssetDatabase.ImportAsset(studPath);
-                var importer=(TextureImporter)AssetImporter.GetAtPath(studPath);importer.mipmapEnabled=true;importer.filterMode=FilterMode.Trilinear;importer.anisoLevel=2;importer.textureCompression=TextureImporterCompression.Uncompressed;importer.wrapMode=TextureWrapMode.Repeat;importer.SaveAndReimport();
-            }
-            string matPath=Root+"/Materials/PrismStuds.mat";surface=AssetDatabase.LoadAssetAtPath<Material>(matPath);
-            if(!surface)
-            {
-                var shader=Shader.Find("SoloLeveling/PrismHub/Studs And Energy");if(!shader)throw new InvalidOperationException("Import PrismStuds shader first.");
-                surface=new Material(shader){name="PrismStuds",enableInstancing=true};surface.SetTexture("_BaseMap",AssetDatabase.LoadAssetAtPath<Texture2D>(atlasPath));surface.SetTexture("_StudTex",AssetDatabase.LoadAssetAtPath<Texture2D>(studPath));AssetDatabase.CreateAsset(surface,matPath);
-            }
+            string atlasPath=WorldPaletteMigration.PalettePath;
+            string studPath=WorldPaletteMigration.StudPath;
+            if(!File.Exists(atlasPath)||!File.Exists(studPath))throw new InvalidOperationException("The shared world palette and stud normal must be imported first.");
+            surface=AssetDatabase.LoadAssetAtPath<Material>(WorldPaletteMigration.BaseMaterialPath);
+            if(!surface)throw new InvalidOperationException("The shared biome surface material is missing.");
             unitCube=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Base/BiomePalette/Cream02.prefab").GetComponent<MeshFilter>().sharedMesh;
             // Existing static font and depth-tested material are used read-only.
             font=AssetDatabase.LoadAssetAtPath<Font>("Assets/Prefabs/Hub/StarlightGarden/Fonts/HubSigns_RobotoMedium.ttf");
@@ -93,7 +70,7 @@ namespace SoloLeveling.Combat.Editor
             {
                 int index=Array.IndexOf(Names,color);if(index<0)throw new ArgumentException(color);
                 mesh=Object.Instantiate(unitCube);mesh.name="Prism_"+key;
-                mesh.uv=Enumerable.Repeat(new Vector2((index%8+.5f)/8f,(index/8+.5f)/4f),mesh.vertexCount).ToArray();
+                mesh.uv=Enumerable.Repeat(WorldPaletteMigration.ResolveUV("Hub",color,new Vector2((index%8+.5f)/8f,(index/8+.5f)/4f)),mesh.vertexCount).ToArray();
                 mesh.uv2=Enumerable.Repeat(new Vector2(energy,studs?1:0),mesh.vertexCount).ToArray();AssetDatabase.CreateAsset(mesh,path);
             }
             meshes[key]=mesh;return mesh;

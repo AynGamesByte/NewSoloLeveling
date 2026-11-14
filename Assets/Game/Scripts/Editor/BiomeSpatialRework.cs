@@ -26,7 +26,8 @@ namespace SoloLeveling.Combat.Editor
             {
                 mesh = Object.Instantiate(template.GetComponent<MeshFilter>().sharedMesh);
                 mesh.name = name + "_Cube";
-                mesh.uv = Enumerable.Repeat(new Vector2((x + .5f) / 128, 1 - (y + .5f) / 128), mesh.vertexCount).ToArray();
+                mesh.uv = Enumerable.Repeat(WorldPaletteMigration.ResolveUV("World", name,
+                    new Vector2((x + .5f) / 128, 1 - (y + .5f) / 128)), mesh.vertexCount).ToArray();
                 AssetDatabase.CreateAsset(mesh, meshPath);
             }
             var scene = EditorSceneManager.NewPreviewScene();
@@ -34,7 +35,7 @@ namespace SoloLeveling.Combat.Editor
             try
             {
                 go.layer = 10; go.AddComponent<MeshFilter>().sharedMesh = mesh;
-                go.AddComponent<MeshRenderer>().sharedMaterial = template.GetComponent<MeshRenderer>().sharedMaterial;
+                go.AddComponent<MeshRenderer>().sharedMaterial = WorldPaletteMigration.SwatchMaterial(name, template.GetComponent<MeshRenderer>().sharedMaterial);
                 go.AddComponent<BoxCollider>(); GameObjectUtility.SetStaticEditorFlags(go, StaticEditorFlags.BatchingStatic);
                 PrefabUtility.SaveAsPrefabAsset(go, path);
             }

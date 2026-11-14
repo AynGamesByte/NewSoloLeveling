@@ -30,8 +30,7 @@ namespace SoloLeveling.Combat.Editor
             if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Exit Play Mode first.");
             Folder(Art + "/Models"); Folder(Art + "/Textures"); Folder(Prefabs); Folder(Configs); Folder(Clips); Folder(Materials);
             foreach (var pack in Packs) MoveIfNeeded("Assets/" + pack + ".fbx", Art + "/Models/" + pack + ".fbx");
-            string atlasPath = Art + "/Textures/ImphenziaPixPal_BaseColor.png";
-            MoveIfNeeded("Assets/ImphenziaPixPal_BaseColor.png", atlasPath);
+            string atlasPath = WorldPaletteMigration.PalettePath;
             var textureImporter = (TextureImporter)AssetImporter.GetAtPath(atlasPath);
             if (textureImporter.filterMode != FilterMode.Point || textureImporter.mipmapEnabled || textureImporter.wrapMode != TextureWrapMode.Clamp)
             {
@@ -44,10 +43,12 @@ namespace SoloLeveling.Combat.Editor
             var material = AssetDatabase.LoadAssetAtPath<Material>(Materials + "/BrainrotAtlas.mat");
             if (!material)
             {
-                material = new Material(Shader.Find("Universal Render Pipeline/Simple Lit")) { name = "Brainrot Atlas" };
+                material = new Material(Shader.Find("SoloLeveling/Atlas World Studs")) { name = "Brainrot Atlas" };
                 material.SetTexture("_BaseMap", AssetDatabase.LoadAssetAtPath<Texture2D>(atlasPath));
+                material.SetTexture("_StudNormalMap", AssetDatabase.LoadAssetAtPath<Texture2D>(WorldPaletteMigration.StudPath));
+                material.SetFloat("_StudSize", .5f); material.SetFloat("_StudsPerTile", 8); material.SetFloat("_StudStrength", .75f);
                 material.SetColor("_BaseColor", Color.white); material.SetFloat("_Smoothness", 0);
-                material.SetColor("_SpecColor", Color.black); material.enableInstancing = true;
+                material.enableInstancing = true;
                 AssetDatabase.CreateAsset(material, Materials + "/BrainrotAtlas.mat");
             }
             var animations = CreateClips();
@@ -265,6 +266,8 @@ namespace SoloLeveling.Combat.Editor
                 var visual = Child(root.transform, "Visual");
                 var motion = Child(visual, "Motion"); motion.localPosition = Vector3.up * PivotHeight;
                 var model = Object.Instantiate(source.gameObject, motion); model.name = "Model";
+                foreach (var filter in model.GetComponentsInChildren<MeshFilter>(true))
+                    filter.sharedMesh = WorldPaletteMigration.CharacterMeshForAuthoring(filter.sharedMesh);
                 foreach (var t in model.GetComponentsInChildren<Transform>(true)) t.gameObject.layer = 0;
                 foreach (var a in model.GetComponentsInChildren<Animator>(true)) Object.DestroyImmediate(a);
                 var renderers = model.GetComponentsInChildren<Renderer>(true);
