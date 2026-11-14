@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4693db0673d4ee442b33bf80a44b79e4, type: 3}
+  m_Name: BR_26
+  m_EditorClassIdentifier: Assembly-CSharp::SoloLeveling.Brainrots.BrainrotDefinition
+  id: BR_26
+  displayName: Bombardiro Crocodilo
+  rarity: 3
+  icon: {fileID: 21300000, guid: a0fec8e4021f1c24fac691e6c54f0400, type: 3}
+  baseIncomePerSec: 290
+  incomeGrowth: 1.15
+  baseUpgradeCost: 1450
+  upgradeCostGrowth: 1.3
+  visualPrefab: {fileID: 8303345886203696508, guid: 65c7406b743c59748a237ed43de19026, type: 3}
+  pickupSfx: {fileID: 8300000, guid: f9d2646b2ff8ed64f9b8b7dd310a7089, type: 3}
+  pickupSfxVolume: 1
+  sourceVisualName: Bombardiro Crocodilo
+  iconAddressKey: Assets/TEXTURES/BR_ICONS/BR_Bombardiro Crocodilo.png
+  visualPrefabAddressKey: Assets/PREFABS/BRAINROTS_PREFAB/3_Epic/Bombardiro Crocodilo.prefab
+  pickupSfxAddressKey: SFX/Bombardiro_Crocodilo

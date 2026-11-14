@@ -2013,6 +2013,7 @@ GameObject:
   - component: {fileID: 4055041188003848004}
   - component: {fileID: 8518432638062796976}
   - component: {fileID: 1272583891462267127}
+  - component: {fileID: 8992566429372319697}
   m_Layer: 9
   m_Name: Fluriflura
   m_TagString: Untagged
@@ -2038,6 +2039,7 @@ Transform:
   - {fileID: 4723241853082163379}
   - {fileID: 4435828660861249392}
   - {fileID: 5609707153191682568}
+  - {fileID: 8471518558976722562}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!143 &8234787927420418831
@@ -2172,6 +2174,7 @@ MonoBehaviour:
   deflectWindow: 0.18
   deflectCooldown: 0.48
   deflectReleaseToRearm: 0.18
+  deflectContactGrace: 0.033333335
   playerBlockChipFraction: 0.1
   inputBuffer: 0.3
   deathblowRange: 2.35
@@ -2328,6 +2331,23 @@ MonoBehaviour:
   environmentMask:
     serializedVersion: 2
     m_Bits: 1024
+--- !u!114 &8992566429372319697
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7492523153732581522}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee81a91be9fe1f24db10fe8ca6463f7d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SoloLeveling.Brainrots.BrainrotLootOnDeath
+  database: {fileID: 11400000, guid: f99f20def61b1374abf055ee02e4fa71, type: 2}
+  definition: {fileID: 11400000, guid: dd4742115b200b24f951f33d3c5cfcc9, type: 2}
+  pickupPrefab: {fileID: 3844447370680647767, guid: e9481adfd0b91f0488fe5a42ffdc3670, type: 3}
+  infoView: {fileID: 5841474223828343836}
+  mutationChance: 0.03
 --- !u!1 &8734993607777694099
 GameObject:
   m_ObjectHideFlags: 0
@@ -2746,3 +2766,76 @@ Transform:
   m_Children: []
   m_Father: {fileID: 7797807191669759840}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1664900620089265901
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1573418165727944608}
+    m_Modifications:
+    - target: {fileID: 4721695771010425280, guid: 18a73e617b0af4c4bb9bf1f3208ba39f, type: 3}
+      propertyPath: m_Name
+      value: Brainrot Info
+      objectReference: {fileID: 0}
+    - target: {fileID: 7100500356174465135, guid: 18a73e617b0af4c4bb9bf1f3208ba39f, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7100500356174465135, guid: 18a73e617b0af4c4bb9bf1f3208ba39f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 3.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7100500356174465135, guid: 18a73e617b0af4c4bb9bf1f3208ba39f, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7100500356174465135, guid: 18a73e617b0af4c4bb9bf1f3208ba39f, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7100500356174465135, guid: 18a73e617b0af4c4bb9bf1f3208ba39f, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7100500356174465135, guid: 18a73e617b0af4c4bb9bf1f3208ba39f, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7100500356174465135, guid: 18a73e617b0af4c4bb9bf1f3208ba39f, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7100500356174465135, guid: 18a73e617b0af4c4bb9bf1f3208ba39f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7100500356174465135, guid: 18a73e617b0af4c4bb9bf1f3208ba39f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7100500356174465135, guid: 18a73e617b0af4c4bb9bf1f3208ba39f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 18a73e617b0af4c4bb9bf1f3208ba39f, type: 3}
+--- !u!114 &5841474223828343836 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5047408808139952881, guid: 18a73e617b0af4c4bb9bf1f3208ba39f, type: 3}
+  m_PrefabInstance: {fileID: 1664900620089265901}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f5218e9595515d6478169b268f98f551, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SoloLeveling.Brainrots.BrainrotInfoView
+--- !u!4 &8471518558976722562 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7100500356174465135, guid: 18a73e617b0af4c4bb9bf1f3208ba39f, type: 3}
+  m_PrefabInstance: {fileID: 1664900620089265901}
+  m_PrefabAsset: {fileID: 0}

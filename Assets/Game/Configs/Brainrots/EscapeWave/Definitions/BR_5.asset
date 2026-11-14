@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4693db0673d4ee442b33bf80a44b79e4, type: 3}
+  m_Name: BR_5
+  m_EditorClassIdentifier: Assembly-CSharp::SoloLeveling.Brainrots.BrainrotDefinition
+  id: BR_5
+  displayName: Raccooni Jandelini
+  rarity: 0
+  icon: {fileID: 21300000, guid: 0bb778432f2c6584086179722b75d34f, type: 3}
+  baseIncomePerSec: 20
+  incomeGrowth: 1.15
+  baseUpgradeCost: 100
+  upgradeCostGrowth: 1.3
+  visualPrefab: {fileID: 3108702669289402982, guid: e2a01153d14c6ac43a50745575866ea8, type: 3}
+  pickupSfx: {fileID: 8300000, guid: 45ee7f4a2c7f2ac4780dc63570ed8c63, type: 3}
+  pickupSfxVolume: 1
+  sourceVisualName: Raccooni Jandelini
+  iconAddressKey: Assets/TEXTURES/BR_ICONS/BR_Raccooni Jandelini.png
+  visualPrefabAddressKey: Assets/PREFABS/BRAINROTS_PREFAB/0_Common/Raccooni Jandelini.prefab
+  pickupSfxAddressKey: SFX/RaccooniJandelinisound.mp3

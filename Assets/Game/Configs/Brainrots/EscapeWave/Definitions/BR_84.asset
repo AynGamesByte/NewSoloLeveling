@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4693db0673d4ee442b33bf80a44b79e4, type: 3}
+  m_Name: BR_84
+  m_EditorClassIdentifier: Assembly-CSharp::SoloLeveling.Brainrots.BrainrotDefinition
+  id: BR_84
+  displayName: Spaghetti Tualetti
+  rarity: 6
+  icon: {fileID: 21300000, guid: 15d9cae7a6c70bb4385fe998d925e065, type: 3}
+  baseIncomePerSec: 29310
+  incomeGrowth: 1.15
+  baseUpgradeCost: 146550
+  upgradeCostGrowth: 1.3
+  visualPrefab: {fileID: 4620512399515594012, guid: d9fb41affacc2fe4e89ddb8d423419fb, type: 3}
+  pickupSfx: {fileID: 8300000, guid: 49d71d063bf802c4ebf126d789c19455, type: 3}
+  pickupSfxVolume: 1
+  sourceVisualName: Spaghetti Tualetti
+  iconAddressKey: Assets/TEXTURES/BR_ICONS/BR_Spaghetti Tualetti.png
+  visualPrefabAddressKey: Assets/PREFABS/BRAINROTS_PREFAB/6_Cosmic/Spaghetti Tualetti.prefab
+  pickupSfxAddressKey: SFX/Spaghetti_Tualetti

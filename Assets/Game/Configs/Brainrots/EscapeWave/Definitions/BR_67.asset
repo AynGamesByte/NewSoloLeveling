@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4693db0673d4ee442b33bf80a44b79e4, type: 3}
+  m_Name: BR_67
+  m_EditorClassIdentifier: Assembly-CSharp::SoloLeveling.Brainrots.BrainrotDefinition
+  id: BR_67
+  displayName: Trenostruzzo Turbo 3000
+  rarity: 5
+  icon: {fileID: 21300000, guid: 5fa6cc9590414cd4c8d232c0f61d5e3f, type: 3}
+  baseIncomePerSec: 14170
+  incomeGrowth: 1.15
+  baseUpgradeCost: 70850
+  upgradeCostGrowth: 1.3
+  visualPrefab: {fileID: 8682619112154460106, guid: 19ea6869d7b0871489965dbf679b14c3, type: 3}
+  pickupSfx: {fileID: 8300000, guid: 81b9d9a5544f77b459d7fca15a39236f, type: 3}
+  pickupSfxVolume: 1
+  sourceVisualName: Trenostruzzo Turbo 3000
+  iconAddressKey: Assets/TEXTURES/BR_ICONS/BR_Trenostruzzo Turbo 3000.png
+  visualPrefabAddressKey: Assets/PREFABS/BRAINROTS_PREFAB/5_Mythical/Trenostruzzo
+    Turbo 3000.prefab
+  pickupSfxAddressKey: SFX/Trenostruzzo_Turbo_3000

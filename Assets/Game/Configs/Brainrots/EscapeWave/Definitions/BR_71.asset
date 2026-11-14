@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4693db0673d4ee442b33bf80a44b79e4, type: 3}
+  m_Name: BR_71
+  m_EditorClassIdentifier: Assembly-CSharp::SoloLeveling.Brainrots.BrainrotDefinition
+  id: BR_71
+  displayName: Chicleteira Bicicleteira
+  rarity: 6
+  icon: {fileID: 21300000, guid: 725222e3881bff246b9cde0878110232, type: 3}
+  baseIncomePerSec: 16800
+  incomeGrowth: 1.15
+  baseUpgradeCost: 84000
+  upgradeCostGrowth: 1.3
+  visualPrefab: {fileID: 4908379717971626808, guid: 299744a6b1e91ee4399de6265dd76b4d, type: 3}
+  pickupSfx: {fileID: 8300000, guid: b99204ca5f343ce498fa93b60b4f6166, type: 3}
+  pickupSfxVolume: 1
+  sourceVisualName: Chicleteira Bicicleteira
+  iconAddressKey: Assets/TEXTURES/BR_ICONS/BR_Chicleteira Bicicleteira.png
+  visualPrefabAddressKey: Assets/PREFABS/BRAINROTS_PREFAB/6_Cosmic/Chicleteira Bicicleteira.prefab
+  pickupSfxAddressKey: SFX/Chicleteira_Bicicleteira

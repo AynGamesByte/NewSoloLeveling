@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4693db0673d4ee442b33bf80a44b79e4, type: 3}
+  m_Name: BR_68
+  m_EditorClassIdentifier: Assembly-CSharp::SoloLeveling.Brainrots.BrainrotDefinition
+  id: BR_68
+  displayName: Trippi Troppi Troppa Trippa
+  rarity: 5
+  icon: {fileID: 21300000, guid: 4c094bb51766c834d91e71182c107bc1, type: 3}
+  baseIncomePerSec: 14950
+  incomeGrowth: 1.15
+  baseUpgradeCost: 74750
+  upgradeCostGrowth: 1.3
+  visualPrefab: {fileID: 1240610418666753488, guid: 4cae9f5b90572ee4a8208bec246e60b2, type: 3}
+  pickupSfx: {fileID: 8300000, guid: 847ee71cebd68354787a0d875ec3abea, type: 3}
+  pickupSfxVolume: 1
+  sourceVisualName: Trippi Troppi Troppa Trippa
+  iconAddressKey: Assets/TEXTURES/BR_ICONS/BR_Trippi Troppi Troppa Trippa.png
+  visualPrefabAddressKey: Assets/PREFABS/BRAINROTS_PREFAB/5_Mythical/Trippi Troppi
+    Troppa Trippa.prefab
+  pickupSfxAddressKey: SFX/Trippi_Troppi_Troppa_Trippa

@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4693db0673d4ee442b33bf80a44b79e4, type: 3}
+  m_Name: BR_33
+  m_EditorClassIdentifier: Assembly-CSharp::SoloLeveling.Brainrots.BrainrotDefinition
+  id: BR_33
+  displayName: Orangutini Ananasini
+  rarity: 3
+  icon: {fileID: 21300000, guid: 859b736645365b747b4c4b447d5bb546, type: 3}
+  baseIncomePerSec: 960
+  incomeGrowth: 1.15
+  baseUpgradeCost: 4800
+  upgradeCostGrowth: 1.3
+  visualPrefab: {fileID: 3520417998866216227, guid: 3156a73d56c44354daf4206d3204ab11, type: 3}
+  pickupSfx: {fileID: 8300000, guid: 42f251cd692481144ad7624c77cb170d, type: 3}
+  pickupSfxVolume: 1
+  sourceVisualName: Orangutini Ananasini
+  iconAddressKey: Assets/TEXTURES/BR_ICONS/BR_Orangutini Ananasini.png
+  visualPrefabAddressKey: Assets/PREFABS/BRAINROTS_PREFAB/3_Epic/Orangutini Ananasini.prefab
+  pickupSfxAddressKey: SFX/Orangutini_Ananassini

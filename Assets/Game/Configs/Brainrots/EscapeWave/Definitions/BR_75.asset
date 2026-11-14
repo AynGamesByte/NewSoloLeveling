@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4693db0673d4ee442b33bf80a44b79e4, type: 3}
+  m_Name: BR_75
+  m_EditorClassIdentifier: Assembly-CSharp::SoloLeveling.Brainrots.BrainrotDefinition
+  id: BR_75
+  displayName: Graipuss Medussi
+  rarity: 6
+  icon: {fileID: 21300000, guid: edb25ba0735debf4d93a798d192a1851, type: 3}
+  baseIncomePerSec: 20590
+  incomeGrowth: 1.15
+  baseUpgradeCost: 102950
+  upgradeCostGrowth: 1.3
+  visualPrefab: {fileID: 5940841057060487313, guid: 377da1b5cb12a9046ae94e8bea96c849, type: 3}
+  pickupSfx: {fileID: 8300000, guid: bf8b230a54f353c48a9a0f5ac3bd5fa7, type: 3}
+  pickupSfxVolume: 1
+  sourceVisualName: Graipuss Medussi
+  iconAddressKey: Assets/TEXTURES/BR_ICONS/BR_Graipuss Medussi.png
+  visualPrefabAddressKey: Assets/PREFABS/BRAINROTS_PREFAB/6_Cosmic/Graipuss Medussi.prefab
+  pickupSfxAddressKey: SFX/Graipuss_Medussi

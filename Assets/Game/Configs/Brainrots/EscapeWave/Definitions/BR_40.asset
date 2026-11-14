@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4693db0673d4ee442b33bf80a44b79e4, type: 3}
+  m_Name: BR_40
+  m_EditorClassIdentifier: Assembly-CSharp::SoloLeveling.Brainrots.BrainrotDefinition
+  id: BR_40
+  displayName: Ballerina Cappuccina
+  rarity: 4
+  icon: {fileID: 21300000, guid: c5a7c7c8f836677458cdf36e109ac0a0, type: 3}
+  baseIncomePerSec: 1500
+  incomeGrowth: 1.15
+  baseUpgradeCost: 7500
+  upgradeCostGrowth: 1.3
+  visualPrefab: {fileID: 7949932657067125660, guid: 006cdc667d920a04682015f4b7ebf4f0, type: 3}
+  pickupSfx: {fileID: 8300000, guid: df8ae9d56055a804f995de12b8d959ac, type: 3}
+  pickupSfxVolume: 1
+  sourceVisualName: Ballerina Cappuccina
+  iconAddressKey: Assets/TEXTURES/BR_ICONS/BR_Ballerina Cappuccina.png
+  visualPrefabAddressKey: Assets/PREFABS/BRAINROTS_PREFAB/4_Legendary/Ballerina Cappuccina.prefab
+  pickupSfxAddressKey: SFX/Ballerina_Cappuccina

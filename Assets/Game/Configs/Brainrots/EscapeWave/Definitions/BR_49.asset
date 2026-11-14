@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4693db0673d4ee442b33bf80a44b79e4, type: 3}
+  m_Name: BR_49
+  m_EditorClassIdentifier: Assembly-CSharp::SoloLeveling.Brainrots.BrainrotDefinition
+  id: BR_49
+  displayName: Quivioli Ameleonni
+  rarity: 4
+  icon: {fileID: 21300000, guid: 931e5a37ab09e9c45adaaa09283e6860, type: 3}
+  baseIncomePerSec: 3060
+  incomeGrowth: 1.15
+  baseUpgradeCost: 15300
+  upgradeCostGrowth: 1.3
+  visualPrefab: {fileID: 7869069703929642869, guid: 14cd50098be9caa47a3f9a3a029fb3b4, type: 3}
+  pickupSfx: {fileID: 8300000, guid: 95e4bdea64b4f134fb53b4089610acf4, type: 3}
+  pickupSfxVolume: 1
+  sourceVisualName: Quivioli Ameleonni
+  iconAddressKey: Assets/TEXTURES/BR_ICONS/BR_Quivioli Ameleonni.png
+  visualPrefabAddressKey: Assets/PREFABS/BRAINROTS_PREFAB/4_Legendary/Quivioli Ameleonni.prefab
+  pickupSfxAddressKey: SFX/Quivioli_Ameleonni

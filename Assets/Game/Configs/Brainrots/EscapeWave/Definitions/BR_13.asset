@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4693db0673d4ee442b33bf80a44b79e4, type: 3}
+  m_Name: BR_13
+  m_EditorClassIdentifier: Assembly-CSharp::SoloLeveling.Brainrots.BrainrotDefinition
+  id: BR_13
+  displayName: Bananita Dolphinita
+  rarity: 2
+  icon: {fileID: 21300000, guid: 91b13a4d4ddbdbd4fa2281bdcdd64b5a, type: 3}
+  baseIncomePerSec: 150
+  incomeGrowth: 1.15
+  baseUpgradeCost: 750
+  upgradeCostGrowth: 1.3
+  visualPrefab: {fileID: 7757430705157639238, guid: 56d473ac758cf1046a8ccd1cf2346930, type: 3}
+  pickupSfx: {fileID: 8300000, guid: 0f571416f433ae443b2214e0574e6f8f, type: 3}
+  pickupSfxVolume: 1
+  sourceVisualName: Bananita Dolphinita
+  iconAddressKey: Assets/TEXTURES/BR_ICONS/BR_Bananita Dolphinita.png
+  visualPrefabAddressKey: Assets/PREFABS/BRAINROTS_PREFAB/1_Uncommon/Bananita Dolphinita.prefab
+  pickupSfxAddressKey: SFX/Banananananadolphin.mp3

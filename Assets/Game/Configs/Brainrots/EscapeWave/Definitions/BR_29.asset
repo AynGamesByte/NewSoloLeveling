@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4693db0673d4ee442b33bf80a44b79e4, type: 3}
+  m_Name: BR_29
+  m_EditorClassIdentifier: Assembly-CSharp::SoloLeveling.Brainrots.BrainrotDefinition
+  id: BR_29
+  displayName: Cavallo Virtuoso
+  rarity: 3
+  icon: {fileID: 21300000, guid: 0a330dcd03d1b5f47afda778573bb737, type: 3}
+  baseIncomePerSec: 570
+  incomeGrowth: 1.15
+  baseUpgradeCost: 2850
+  upgradeCostGrowth: 1.3
+  visualPrefab: {fileID: 5069154394239245046, guid: ec02819c4dae2174b87cc1f90e3fad62, type: 3}
+  pickupSfx: {fileID: 8300000, guid: d63f7abcfd1ecae468485cee12ae2998, type: 3}
+  pickupSfxVolume: 1
+  sourceVisualName: Cavallo Virtuoso
+  iconAddressKey: Assets/TEXTURES/BR_ICONS/BR_Cavallo Virtuoso.png
+  visualPrefabAddressKey: Assets/PREFABS/BRAINROTS_PREFAB/3_Epic/Cavallo Virtuoso.prefab
+  pickupSfxAddressKey: SFX/Cavallo_Virtuoso

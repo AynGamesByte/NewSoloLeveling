@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4693db0673d4ee442b33bf80a44b79e4, type: 3}
+  m_Name: BR_58
+  m_EditorClassIdentifier: Assembly-CSharp::SoloLeveling.Brainrots.BrainrotDefinition
+  id: BR_58
+  displayName: Mastodontico Telepiedone
+  rarity: 5
+  icon: {fileID: 21300000, guid: cc8dec9731bcaac438ee2271aea33e90, type: 3}
+  baseIncomePerSec: 8280
+  incomeGrowth: 1.15
+  baseUpgradeCost: 41400
+  upgradeCostGrowth: 1.3
+  visualPrefab: {fileID: 7709925007651013946, guid: 6b7e043a81e46f24eb75b32b07584331, type: 3}
+  pickupSfx: {fileID: 8300000, guid: 18b7b3a328a345847baf2db15b69307d, type: 3}
+  pickupSfxVolume: 1
+  sourceVisualName: Mastodontico Telepiedone
+  iconAddressKey: Assets/TEXTURES/BR_ICONS/BR_Mastodontico Telepiedone.png
+  visualPrefabAddressKey: Assets/PREFABS/BRAINROTS_PREFAB/5_Mythical/Mastodontico
+    Telepiedone.prefab
+  pickupSfxAddressKey: SFX/Mastodontico_Telepiedone

@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4693db0673d4ee442b33bf80a44b79e4, type: 3}
+  m_Name: BR_60
+  m_EditorClassIdentifier: Assembly-CSharp::SoloLeveling.Brainrots.BrainrotDefinition
+  id: BR_60
+  displayName: Orcalero Orcala
+  rarity: 5
+  icon: {fileID: 21300000, guid: 790032dea3a03454098ada96a267481a, type: 3}
+  baseIncomePerSec: 9430
+  incomeGrowth: 1.15
+  baseUpgradeCost: 47150
+  upgradeCostGrowth: 1.3
+  visualPrefab: {fileID: 8536999376568849977, guid: f54a9a829549ae04e813d3941a2de3b3, type: 3}
+  pickupSfx: {fileID: 8300000, guid: bbf2a4053f661e84f9e47c36dceb1ae1, type: 3}
+  pickupSfxVolume: 1
+  sourceVisualName: Orcalero Orcala
+  iconAddressKey: Assets/TEXTURES/BR_ICONS/BR_Orcalero Orcala.png
+  visualPrefabAddressKey: Assets/PREFABS/BRAINROTS_PREFAB/5_Mythical/Orcalero Orcala.prefab
+  pickupSfxAddressKey: SFX/Orcalero_Orcala

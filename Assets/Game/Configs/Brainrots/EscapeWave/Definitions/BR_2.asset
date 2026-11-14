@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4693db0673d4ee442b33bf80a44b79e4, type: 3}
+  m_Name: BR_2
+  m_EditorClassIdentifier: Assembly-CSharp::SoloLeveling.Brainrots.BrainrotDefinition
+  id: BR_2
+  displayName: Pipi Kiwi
+  rarity: 0
+  icon: {fileID: 21300000, guid: 350dd3079d62f044f926b7a4a7e34b35, type: 3}
+  baseIncomePerSec: 6
+  incomeGrowth: 1.15
+  baseUpgradeCost: 35
+  upgradeCostGrowth: 1.3
+  visualPrefab: {fileID: 1346697339776366734, guid: f0154d20f55d677439081551976766b7, type: 3}
+  pickupSfx: {fileID: 8300000, guid: 58cefa78e2cf3c347bb3943f23c241f1, type: 3}
+  pickupSfxVolume: 1
+  sourceVisualName: Pipi Kiwi
+  iconAddressKey: Assets/TEXTURES/BR_ICONS/BR_Pipi Kiwi.png
+  visualPrefabAddressKey: Assets/PREFABS/BRAINROTS_PREFAB/0_Common/Pipi Kiwi.prefab
+  pickupSfxAddressKey: SFX/Pipi_Kiwi_old_sound.mp3

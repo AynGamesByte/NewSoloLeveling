@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4693db0673d4ee442b33bf80a44b79e4, type: 3}
+  m_Name: BR_16
+  m_EditorClassIdentifier: Assembly-CSharp::SoloLeveling.Brainrots.BrainrotDefinition
+  id: BR_16
+  displayName: Avocadini Guffo
+  rarity: 2
+  icon: {fileID: 21300000, guid: 80f0dffa518b1e0448ba3dc084789776, type: 3}
+  baseIncomePerSec: 180
+  incomeGrowth: 1.15
+  baseUpgradeCost: 900
+  upgradeCostGrowth: 1.3
+  visualPrefab: {fileID: 8463039446059050140, guid: 0349b4aae24f3c9419f733797f761faf, type: 3}
+  pickupSfx: {fileID: 8300000, guid: adb76696d9a09ec4e942d4be7a32da71, type: 3}
+  pickupSfxVolume: 1
+  sourceVisualName: Avocadini Guffo
+  iconAddressKey: Assets/TEXTURES/BR_ICONS/BR_Avocadini Guffo.png
+  visualPrefabAddressKey: Assets/PREFABS/BRAINROTS_PREFAB/1_Uncommon/Avocadini Guffo.prefab
+  pickupSfxAddressKey: SFX/Avocado_man3000.mp3

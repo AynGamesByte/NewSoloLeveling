@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4693db0673d4ee442b33bf80a44b79e4, type: 3}
+  m_Name: BR_64
+  m_EditorClassIdentifier: Assembly-CSharp::SoloLeveling.Brainrots.BrainrotDefinition
+  id: BR_64
+  displayName: Tartaruga Cisterna
+  rarity: 5
+  icon: {fileID: 21300000, guid: ebb310f9c47930343ac2c81982a86cb4, type: 3}
+  baseIncomePerSec: 12100
+  incomeGrowth: 1.15
+  baseUpgradeCost: 60500
+  upgradeCostGrowth: 1.3
+  visualPrefab: {fileID: 2967859838043724436, guid: 0fa78d0e610af1d45a78385bc82079ee, type: 3}
+  pickupSfx: {fileID: 8300000, guid: c5087bb76854d0b4c90759ead838efe4, type: 3}
+  pickupSfxVolume: 1
+  sourceVisualName: Tartaruga Cisterna
+  iconAddressKey: Assets/TEXTURES/BR_ICONS/BR_Tartaruga Cisterna.png
+  visualPrefabAddressKey: Assets/PREFABS/BRAINROTS_PREFAB/5_Mythical/Tartaruga Cisterna.prefab
+  pickupSfxAddressKey: SFX/Tartaruga_Cisterna

@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d8db1fec4c0cd3b4f9e4ee8500059922, type: 3}
+  m_Name: MOD_1
+  m_EditorClassIdentifier: Assembly-CSharp::SoloLeveling.Brainrots.BrainrotModDefinition
+  id: MOD_1
+  displayName: Gold
+  incomeMultiplier: 1.5
+  vfxPrefab: {fileID: 563003795917852955, guid: 1852e8a71b853db4bbbec7fe02fbffbf, type: 3}
+  vfxPrefabAddressKey: Assets/PREFABS/VFX/Gold.prefab
+  sourceId: MOD_1
+  tintVisuals: 0
+  tintColor: {r: 0.9647059, g: 0.77254903, b: 0.2, a: 1}
+  enableEmission: 0
+  emissionColor: {r: 1, g: 1, b: 1, a: 1}
+  emissionIntensity: 1

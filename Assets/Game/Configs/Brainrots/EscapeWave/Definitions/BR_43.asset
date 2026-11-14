@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4693db0673d4ee442b33bf80a44b79e4, type: 3}
+  m_Name: BR_43
+  m_EditorClassIdentifier: Assembly-CSharp::SoloLeveling.Brainrots.BrainrotDefinition
+  id: BR_43
+  displayName: Chef Crabracadabra
+  rarity: 4
+  icon: {fileID: 21300000, guid: 3de2840d2acbfe84898258a8557bdd75, type: 3}
+  baseIncomePerSec: 2020
+  incomeGrowth: 1.15
+  baseUpgradeCost: 10100
+  upgradeCostGrowth: 1.3
+  visualPrefab: {fileID: 8906557410486469434, guid: 621645b69d5899e4eb39c928d6a46bc4, type: 3}
+  pickupSfx: {fileID: 8300000, guid: d1aa101778aae2c42b02b0de8b91501b, type: 3}
+  pickupSfxVolume: 1
+  sourceVisualName: Chef Crabracadabra
+  iconAddressKey: Assets/TEXTURES/BR_ICONS/BR_Chef Crabracadabra.png
+  visualPrefabAddressKey: Assets/PREFABS/BRAINROTS_PREFAB/4_Legendary/Chef Crabracadabra.prefab
+  pickupSfxAddressKey: SFX/Chef_Crabracadabra

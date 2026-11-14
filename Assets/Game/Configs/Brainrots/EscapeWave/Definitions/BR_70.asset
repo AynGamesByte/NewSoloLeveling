@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4693db0673d4ee442b33bf80a44b79e4, type: 3}
+  m_Name: BR_70
+  m_EditorClassIdentifier: Assembly-CSharp::SoloLeveling.Brainrots.BrainrotDefinition
+  id: BR_70
+  displayName: Bisonte Giuppitere
+  rarity: 6
+  icon: {fileID: 21300000, guid: 6432c7e3bae8fd5429032b7d50d9e347, type: 3}
+  baseIncomePerSec: 16000
+  incomeGrowth: 1.15
+  baseUpgradeCost: 80000
+  upgradeCostGrowth: 1.3
+  visualPrefab: {fileID: 5413645113526307199, guid: 5bf3f5bea051af54eb0b801b63feba12, type: 3}
+  pickupSfx: {fileID: 8300000, guid: ca85392ad889c9243af0fed4065540b7, type: 3}
+  pickupSfxVolume: 1
+  sourceVisualName: Bisonte Giuppitere
+  iconAddressKey: Assets/TEXTURES/BR_ICONS/BR_Bisonte Giuppitere.png
+  visualPrefabAddressKey: Assets/PREFABS/BRAINROTS_PREFAB/6_Cosmic/Bisonte Giuppitere.prefab
+  pickupSfxAddressKey: SFX/Bisonte_Giuppitere

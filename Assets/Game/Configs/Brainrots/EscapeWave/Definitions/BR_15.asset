@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4693db0673d4ee442b33bf80a44b79e4, type: 3}
+  m_Name: BR_15
+  m_EditorClassIdentifier: Assembly-CSharp::SoloLeveling.Brainrots.BrainrotDefinition
+  id: BR_15
+  displayName: Brri Brri Bicus Dicus Bombicus
+  rarity: 2
+  icon: {fileID: 21300000, guid: 9a6a4aa002c8ee44e8a6b0418d5e837b, type: 3}
+  baseIncomePerSec: 170
+  incomeGrowth: 1.15
+  baseUpgradeCost: 850
+  upgradeCostGrowth: 1.3
+  visualPrefab: {fileID: 5957544400280505140, guid: edf8c7c2b7a24b24c8bec271b86b99cd, type: 3}
+  pickupSfx: {fileID: 8300000, guid: 2be3cf44ce78a1b46bb0b563fdcd70f1, type: 3}
+  pickupSfxVolume: 1
+  sourceVisualName: Brri Brri Bicus Dicus Bombicus
+  iconAddressKey: Assets/TEXTURES/BR_ICONS/BR_Brri Brri Bicus Dicus Bombicus.png
+  visualPrefabAddressKey: Assets/PREFABS/BRAINROTS_PREFAB/1_Uncommon/Brri Brri Bicus
+    Dicus Bombicus.prefab
+  pickupSfxAddressKey: SFX/BrriBrriBicusDicusBombicus.mp3

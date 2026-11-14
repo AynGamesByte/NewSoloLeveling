@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4693db0673d4ee442b33bf80a44b79e4, type: 3}
+  m_Name: BR_7
+  m_EditorClassIdentifier: Assembly-CSharp::SoloLeveling.Brainrots.BrainrotDefinition
+  id: BR_7
+  displayName: Talpa Di Fero
+  rarity: 0
+  icon: {fileID: 21300000, guid: 40f41b923762eae4d8a9c139a4f2254c, type: 3}
+  baseIncomePerSec: 35
+  incomeGrowth: 1.15
+  baseUpgradeCost: 180
+  upgradeCostGrowth: 1.3
+  visualPrefab: {fileID: 5680896792887630261, guid: 111f2b61e18f359468261bb371fe6fba, type: 3}
+  pickupSfx: {fileID: 8300000, guid: 95ca8ee53aa2d8646a5191bc18781393, type: 3}
+  pickupSfxVolume: 1
+  sourceVisualName: Talpa Di Fero
+  iconAddressKey: Assets/TEXTURES/BR_ICONS/BR_Talpa Di Fero.png
+  visualPrefabAddressKey: Assets/PREFABS/BRAINROTS_PREFAB/0_Common/Talpa Di Fero.prefab
+  pickupSfxAddressKey: SFX/Talpadifero.mp3

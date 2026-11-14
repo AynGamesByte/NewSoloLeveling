@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d8db1fec4c0cd3b4f9e4ee8500059922, type: 3}
+  m_Name: MOD_4
+  m_EditorClassIdentifier: Assembly-CSharp::SoloLeveling.Brainrots.BrainrotModDefinition
+  id: MOD_4
+  displayName: Radioactive
+  incomeMultiplier: 3.5
+  vfxPrefab: {fileID: 2087687397308679027, guid: 5b1ec619657c2584583f848f9f7dad84, type: 3}
+  vfxPrefabAddressKey: Assets/PREFABS/VFX/Radioactive.prefab
+  sourceId: MOD_4
+  tintVisuals: 0
+  tintColor: {r: 0.16470587, g: 0.39007574, b: 1, a: 1}
+  enableEmission: 0
+  emissionColor: {r: 1, g: 1, b: 1, a: 1}
+  emissionIntensity: 1

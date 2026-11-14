@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4693db0673d4ee442b33bf80a44b79e4, type: 3}
+  m_Name: BR_1
+  m_EditorClassIdentifier: Assembly-CSharp::SoloLeveling.Brainrots.BrainrotDefinition
+  id: BR_1
+  displayName: Pipi Corni
+  rarity: 0
+  icon: {fileID: 21300000, guid: 0b25ae765853e864eb1297b7c2205d39, type: 3}
+  baseIncomePerSec: 4
+  incomeGrowth: 1.15
+  baseUpgradeCost: 20
+  upgradeCostGrowth: 1.3
+  visualPrefab: {fileID: 7676747307711625719, guid: b309d5d01381a74419a4586ee99c9133, type: 3}
+  pickupSfx: {fileID: 8300000, guid: 9efb5baa6de30ad40acd07ebd98decda, type: 3}
+  pickupSfxVolume: 1
+  sourceVisualName: Pipi Corni
+  iconAddressKey: Assets/TEXTURES/BR_ICONS/BR_Pipi Corni.png
+  visualPrefabAddressKey: Assets/PREFABS/BRAINROTS_PREFAB/0_Common/Pipi Corni.prefab
+  pickupSfxAddressKey: SFX/PipiCorni.mp3
