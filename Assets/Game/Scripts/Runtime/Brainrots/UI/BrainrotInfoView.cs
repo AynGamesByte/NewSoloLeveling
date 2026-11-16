@@ -34,10 +34,7 @@ namespace SoloLeveling.Brainrots
         public void Refresh()
         {
             if (nameText)
-            {
-                var mod = economy && economy.database ? economy.database.GetMod(modId) : null;
-                nameText.text = (definition ? definition.displayName : "Брейнрот") + (mod ? " · " + mod.displayName : "");
-            }
+                nameText.text = definition ? definition.displayName : "Брейнрот";
             if (rarityText)
             {
                 rarityText.text = RarityName(definition ? definition.rarity : BrainrotRarity.Common);

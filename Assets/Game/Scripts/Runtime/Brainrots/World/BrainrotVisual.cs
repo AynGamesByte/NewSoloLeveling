@@ -22,9 +22,6 @@ namespace SoloLeveling.Brainrots
                 for (int i = 1; i < renderers.Length; i++) bounds.Encapsulate(renderers[i].bounds);
                 visual.transform.position += anchor.position - new Vector3(bounds.center.x, bounds.min.y, bounds.center.z);
             }
-            var mod = database.GetMod(item.modId);
-            BrainrotModRuntime.ApplyVisuals(visual, mod);
-            if (mod && mod.vfxPrefab) Object.Instantiate(mod.vfxPrefab, visual.transform, false);
             return visual;
         }
 
@@ -32,9 +29,8 @@ namespace SoloLeveling.Brainrots
         {
             if (item == null) return "";
             var definition = database ? database.GetBrainrot(item.definitionId) : null;
-            var mod = database ? database.GetMod(item.modId) : null;
             return (definition ? definition.displayName : item.definitionId)
-                + (mod ? " · " + mod.displayName : "") + " · ур. " + item.level;
+                + " · ур. " + item.level;
         }
     }
 }

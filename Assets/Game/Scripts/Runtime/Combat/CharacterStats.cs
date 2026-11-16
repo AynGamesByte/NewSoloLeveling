@@ -130,6 +130,17 @@ namespace SoloLeveling.Combat
             return true;
         }
 
+        internal void ResetAttributes() => RestoreAttributes(ReferenceAttribute, ReferenceAttribute,
+            ReferenceAttribute, ReferenceAttribute);
+
+        internal void RestoreAttributes(int newStrength, int newDexterity, int newPosture, int newVitality)
+        {
+            strength = newStrength; dexterity = newDexterity;
+            posture = newPosture; vitality = newVitality;
+            if (IsInitialized) ApplyMaximums(false);
+            Changed?.Invoke();
+        }
+
         void CacheResources()
         {
             if (!health) health = GetComponent<Health>();

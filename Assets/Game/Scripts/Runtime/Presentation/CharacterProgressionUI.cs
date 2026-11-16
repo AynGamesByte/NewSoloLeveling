@@ -13,6 +13,8 @@ namespace SoloLeveling.Combat
         public UnityEngine.UI.Button strengthButton, dexterityButton, postureButton, vitalityButton, closeButton;
         [Header("Optional styled progression view")]
         public RobloxProgressionView styledView;
+        public CharacterRebirthUI rebirthUI;
+        public bool openFromWorldOnly;
         [Header("Prototype progression test")]
         public bool enableTestProgression;
         public UnityEngine.UI.Button testProgressionButton;
@@ -69,7 +71,7 @@ namespace SoloLeveling.Combat
         {
             if (!bound || Keyboard.current == null) return;
             if (enableTestProgression && Keyboard.current.f8Key.wasPressedThisFrame) GrantTestLevels();
-            if (Keyboard.current.cKey.wasPressedThisFrame) SetOpen(!IsOpen);
+            if (!openFromWorldOnly && Keyboard.current.cKey.wasPressedThisFrame) SetOpen(!IsOpen);
             else if (IsOpen && Keyboard.current.escapeKey.wasPressedThisFrame) Close();
         }
         public void SetOpen(bool open)
@@ -77,6 +79,7 @@ namespace SoloLeveling.Combat
             if (!panel || open == IsOpen || (open && !bound)) return;
             if (open)
             {
+                if (rebirthUI && rebirthUI.IsOpen) rebirthUI.SetOpen(false);
                 previousCursor = Cursor.lockState;
                 previousCursorVisible = Cursor.visible;
                 panel.SetActive(true);

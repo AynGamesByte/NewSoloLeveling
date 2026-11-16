@@ -351,15 +351,14 @@ namespace SoloLeveling.Brainrots
         {
             if (instance == null) return "";
             var def = economy.database.GetBrainrot(instance.definitionId);
-            var mod = economy.database.GetMod(instance.modId);
-            return (mod ? mod.displayName + " · " : "") + (def ? def.displayName : instance.definitionId);
+            return def ? def.displayName : instance.definitionId;
         }
         string Details(BrainrotInstance instance) => Name(instance) + "\nУР. " + instance.level + "  ·  $ " + Number(Income(instance))
             + "/с\nПРОДАЖА  $ " + Number(BrainrotSellPricing.GetSellPrice(economy.database, instance));
         double Income(BrainrotInstance instance)
         {
             var def = instance == null ? null : economy.database.GetBrainrot(instance.definitionId);
-            return def ? BrainrotModRuntime.ApplyIncomeMultiplier(def.GetIncomePerSec(instance.level), economy.database.GetMod(instance.modId)) : 0;
+            return def ? def.GetIncomePerSec(instance.level) : 0;
         }
         long UpgradeCost(BrainrotInstance instance)
         {

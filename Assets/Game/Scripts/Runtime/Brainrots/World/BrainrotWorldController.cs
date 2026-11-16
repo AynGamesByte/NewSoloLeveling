@@ -13,6 +13,7 @@ namespace SoloLeveling.Brainrots
         public PlayerController player;
         public BrainrotPickup pickupPrefab;
         public BrainrotBaseSlot[] baseSlots;
+        public CharacterServiceStation[] serviceStations;
         public Transform baseCenter;
         public Transform[] carryAnchors;
         public Transform heldAnchor;
@@ -29,6 +30,8 @@ namespace SoloLeveling.Brainrots
         string carriedId;
         BrainrotPickup nearestPickup;
         BrainrotBaseSlot nearestSlot;
+        PortalEndpoint nearestPortal;
+        CharacterServiceStation nearestService;
         Object holdTarget;
         float held;
         bool consumedPress;
@@ -112,13 +115,27 @@ namespace SoloLeveling.Brainrots
             if (!player || !economy || !hotbar || player.UIInputBlocked || health && health.IsDead)
             { ResetTarget(); return false; }
             FindNearest();
-            Object target = nearestPickup ? (Object)nearestPickup : nearestSlot;
+            Object target = nearestService ? (Object)nearestService : nearestPortal ? (Object)nearestPortal : nearestPickup ? (Object)nearestPickup : nearestSlot;
             if (target != holdTarget) { holdTarget = target; held = 0; }
             if (!target) { hotbar.HidePrompt(); return false; }
             string action;
             bool allowed;
             Transform displayTarget;
-            if (nearestPickup)
+            if (nearestService)
+            {
+                allowed = nearestService.CanOpen(player);
+                if (!allowed) held = 0;
+                action = allowed ? nearestService.ActionLabel : "Станция недоступна";
+                displayTarget = nearestService.interactionAnchor ? nearestService.interactionAnchor : nearestService.transform;
+            }
+            else if (nearestPortal)
+            {
+                allowed = nearestPortal.CanTeleport(player);
+                if (!allowed) held = 0;
+                action = allowed ? nearestPortal.actionLabel : "Портал недоступен";
+                displayTarget = nearestPortal.interactionAnchor ? nearestPortal.interactionAnchor : nearestPortal.transform;
+            }
+            else if (nearestPickup)
             {
                 action = "Взять"; allowed = economy.CarriedCount < economy.Capacity;
                 displayTarget = nearestPickup.transform;
@@ -133,22 +150,24 @@ namespace SoloLeveling.Brainrots
             }
             if (keyHeld && !consumedPress && allowed && !float.IsNaN(seconds) && !float.IsInfinity(seconds))
                 held += Mathf.Max(0, seconds);
-            hotbar.ShowPrompt(displayTarget, allowed ? action : "Нет места", HoldProgress, allowed);
+            hotbar.ShowPrompt(displayTarget, allowed || nearestPortal || nearestService ? action : "Нет места", HoldProgress, allowed);
             if (!keyHeld || consumedPress || !allowed || held < holdSeconds) return false;
             consumedPress = true; held = 0;
-            bool success = nearestPickup ? CollectPickup(nearestPickup) : InteractSlot(nearestSlot);
+            bool success = nearestService ? nearestService.TryOpen(player) : nearestPortal ? nearestPortal.TryTeleport(player) : nearestPickup ? CollectPickup(nearestPickup) : InteractSlot(nearestSlot);
+            if (success && (nearestPortal || nearestService)) ResetTarget();
             if (!success) hotbar.ShowMessage("Не удалось выполнить действие. Подойди ближе или освободи слот.");
             return success;
         }
         void ResetTarget()
         {
-            held = 0; holdTarget = null; nearestPickup = null; nearestSlot = null;
+            held = 0; holdTarget = null; nearestPickup = null; nearestSlot = null; nearestPortal = null; nearestService = null;
             if (hotbar) hotbar.HidePrompt();
         }
         void FindNearest()
         {
-            nearestPickup = null; nearestSlot = null;
-            float best = interactionDistance * interactionDistance;
+            nearestPickup = null; nearestSlot = null; nearestPortal = null; nearestService = null;
+            float best = float.PositiveInfinity;
+            float interactionRange = interactionDistance * interactionDistance;
             Vector3 origin = player.transform.position;
             var pickups = BrainrotPickup.Active;
             for (int i = 0; i < pickups.Count; i++)
@@ -156,17 +175,36 @@ namespace SoloLeveling.Brainrots
                 var pickup = pickups[i];
                 if (!pickup || pickup.Item == null || !pickup.isActiveAndEnabled) continue;
                 float distance = (pickup.transform.position - origin).sqrMagnitude;
-                if (distance < best) { best = distance; nearestPickup = pickup; }
+                if (distance < interactionRange && distance < best) { best = distance; nearestPickup = pickup; }
             }
-            if (baseSlots == null || !CanManageBase) return;
-            for (int i = 0; i < baseSlots.Length; i++)
+            if (baseSlots != null && CanManageBase)
             {
-                var slot = baseSlots[i];
-                if (!slot || !slot.isActiveAndEnabled || !slot.interactionAnchor) continue;
-                if (economy.GetSlot(slot.slotId)?.current == null && SelectedItem == null) continue;
-                float distance = (slot.interactionAnchor.position - origin).sqrMagnitude;
-                if (distance < best) { best = distance; nearestSlot = slot; nearestPickup = null; }
+                for (int i = 0; i < baseSlots.Length; i++)
+                {
+                    var slot = baseSlots[i];
+                    if (!slot || !slot.isActiveAndEnabled || !slot.interactionAnchor) continue;
+                    if (economy.GetSlot(slot.slotId)?.current == null && SelectedItem == null) continue;
+                    float distance = (slot.interactionAnchor.position - origin).sqrMagnitude;
+                    if (distance < interactionRange && distance < best) { best = distance; nearestSlot = slot; nearestPickup = null; }
+                }
             }
+            var portals = PortalEndpoint.Active;
+            for (int i = 0; i < portals.Count; i++)
+            {
+                var portal = portals[i];
+                if (!portal || !portal.isActiveAndEnabled || portal.gameObject.scene != player.gameObject.scene) continue;
+                float distance = (portal.InteractionPosition - origin).sqrMagnitude;
+                if (distance <= portal.interactionDistance * portal.interactionDistance && distance < best)
+                { best = distance; nearestPortal = portal; nearestPickup = null; nearestSlot = null; }
+            }
+            if (serviceStations != null)
+                foreach (var station in serviceStations)
+                {
+                    if (!station || !station.isActiveAndEnabled || station.gameObject.scene != player.gameObject.scene) continue;
+                    float distance = (station.InteractionPosition - origin).sqrMagnitude;
+                    if (distance <= station.interactionDistance * station.interactionDistance && distance < best)
+                    { best = distance; nearestService = station; nearestPortal = null; nearestPickup = null; nearestSlot = null; }
+                }
         }
         bool CollectPickup(BrainrotPickup pickup)
         {

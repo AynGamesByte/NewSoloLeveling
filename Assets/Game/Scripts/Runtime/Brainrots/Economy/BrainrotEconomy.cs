@@ -184,9 +184,7 @@ namespace SoloLeveling.Brainrots
             if (experienceMode) return ExperienceRate(instance);
             var definition = database.GetBrainrot(instance.definitionId);
             if (!definition) return 0;
-            double value = BrainrotModRuntime.ApplyIncomeMultiplier(definition.GetIncomePerSec(instance.level),
-                database.GetMod(instance.modId));
-            return Positive(value);
+            return Positive(definition.GetIncomePerSec(instance.level));
         }
 
         double ExperienceRate(BrainrotInstance instance)
@@ -194,9 +192,8 @@ namespace SoloLeveling.Brainrots
 
         public double GetExperiencePerSecond(BrainrotDefinition definition, string modId = null)
         {
-            var mod = database ? database.GetMod(modId) : null;
-            return experienceBalance ? experienceBalance.GetRate(definition, mod)
-                : BrainrotExperienceBalance.DefaultRate(definition, mod);
+            return experienceBalance ? experienceBalance.GetRate(definition)
+                : BrainrotExperienceBalance.DefaultRate(definition);
         }
 
         public long CollectExperience(CharacterProgression progression)
@@ -376,7 +373,6 @@ namespace SoloLeveling.Brainrots
         {
             return instance != null && !string.IsNullOrWhiteSpace(instance.instanceId)
                 && database && database.GetBrainrot(instance.definitionId)
-                && (string.IsNullOrWhiteSpace(instance.modId) || database.GetMod(instance.modId))
                 && instance.level > 0 && Finite(instance.storedMoney) && instance.storedMoney >= 0;
         }
         bool Owns(string id)

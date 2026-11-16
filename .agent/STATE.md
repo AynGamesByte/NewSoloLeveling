@@ -1,4 +1,36 @@
-﻿# Goal — COMPLETE
+# Current task — Compact rebirth window COMPLETE
+- Latest user explicitly retains attributes after rebirth. TryRebirth now resets only level1/XP0/fraction0; all four attributes, derived values and allocated/unspent points persist. Count/XP multiplier still increase.
+- UI follows user's example: Сейчас -> После multiplier cards, one level requirement on progress bar, plain warning После перерождения уровень будет сброшен, button always Переродиться (disabled below20). Removed bonus text, reset/keep plates and repeated level instructions; window1120x540, confirmation likewise concise.
+- Targeted prefab edits via Editor, authoring source/docs/tests updated. Visual inspected Library/RebirthWork/SimplifiedWindow.png. Existing station E access unchanged. PlayerPrefs restored exactly after preview; scene clean, Edit Mode.
+
+# Previous task — Station access COMPLETE
+- ForestTest windows now open only by hold E at RebirthReactor/UpgradeEngine, using their existing InteractionAnchor children. Radius3.4, hold.45s; shared BrainrotWorldController nearest-target/progress/one-press latch reused.
+- New CharacterServiceStation.cs on those two scene objects, explicit serviceStations array on existing world controller. Editor CharacterRebirthSetup.Apply now binds both, hides rebirth HUD shortcut, sets both UI openFromWorldOnly flags, updates hints. G/C opening disabled in ForestTest; Esc/cross close. Test-scene C mode retained.
+- Live checks passed: short hold/release/out-of-range, both windows, repeat press required after close, target switch resets hold, opening preserves economy/character, existing portal hold/arrival still works. Simulated C/G presses passed actual Update handlers without opening; simulated E passed world Update and opened rebirth after49 frames at.0091887 delta.
+- Game View inspected station prompt and upgrade window. Final short labels: Перерождение/Прокачка; TMP measured233.53 vs243 available for rebirth. No visual hierarchy rebuild or world-object movement.
+- Final ForestTest saved clean, Edit Mode, Console errors0. Original progression/economy PlayerPrefs restored exactly after tests; no build or broad suite rerun for this routing change.
+
+# Previous task — Rebirth COMPLETE
+- Fixed level20 requirement each cycle; HUD button/G; explicit confirm/cancel; input/cursor handoff with C window.
+- CharacterProgression owns count, exact half-XP multiplier1+count*.5, reset level1/XP0/unspent0. CharacterStats resets four values to config startingAttribute10. Derived maxima refresh without healing/resurrection.
+- Separate PlayerPrefs NewSoloLeveling.CharacterProgression.v1 saves level/XP/half/unspent/stats/count; enabled on scene player only. Supersedes historical no-character-persistence limitation below.
+- New editable RebirthInterface.prefab, CharacterRebirthUI.cs, CharacterRebirthSetup.cs. Existing theme reused; scene task delta135 additions/0 removals. Other systems unchanged.
+- 47 targeted EditMode tests succeeded, job9852001c1001405eb8048d6d50a756f0. Live: threshold19/20, cancel, two rebirths, base10XP->20 atx2, fractionalXP, freshAwake load, economy/weapon unchanged, C/G input handoff/frame latch.
+- GameView1490x838 final window/confirmation inspected. Evidence Library/RebirthWork/Validation.txt, FinalWindow.png, FinalConfirmation.png, task-start scene backup.
+- Final Play stopped, ForestTest clean, Console errors0. Original progression/economy keys restored exactly; isolated test key removed. No WebGL build/browser test. No commits/branches/pushes.
+
+# Historical work below (earlier connection and persistence notes may be superseded)
+
+﻿# Current task ? portals (IN PROGRESS)
+- User wants six hub gates to teleport on hold E into their respective biome middles, with matching copied return portals to the hub.
+- New Runtime/Controllers/PortalEndpoint.cs links scene-authored pairs; existing BrainrotWorldController handles range/nearest selection/hold/release latch and reuses hotbar prompt. CameraController.SnapToPlayer resets follow/yaw after travel. Health, XP, carried inventory preserved.
+- New Editor/PortalSetup.cs, menu Tools/Portals/Connect Hub And Biomes: preflights sources, clear flat sites near z=138+250*i, hub arrivals; backs up current scene to Library/PortalWork, clones actual scene gate instances, links twelve endpoints, validates arrivals, saves ForestTest. Requires clean scene in Edit Mode. Not executed yet.
+- Runtime/Editor compiled with Unity csc and existing Bee responses, isolated outputs Library/PortalWork. Only pre-existing TMP obsolete warning.
+- BLOCKER: Unity PID12848 open on intended project but MCP namespace absent; HTTP MCP127.0.0.1:8080/mcp connection refused. Automatic review rejected Start-Process of cached installed MCP server. Do not circumvent. User told to start server/connect Editor; async question pending.
+- No live Editor inspection, scene edits, placement or gameplay tests yet. Existing scene25added/4removed lines untouched; initial economy/config/UI/docs/ProjectSettings changes preserved.
+- Next after connection: initialize HTTP MCP via Python urllib; inspect active scene/dirty/editor state/Console once; execute PortalSetup.Apply via menu; inspect placements/Game View; verify six round trips, partial hold/release latch. Preserve player save if entering Play.
+
+# Goal — COMPLETE
 Polished brainrot interaction per latest user request. Hold E for pickup/place/swap/take, fixed five bottom slots, world info labels, shared passive XP collection point. Old B window/upgrades/sale/collection disabled. Our combat and spawns preserved.
 
 # Delivered
@@ -41,3 +73,11 @@ Latest user requested at least1 XP/sec. Raised scale/minimum/basecap100x to2/1/1
 
 # Current XP rate format — COMPLETE
 Latest user requires exactly two decimal digits, neither zero. BrainrotExperienceBalance now quantizes final rates after mutation to nearest allowed hundredth while keeping minimum at least1 (effective minimum1.11). Info labels use0.00 fixed formatting, and editable prefab/authoring sample now1.11. Actual earned XP equals displayed rate. Examples PipiCorni1.39/PipiKiwi1.69; integer zeroes remain allowed. Validated all792 definition/mutation combinations against decimal pattern. Focused tests cover illegal decimals, nearest allowed rounding, minimum, mutation cap and bank accumulation. Supersedes previous displayed minimum1.00. No saves, scene layout, spawning or combat changed.
+
+# No modifiers — COMPLETE
+- User explicitly excludes modifiers/mutations from this game. Supersedes all earlier mutation behavior above.
+- Removed random modifier drops, applied tints/VFX, modifier names, XP/income/sale multipliers. XP remains species-based with two nonzero decimal digits. Removed obsolete mutation cap field and saved only the balance asset through Editor.
+- Imported modifier assets and legacy modId metadata remain for compatibility; they have no gameplay effect. Old saves accept even unknown modifier IDs without losing inventory/base items or stored XP.
+- 23 BrainrotEconomyTests passed (job 2bb70f96d004449baff9038f1ea471ae), including legacy saves, ignored multipliers, and absent tint/effects/title suffix.
+- Live ForestTest Play Mode: actual Drop yields modId null; old diamond Pipi Kiwi has plain name, 1.69 XP/sec equal to unmodified rate, zero extra particles/property overrides. Game View inspected at Library/BrainrotNoModifiers/NoModifiers_GameView.png.
+- Test startup autosave changed only the player save during the test; original key restored byte-for-byte from Library/BrainrotNoModifiers/PlayerSave.Before.json before stopping. No test objects persisted. Original scene/prefab/ProjectSettings working-tree edits preserved.

@@ -9,26 +9,23 @@ namespace SoloLeveling.Brainrots
         [Min(0)] public double logarithmicScale = 2;
         [Min(0)] public double minimumRate = 1;
         [Min(0)] public double maximumBaseRate = 15;
-        [Min(1)] public double maximumMutationMultiplier = 2;
 
+        // Legacy modifier arguments are accepted for compatibility, but never affect rates.
         public double GetRate(BrainrotDefinition definition, BrainrotModDefinition mod = null)
-            => Evaluate(definition, mod, logarithmicScale, minimumRate, maximumBaseRate, maximumMutationMultiplier);
+            => Evaluate(definition, logarithmicScale, minimumRate, maximumBaseRate);
 
         public static double DefaultRate(BrainrotDefinition definition, BrainrotModDefinition mod = null)
-            => Evaluate(definition, mod, 2, 1, 15, 2);
+            => Evaluate(definition, 2, 1, 15);
 
-        static double Evaluate(BrainrotDefinition definition, BrainrotModDefinition mod,
-            double scale, double minimum, double maximum, double maximumMutation)
+        static double Evaluate(BrainrotDefinition definition, double scale, double minimum, double maximum)
         {
             if (!definition || double.IsNaN(definition.baseIncomePerSec) || definition.baseIncomePerSec <= 0) return 0;
             scale = FiniteNonNegative(scale, 2);
             minimum = FiniteNonNegative(minimum, 1);
             maximum = Math.Max(minimum, FiniteNonNegative(maximum, 15));
-            maximumMutation = Math.Max(1, FiniteNonNegative(maximumMutation, 2));
             double source = Math.Min(BrainrotEconomyMath.Maximum, definition.baseIncomePerSec);
             double rate = Math.Min(maximum, Math.Max(minimum, scale * Math.Log10(1 + source)));
-            double mutation = Math.Min(maximumMutation, BrainrotModRuntime.GetIncomeMultiplier(mod));
-            return RoundRate(Math.Min(int.MaxValue, rate * mutation), minimum);
+            return RoundRate(Math.Min(int.MaxValue, rate), minimum);
         }
 
         static double RoundRate(double value, double minimum)

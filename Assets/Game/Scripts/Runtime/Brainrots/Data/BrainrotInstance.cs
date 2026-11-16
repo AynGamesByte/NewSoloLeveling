@@ -7,7 +7,7 @@ namespace SoloLeveling.Brainrots
     {
         public string instanceId;
         public string definitionId;
-        public string modId;
+        public string modId; // Retained only for old save data; modifiers have no gameplay effect.
         public int level = 1;
         public double storedMoney;
         public BrainrotInstance() { }

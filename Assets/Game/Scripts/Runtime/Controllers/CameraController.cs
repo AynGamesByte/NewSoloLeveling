@@ -142,6 +142,16 @@ namespace SoloLeveling.Combat
             if (motionFov > 0) CaptureLens();
         }
 
+        public void SnapToPlayer()
+        {
+            if (!player) return;
+            pivot = player.transform.position + Vector3.up * 1.5f;
+            yaw = player.transform.eulerAngles.y;
+            pivotVelocity = motionLookAhead = motionLookVelocity = Vector3.zero;
+            verticalFollowVelocity = motionFov = motionDistance = motionFovVelocity = motionDistanceVelocity = 0;
+            impactDuration = shake = 0;
+        }
+
         void Start()
         {
             if (!player) return;

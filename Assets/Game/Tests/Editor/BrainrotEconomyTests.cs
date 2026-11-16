@@ -94,20 +94,24 @@ namespace NewSoloLeveling.Tests.Editor
         }
 
         [Test]
-        public void ExperienceIsStronglyCompressedIgnoresOldLevelsAndCapsMutations()
+        public void ExperienceIsStronglyCompressedAndIgnoresOldLevelsAndModifiers()
         {
             Set(definition, "baseIncomePerSec", 2d);
             Assert.That(Call<double>(economy, "GetExperiencePerSecond", definition, null), Is.EqualTo(1.11));
             Set(definition, "baseIncomePerSec", 3d);
             double plain = Call<double>(economy, "GetExperiencePerSecond", definition, null);
             Assert.That(plain, Is.EqualTo(1.21).Within(1e-10));
-            Assert.That(Call<double>(economy, "GetExperiencePerSecond", definition, "gold"), Is.EqualTo(2.41).Within(1e-10));
+            Assert.That(Call<double>(economy, "GetExperiencePerSecond", definition, "gold"), Is.EqualTo(plain).Within(1e-10));
             object item = Instance("gold");
             Set(item, "level", 1000000);
-            Assert.That(Call<double>(economy, "GetIncomePerSecond", item), Is.EqualTo(2.41).Within(1e-10));
+            Assert.That(Call<double>(economy, "GetIncomePerSecond", item), Is.EqualTo(plain).Within(1e-10));
             Set(definition, "baseIncomePerSec", 1e18);
             Set(mutation, "incomeMultiplier", 100f);
-            Assert.That(Call<double>(economy, "GetExperiencePerSecond", definition, "gold"), Is.EqualTo(29.99).Within(1e-10));
+            Assert.That(Call<double>(economy, "GetExperiencePerSecond", definition, "gold"), Is.EqualTo(14.99).Within(1e-10));
+            var balance = CreateData("BrainrotExperienceBalance");
+            Set(economy, "experienceBalance", balance);
+            Assert.That(Call<double>(balance, "GetRate", definition, mutation), Is.EqualTo(14.99).Within(1e-10));
+            Assert.That(Call<double>(economy, "GetExperiencePerSecond", definition, "gold"), Is.EqualTo(14.99).Within(1e-10));
             Set(definition, "baseIncomePerSec", 0d);
             Assert.That(Call<double>(economy, "GetExperiencePerSecond", definition, "gold"), Is.Zero);
         }
@@ -122,7 +126,7 @@ namespace NewSoloLeveling.Tests.Editor
             Assert.That(Property<double>(economy, "StoredExperience"), Is.Zero);
             Call(economy, "TryPlace", "base-a", 0);
             Call(economy, "TryPlace", "base-b", 4);
-            double total = 1.21 + 2.41;
+            double total = 1.21 + 1.21;
             Assert.That(Property<double>(economy, "ExperiencePerSecond"), Is.EqualTo(total).Within(1e-10));
             Call(economy, "TickIncome", .25f);
             Call(economy, "TickIncome", 59.75f);
@@ -155,6 +159,51 @@ namespace NewSoloLeveling.Tests.Editor
             Assert.That(rate, Is.EqualTo(expected).Within(1e-10));
             Assert.That(rate.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture),
                 Does.Match(@"^[0-9]+\.[1-9]{2}$"));
+        }
+
+        [Test]
+        public void OldModifiersLoadWithoutCatalogEntriesAndPreserveOwnedItemsAndBank()
+        {
+            object carried = Instance("gold"), placed = Instance("removed-diamond");
+            Assert.That(Call<bool>(economy, "TryAcquireAt", carried, 3), Is.True);
+            Assert.That(Call<bool>(economy, "TryAcquireAt", placed, 1), Is.True);
+            Assert.That(Call<bool>(economy, "TryPlace", "base-a", 1), Is.True);
+            Call(economy, "TickIncome", 10f);
+            string saved = Call<string>(economy, "ExportJson");
+            ((IList)GetField(database, "mods")).Clear();
+            Call(database, "InvalidateCache");
+
+            Assert.That(Call<bool>(economy, "ImportJson", saved), Is.True);
+            Assert.That(GetField(Inventory(economy)[3], "instanceId"), Is.EqualTo(GetField(carried, "instanceId")));
+            Assert.That(GetField(Current(economy, "base-a"), "instanceId"), Is.EqualTo(GetField(placed, "instanceId")));
+            Assert.That(GetField(Inventory(economy)[3], "modId"), Is.EqualTo("gold"), "Legacy metadata is retained without applying it.");
+            Assert.That(GetField(Current(economy, "base-a"), "modId"), Is.EqualTo("removed-diamond"));
+            Assert.That(Inventory(economy)[1], Is.Null);
+            Assert.That(Property<double>(economy, "StoredExperience"), Is.EqualTo(12.1).Within(1e-10));
+            Assert.That(Property<double>(economy, "ExperiencePerSecond"), Is.EqualTo(1.21).Within(1e-10));
+        }
+
+        [Test]
+        public void OldModifiersCannotTintVisualsSpawnEffectsOrChangeTitles()
+        {
+            Set(definition, "displayName", "Test Brainrot");
+            Set(mutation, "displayName", "Diamond");
+            Set(mutation, "tintVisuals", true);
+            var source = GameObject.CreatePrimitive(PrimitiveType.Cube); fixtures.Add(source);
+            var effect = new GameObject("Diamond effect"); fixtures.Add(effect);
+            var anchor = new GameObject("Brainrot visual anchor"); fixtures.Add(anchor);
+            Set(definition, "visualPrefab", source);
+            Set(mutation, "vfxPrefab", effect);
+            object item = Instance("gold");
+            var visualType = RuntimeType("BrainrotVisual");
+            var visual = (GameObject)visualType.GetMethod("Create").Invoke(null,
+                new object[] { database, item, anchor.transform, 1f, 1f });
+            Assert.That(visual.transform.childCount, Is.Zero);
+            var block = new MaterialPropertyBlock();
+            visual.GetComponent<Renderer>().GetPropertyBlock(block);
+            Assert.That(block.isEmpty, Is.True);
+            Assert.That((string)visualType.GetMethod("Title").Invoke(null, new object[] { database, item }),
+                Does.StartWith("Test Brainrot").And.Not.Contain("Diamond"));
         }
 
         [Test]

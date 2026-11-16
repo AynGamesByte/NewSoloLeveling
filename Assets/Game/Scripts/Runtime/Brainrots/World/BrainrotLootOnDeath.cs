@@ -11,12 +11,9 @@ namespace SoloLeveling.Brainrots
         public BrainrotDefinition definition;
         public BrainrotPickup pickupPrefab;
         public BrainrotInfoView infoView;
-        [Range(0, 1)] public float mutationChance = .03f;
         Health health;
         bool dropped;
         Renderer[] bodyRenderers;
-        // A separate generator keeps economic rolls out of the spawner/combat random sequence.
-        static System.Random mutations = new System.Random();
         void Awake() { health = GetComponent<Health>(); }
         void OnEnable() { dropped = false; if (health) health.Died += Drop; }
         void OnDisable() { if (health) health.Died -= Drop; }
@@ -42,14 +39,8 @@ namespace SoloLeveling.Brainrots
             if (dropped || !definition || !database || !pickupPrefab) return;
             dropped = true;
             if (infoView) infoView.gameObject.SetActive(false);
-            string modId = null;
-            if (database.mods.Count > 0 && mutations.NextDouble() < mutationChance)
-            {
-                var mod = database.mods[mutations.Next(database.mods.Count)];
-                if (mod) modId = mod.id;
-            }
             // Captured items begin at economic level one, as in EscapeWave. Enemy level remains untouched.
-            BrainrotPickup.Spawn(pickupPrefab, database, new BrainrotInstance(definition.id, modId), transform.position);
+            BrainrotPickup.Spawn(pickupPrefab, database, new BrainrotInstance(definition.id), transform.position);
         }
     }
 }
